@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unit10-study-lab-v3';
+const CACHE_NAME = 'unit10-study-lab-v5';
 const ASSETS = [
   './',
   './index.html',

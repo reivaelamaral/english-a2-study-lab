@@ -146,6 +146,7 @@
   // ==================== INLINE DICTIONARY POPOVER ====================
   let activeVocabTrigger = null;
   let currentPopoverWord = '';
+  let vocabOpenedAt = 0;
 
   function closeVocabPopover() {
     const pop = document.getElementById('vocab-popover');
@@ -174,8 +175,17 @@
     document.getElementById('vp-en').textContent = entry.en;
     document.getElementById('vp-pt').textContent = `🇧🇷 ${entry.pt}`;
 
+    vocabOpenedAt = Date.now();
     pop.hidden = false;
-    // Measure & position neatly within viewport
+    haptic(8);
+
+    if (window.innerWidth <= 768) {
+      pop.style.left = '';
+      pop.style.top = '';
+      return;
+    }
+
+    // Desktop: measure & position neatly near clicked word
     const rect = triggerEl.getBoundingClientRect();
     const popRect = pop.getBoundingClientRect();
     const margin = 10;
@@ -192,19 +202,24 @@
   function initVocabPopover() {
     const pop = document.getElementById('vocab-popover');
     if (!pop) return;
-    document.getElementById('vp-close').addEventListener('click', closeVocabPopover);
-    document.getElementById('vp-audio').addEventListener('click', () => {
+    document.getElementById('vp-close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeVocabPopover();
+    });
+    document.getElementById('vp-audio').addEventListener('click', (e) => {
+      e.stopPropagation();
       if (currentPopoverWord) speakEnglish(currentPopoverWord);
     });
 
     document.addEventListener('click', (e) => {
       const tip = e.target.closest('.vocab-tip');
       if (tip) {
+        e.preventDefault();
         e.stopPropagation();
         openVocabPopover(tip, tip.dataset.vocabKey);
         return;
       }
-      if (!pop.hidden && !e.target.closest('#vocab-popover')) {
+      if (!pop.hidden && !e.target.closest('#vocab-popover') && Date.now() - vocabOpenedAt > 200) {
         closeVocabPopover();
       }
     });
@@ -213,8 +228,14 @@
       if (e.key === 'Escape' && !pop.hidden) closeVocabPopover();
     });
 
-    window.addEventListener('scroll', () => { if (!pop.hidden) closeVocabPopover(); }, { passive: true });
-    window.addEventListener('resize', () => { if (!pop.hidden) closeVocabPopover(); }, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!pop.hidden && window.innerWidth > 768 && Date.now() - vocabOpenedAt > 300) {
+        closeVocabPopover();
+      }
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (!pop.hidden && window.innerWidth > 768) closeVocabPopover();
+    }, { passive: true });
   }
 
   // Builds a clean toggleable Portuguese translation block
@@ -304,6 +325,7 @@
   }
 
   function switchTab(tabId) {
+    closeVocabPopover();
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     tabs.forEach(tab => {
       const selected = tab.id === tabId;
@@ -1911,6 +1933,326 @@
     });
   }
 
+  // ==================== TAB 6: CHAPTERS & UPLOAD STUDIO ====================
+  let qaMode = 'question';
+
+  function refreshAllForChapter() {
+    renderChapterSwitcher();
+    renderGuide();
+    renderTopicGrid();
+    renderExamSetupCards();
+    renderReadingLab();
+    fcIndex = 0;
+    activeDeck = 'all';
+    renderFlashcards();
+    renderChaptersStudio();
+    updateTopStats();
+
+    document.getElementById('practice-active').hidden = true;
+    document.getElementById('practice-summary').hidden = true;
+    document.getElementById('practice-setup').hidden = false;
+    clearInterval(examTimerInterval);
+    document.getElementById('exam-active').hidden = true;
+    document.getElementById('exam-summary').hidden = true;
+    document.getElementById('exam-setup').hidden = false;
+  }
+
+  function switchActiveChapter(id) {
+    if (!CM) return;
+    CM.setActiveChapterId(id);
+    refreshAllForChapter();
+  }
+
+  function renderChapterSwitcher() {
+    if (!CM) return;
+    const sel = document.getElementById('chapter-switcher');
+    if (!sel) return;
+    const all = CM.getAllChapters();
+    const activeId = CM.getActiveChapter().id;
+    sel.innerHTML = all.map(c =>
+      `<option value="${escapeHtml(c.id)}" ${c.id === activeId ? 'selected' : ''}>${c.builtin ? '📚' : '📘'} ${escapeHtml(c.badge)} — ${escapeHtml(c.title.replace(/^Unit \d+\s*[—-]\s*/i, ''))}</option>`
+    ).join('');
+  }
+
+  function downloadJsonFile(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderChaptersStudio() {
+    if (!CM) return;
+    const all = CM.getAllChapters();
+    const activeId = CM.getActiveChapter().id;
+    const listEl = document.getElementById('chapter-list');
+
+    listEl.innerHTML = all.map(ch => {
+      const qCount = ch.builtin ? ALL_QUESTIONS.length : (ch.questions || []).length;
+      const fcCount = ch.builtin ? GUIDE.flashcards.length : (ch.flashcards || []).length;
+      const ruleCount = ch.builtin ? GUIDE.modules.length : (ch.rules || []).length;
+      const dictCount = ch.builtin ? 214 : Object.keys(ch.dictionary || {}).length;
+      const isAct = ch.id === activeId;
+      return `
+        <div class="chapter-item ${isAct ? 'active' : ''}">
+          <div>
+            <strong>${ch.builtin ? '📚' : '📘'} ${escapeHtml(ch.badge)} — ${escapeHtml(ch.title)}</strong>
+            <div class="chapter-item-meta">${qCount} Qs • ${fcCount} cards • ${ruleCount} ${ch.builtin ? 'modules' : 'rules'} • ${dictCount} dict words</div>
+          </div>
+          <div class="chapter-item-actions">
+            ${isAct ? `<span class="pill-badge" style="background:var(--coral);">Active</span>` : `<button type="button" class="btn-outline" style="padding:6px 11px;font-size:0.8rem;" data-ch-select="${escapeHtml(ch.id)}">Study</button>`}
+            ${!ch.builtin ? `<button type="button" class="btn-ghost" style="padding:6px 9px;font-size:0.8rem;" data-ch-export="${escapeHtml(ch.id)}" title="Download JSON backup">⬇️</button>` : ''}
+            ${!ch.builtin ? `<button type="button" class="btn-danger-soft" style="padding:6px 9px;font-size:0.8rem;" data-ch-delete="${escapeHtml(ch.id)}" title="Delete chapter">🗑️</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-ch-select]').forEach(b => {
+      b.addEventListener('click', () => {
+        switchActiveChapter(b.dataset.chSelect);
+        switchTab('tab-guide');
+      });
+    });
+
+    listEl.querySelectorAll('[data-ch-export]').forEach(b => {
+      b.addEventListener('click', () => {
+        const ch = CM.loadCustomChapters().find(c => c.id === b.dataset.chExport);
+        if (ch) downloadJsonFile(`${ch.id}.json`, ch);
+      });
+    });
+
+    listEl.querySelectorAll('[data-ch-delete]').forEach(b => {
+      b.addEventListener('click', () => {
+        if (confirm('Delete this custom chapter from your browser?')) {
+          CM.deleteCustomChapter(b.dataset.chDelete);
+          refreshAllForChapter();
+        }
+      });
+    });
+
+    const targetSel = document.getElementById('quick-add-target');
+    const customs = CM.loadCustomChapters();
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const optsHtml = customs.map(c =>
+      `<option value="${escapeHtml(c.id)}" ${c.id === activeId ? 'selected' : ''}>📘 ${escapeHtml(c.badge)} — ${escapeHtml(c.title)}</option>`
+    ).join('');
+    targetSel.innerHTML = optsHtml + `<option value="__new_today__">✨ + New Daily Pack (${todayStr})</option>`;
+  }
+
+  function renderQuickAddForm() {
+    const form = document.getElementById('quick-add-form');
+    if (!form) return;
+
+    if (qaMode === 'question') {
+      form.innerHTML = `
+        <input type="text" id="qa-topic" placeholder="Topic name (e.g. Used to, Might, Daily Vocab)" />
+        <input type="text" id="qa-prompt" placeholder="Sentence with _____ blank (e.g. Did you _____ play football?)" required />
+        <div class="form-row-2">
+          <input type="text" id="qa-opt0" placeholder="Option A" required />
+          <input type="text" id="qa-opt1" placeholder="Option B" required />
+          <input type="text" id="qa-opt2" placeholder="Option C" required />
+          <input type="text" id="qa-opt3" placeholder="Option D" required />
+        </div>
+        <div class="form-row-2">
+          <select id="qa-correct-idx">
+            <option value="0">Correct answer: Option A</option>
+            <option value="1">Correct answer: Option B</option>
+            <option value="2">Correct answer: Option C</option>
+            <option value="3">Correct answer: Option D</option>
+          </select>
+          <input type="text" id="qa-explain-en" placeholder="Short explanation in English (why it's right)" />
+        </div>
+        <input type="text" id="qa-explain-pt" placeholder="Optional Portuguese tip (for the 🌐 PT button)" />
+        <div><button type="submit" class="btn-primary">+ Save 4-Option Question</button></div>
+      `;
+    } else if (qaMode === 'flashcard') {
+      form.innerHTML = `
+        <div class="form-row-2">
+          <input type="text" id="qa-fc-front" placeholder="Word or expression (English)" required />
+          <input type="text" id="qa-fc-tag" placeholder="Tag (e.g. Unit 11A, Phrasal Verb)" />
+        </div>
+        <div class="form-row-2">
+          <input type="text" id="qa-fc-en" placeholder="Simple meaning in English" required />
+          <input type="text" id="qa-fc-pt" placeholder="Translation in Portuguese (🇧🇷)" required />
+        </div>
+        <input type="text" id="qa-fc-ex" placeholder="Example sentence in English" />
+        <div><button type="submit" class="btn-primary">+ Save Flashcard</button></div>
+      `;
+    } else if (qaMode === 'dictionary') {
+      form.innerHTML = `
+        <input type="text" id="qa-dict-word" placeholder="Word or expression (e.g. umbrella, on time, flatmate)" required />
+        <div class="form-row-2">
+          <input type="text" id="qa-dict-en" placeholder="Simple meaning in English" required />
+          <input type="text" id="qa-dict-pt" placeholder="Meaning in Portuguese (🇧🇷)" required />
+        </div>
+        <div><button type="submit" class="btn-primary">+ Add to Dotted Dictionary</button></div>
+      `;
+    } else if (qaMode === 'rule') {
+      form.innerHTML = `
+        <input type="text" id="qa-rule-title" placeholder="Rule title (e.g. used to / didn't use to)" required />
+        <input type="text" id="qa-rule-en" placeholder="Simple rule explanation in English" required />
+        <input type="text" id="qa-rule-ex" placeholder="English example (use **word** for bold!)" />
+        <div class="form-row-2">
+          <input type="text" id="qa-rule-pt" placeholder="Portuguese explanation (optional)" />
+          <input type="text" id="qa-rule-expt" placeholder="Portuguese example translation (optional)" />
+        </div>
+        <div><button type="submit" class="btn-primary">+ Save Study Rule Card</button></div>
+      `;
+    }
+  }
+
+  function initChaptersStudio() {
+    if (!CM) return;
+    renderChapterSwitcher();
+    renderChaptersStudio();
+    renderQuickAddForm();
+
+    document.getElementById('chapter-switcher').addEventListener('change', (e) => {
+      switchActiveChapter(e.target.value);
+    });
+
+    document.getElementById('create-chapter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const badge = document.getElementById('new-ch-badge').value.trim();
+      const title = document.getElementById('new-ch-title').value.trim();
+      const subtitle = document.getElementById('new-ch-subtitle').value.trim();
+      if (!badge || !title) return;
+      const created = CM.createEmptyChapter(badge, title, subtitle || `Created on ${new Date().toISOString().slice(0, 10)}`);
+      e.target.reset();
+      switchActiveChapter(created.id);
+    });
+
+    const statusEl = document.getElementById('import-status-msg');
+    function handleJsonImport(text) {
+      try {
+        const imported = CM.importJsonString(text);
+        statusEl.className = 'studio-status ok';
+        statusEl.textContent = `✅ Imported ${imported.length} chapter(s): "${imported[0].title}"!`;
+        document.getElementById('json-paste-area').value = '';
+        switchActiveChapter(imported[0].id);
+      } catch (err) {
+        statusEl.className = 'studio-status err';
+        statusEl.textContent = `❌ Invalid JSON: ${err.message}`;
+      }
+    }
+
+    document.getElementById('json-file-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => handleJsonImport(String(reader.result || ''));
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('import-json-paste-btn').addEventListener('click', () => {
+      const txt = document.getElementById('json-paste-area').value.trim();
+      if (!txt) {
+        statusEl.className = 'studio-status err';
+        statusEl.textContent = 'Paste a JSON chapter pack first!';
+        return;
+      }
+      handleJsonImport(txt);
+    });
+
+    document.getElementById('copy-ai-prompt-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CM.AI_PROMPT_TEMPLATE);
+        statusEl.className = 'studio-status ok';
+        statusEl.textContent = '📋 AI Prompt copied! Paste it with any PDF/photo of your next chapter.';
+      } catch {
+        document.getElementById('json-paste-area').value = CM.AI_PROMPT_TEMPLATE;
+        statusEl.className = 'studio-status ok';
+        statusEl.textContent = '📋 Prompt placed in the box below — select & copy it!';
+      }
+    });
+
+    document.getElementById('download-template-btn').addEventListener('click', () => {
+      downloadJsonFile('chapter-template.json', {
+        badge: 'Unit 11',
+        title: 'Unit 11 — My New Chapter',
+        subtitle: 'English File Pre-Intermediate',
+        rules: [{ en: 'used to', defEn: 'Past habits that finished.', exEn: 'I **used to** live in Brazil.', defPt: 'Hábitos passados.', exPt: 'Eu costumava morar no Brasil.' }],
+        questions: [{ category: 'grammar', categoryLabel: 'Grammar', type: 'mcq', prompt: 'Did you _____ play rugby?', options: ['use to', 'used to', 'using to', 'used'], answer: 'use to', explainEn: 'After Did, use "use to" without -d.', explainPt: 'Depois de Did, perde o -d.' }],
+        flashcards: [{ front: 'used to', backEn: 'Past habit', backPt: 'Costumava', example: 'I used to hate coffee.', tag: 'Unit 11' }],
+        dictionary: { uniform: { en: 'special school clothes', pt: 'uniforme' } }
+      });
+    });
+
+    document.querySelectorAll('#quick-add-tabs [data-qa-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        qaMode = btn.dataset.qaMode;
+        document.querySelectorAll('#quick-add-tabs [data-qa-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        renderQuickAddForm();
+      });
+    });
+
+    document.getElementById('quick-add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const qaStatus = document.getElementById('quick-add-status');
+      let targetId = document.getElementById('quick-add-target').value;
+      if (targetId === '__new_today__') {
+        const today = new Date().toISOString().slice(0, 10);
+        const created = CM.createEmptyChapter('Daily', `Daily Study (${today})`, 'My daily class notes & exercises');
+        targetId = created.id;
+        CM.setActiveChapterId(created.id);
+      }
+
+      try {
+        if (qaMode === 'question') {
+          const opts = [0, 1, 2, 3].map(i => document.getElementById(`qa-opt${i}`).value.trim());
+          const ansIdx = Number(document.getElementById('qa-correct-idx').value);
+          CM.addItemToChapter(targetId, 'question', {
+            topic: document.getElementById('qa-topic').value.trim() || 'Daily Practice',
+            prompt: document.getElementById('qa-prompt').value,
+            options: opts,
+            answer: opts[ansIdx],
+            explainEn: document.getElementById('qa-explain-en').value,
+            explainPt: document.getElementById('qa-explain-pt').value
+          });
+          qaStatus.textContent = '✅ 4-Option question added!';
+        } else if (qaMode === 'flashcard') {
+          CM.addItemToChapter(targetId, 'flashcard', {
+            front: document.getElementById('qa-fc-front').value,
+            tag: document.getElementById('qa-fc-tag').value,
+            backEn: document.getElementById('qa-fc-en').value,
+            backPt: document.getElementById('qa-fc-pt').value,
+            example: document.getElementById('qa-fc-ex').value
+          });
+          qaStatus.textContent = '✅ Flashcard added!';
+        } else if (qaMode === 'dictionary') {
+          CM.addItemToChapter(targetId, 'dictionary', {
+            word: document.getElementById('qa-dict-word').value,
+            en: document.getElementById('qa-dict-en').value,
+            pt: document.getElementById('qa-dict-pt').value
+          });
+          qaStatus.textContent = '✅ Word added to the clickable dotted dictionary!';
+        } else if (qaMode === 'rule') {
+          CM.addItemToChapter(targetId, 'rule', {
+            en: document.getElementById('qa-rule-title').value,
+            defEn: document.getElementById('qa-rule-en').value,
+            exEn: document.getElementById('qa-rule-ex').value,
+            defPt: document.getElementById('qa-rule-pt').value,
+            exPt: document.getElementById('qa-rule-expt').value
+          });
+          qaStatus.textContent = '✅ Study rule added!';
+        }
+        qaStatus.className = 'studio-status ok';
+        e.target.reset();
+        refreshAllForChapter();
+      } catch (err) {
+        qaStatus.className = 'studio-status err';
+        qaStatus.textContent = `❌ ${err.message}`;
+      }
+    });
+  }
+
   // ==================== BOOT ====================
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -1922,6 +2264,7 @@
     initTabs();
     initVocabPopover();
     initCheatSheet();
+    initChaptersStudio();
     renderGuide();
     initPractice();
     initInfinite();

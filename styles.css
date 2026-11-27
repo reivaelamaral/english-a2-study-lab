@@ -35,6 +35,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -1503,15 +1507,17 @@ progress::-moz-progress-bar {
 /* Inline Clickable Dotted Dictionary Words inside Quiz & Guide Sentences */
 .vocab-tip {
   appearance: none;
+  display: inline;
   background: transparent;
   border: 0;
   border-bottom: 2px dotted var(--amber);
-  padding: 0 1px;
-  margin: 0;
+  padding: 2px 3px;
+  margin: -2px -1px;
   font: inherit;
   color: inherit;
-  cursor: help;
-  border-radius: 3px;
+  cursor: pointer;
+  border-radius: 4px;
+  touch-action: manipulation;
   transition: background 0.14s ease, border-color 0.14s ease;
 }
 
@@ -1525,7 +1531,7 @@ progress::-moz-progress-bar {
 
 .vocab-popover {
   position: fixed;
-  z-index: 90;
+  z-index: 120;
   width: min(320px, calc(100vw - 24px));
   background: var(--ink);
   color: #fff;
@@ -2707,16 +2713,30 @@ dialog::backdrop {
     gap: 12px;
   }
 
-  /* Floating Dictionary Popover -> Docked bottom toast card above tab bar */
+  /* Floating Dictionary Popover & Reading Glossary -> Docked bottom toast card above tab bar */
   .vocab-popover {
+    position: fixed;
     left: 12px !important;
     right: 12px !important;
     top: auto !important;
     bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
     width: auto !important;
+    z-index: 120;
     border-radius: 18px;
     padding: 14px 16px;
-    box-shadow: 0 12px 36px rgba(20, 33, 61, 0.4);
+    box-shadow: 0 12px 36px rgba(20, 33, 61, 0.42);
+  }
+
+  .glossary-toast {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    z-index: 110;
+    margin-top: 0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 32px rgba(20, 33, 61, 0.42);
   }
 }
 
