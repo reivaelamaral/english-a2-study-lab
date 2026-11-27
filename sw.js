@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unit10-study-lab-v5';
+const CACHE_NAME = 'english-study-lab-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './data-questions.js',
   './dictionary.js',
   './chapters.js',
+  './vault.js',
   './generator.js',
   './app.js',
   './manifest.webmanifest',
@@ -37,7 +38,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first so updates show up quickly, with offline cache fallback
   event.respondWith(
     fetch(event.request)
       .then((response) => {

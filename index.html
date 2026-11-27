@@ -3,341 +3,316 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Unit 10 Study Lab — English File Pre-Intermediate</title>
-  <meta name="theme-color" content="#faf7f2" />
+  <title>English Study Lab — Pre-Intermediate</title>
+  <meta name="theme-color" content="#fafafa" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Unit 10" />
+  <meta name="apple-mobile-web-app-title" content="Study Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOP PASSPORT HEADER + RESPONSIVE NAVIGATION -->
-    <div class="top-chrome">
-      <header class="topbar">
-        <div class="topbar-inner">
-          <div class="brand">
-            <div class="brand-stamp" id="brand-stamp" aria-hidden="true">U10</div>
-            <div class="brand-text">
-              <h1>English Study Lab</h1>
-              <div class="chapter-switcher-row">
-                <label for="chapter-switcher" class="sr-only">Active chapter</label>
-                <select id="chapter-switcher" class="chapter-select" title="Switch active chapter or daily study pack"></select>
-              </div>
-            </div>
-          </div>
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" id="brand-stamp" aria-hidden="true">U10</div>
+        <div class="brand-meta">
+          <strong>Study Lab</strong>
+          <span>English File Pre-Int</span>
+        </div>
+      </div>
 
-          <div class="topbar-stats">
-            <div class="stat-pill" title="Correct answers in a row">
-              <span class="stat-icon">🔥</span>
-              <span id="streak-count">0</span>
-              <span class="stat-label">streak</span>
-            </div>
-            <div class="stat-pill" title="Mastered questions">
-              <span class="stat-icon">⭐</span>
-              <span id="mastered-count">0</span>/<span id="total-q-count">0</span>
-            </div>
-            <button type="button" class="btn-outline btn-lang-toggle" id="global-pt-btn" aria-pressed="false" aria-label="Toggle Portuguese translations" title="Toggle Portuguese translations everywhere">
-              🌐 <span id="global-pt-label" class="btn-label-hide-mobile">English Only</span><span class="btn-label-mobile-only" aria-hidden="true">PT</span>
-            </button>
-            <button type="button" class="btn-ghost btn-audio-speed" id="audio-speed-btn" aria-pressed="false" aria-label="Toggle English audio speed" title="Toggle English audio speed">
-              🔊 <span id="audio-speed-label" class="btn-label-hide-mobile">Normal</span><span id="audio-speed-short" class="btn-label-mobile-only" aria-hidden="true">1x</span>
-            </button>
-            <button type="button" class="btn-outline" id="open-cheatsheet-btn" aria-label="Quick Notes">
-              📌 <span class="btn-label-hide-mobile">Quick Notes</span>
-            </button>
-          </div>
+      <div>
+        <div class="sidebar-section-label">Workspace</div>
+        <nav class="sidebar-nav" role="tablist" aria-label="Primary sections">
+          <button type="button" class="nav-item" role="tab" id="nav-home" data-view="view-home" aria-selected="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+            Home
+          </button>
+          <button type="button" class="nav-item" role="tab" id="nav-unit" data-view="view-unit" aria-selected="false">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M2 6h7a4 4 0 0 1 4 4v10a3 3 0 0 0-3-3H2z"/><path d="M22 6h-7a4 4 0 0 0-4 4v10a3 3 0 0 1 3-3h8z"/></svg>
+            Study Unit
+          </button>
+          <button type="button" class="nav-item" role="tab" id="nav-infinite" data-view="view-infinite" aria-selected="false">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            Infinite Mix
+          </button>
+          <button type="button" class="nav-item" role="tab" id="nav-library" data-view="view-library" aria-selected="false">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3-3 3 3"/></svg>
+            Materials & Uploads
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-unit-box">
+        <label for="chapter-switcher">Active Unit</label>
+        <select id="chapter-switcher" class="chapter-select" style="width:100%"></select>
+        <button type="button" class="btn-outline btn-sm" id="sidebar-new-unit-btn" style="width:100%">
+          + New Unit / Upload
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-progress-row">
+          <span>Unit mastery</span>
+          <span id="sidebar-mastery-text">0 / 0</span>
+        </div>
+        <progress id="overall-progress" value="0" max="100"></progress>
+        <button type="button" class="btn-outline btn-sm" id="open-cheatsheet-btn" style="width:100%">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Quick Notes & Verbs
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== CONTENT COLUMN ==================== -->
+    <div class="content-column">
+      <!-- TOP UTILITY BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-crumb" id="topbar-crumb">Home</span>
         </div>
 
-        <div class="mastery-bar-wrap">
-          <label for="overall-progress" class="sr-only">Overall Unit 10 mastery progress</label>
-          <progress id="overall-progress" value="0" max="100"></progress>
+        <div class="topbar-actions">
+          <div class="stat-chip hide-sm" title="Correct answers in a row">
+            Streak <strong id="streak-count">0</strong>
+          </div>
+          <div class="stat-chip hide-sm" title="Mastered questions in active unit">
+            Mastered <strong id="mastered-count">0</strong>/<span id="total-q-count">0</span>
+          </div>
+          <button type="button" class="btn-outline btn-sm btn-lang-toggle" id="global-pt-btn" aria-pressed="false" title="Toggle Portuguese translations everywhere">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="global-pt-label">English</span>
+          </button>
+          <button type="button" class="btn-outline btn-sm" id="audio-speed-btn" title="Toggle audio speed">
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="audio-speed-label">1.0x</span>
+          </button>
+          <button type="button" class="btn-outline btn-sm show-sm-only" id="mobile-cheatsheet-btn" aria-label="Quick Notes" title="Quick Notes & Irregular Verbs">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Notes</span>
+          </button>
         </div>
       </header>
 
-      <!-- ACCESSIBLE SINGLE-ROW TAB BAR (TOP ON DESKTOP, NATIVE BOTTOM BAR ON MOBILE) -->
-      <nav class="tab-bar-wrap" aria-label="Study modes">
-        <div class="tablist" role="tablist" aria-label="App sections">
-          <button type="button" role="tab" id="tab-guide" aria-selected="true" data-panel="panel-guide" tabindex="0">
-            <span class="tab-ico" aria-hidden="true">📚</span>
-            <span class="tab-label-full">Study Guide</span>
-            <span class="tab-label-short" aria-hidden="true">Guide</span>
-          </button>
-          <button type="button" role="tab" id="tab-practice" aria-selected="false" data-panel="panel-practice" tabindex="-1">
-            <span class="tab-ico" aria-hidden="true">🎯</span>
-            <span class="tab-label-full">Quiz Practice</span>
-            <span class="tab-label-short" aria-hidden="true">Quiz</span>
-          </button>
-          <button type="button" role="tab" id="tab-infinite" aria-selected="false" data-panel="panel-infinite" tabindex="-1">
-            <span class="tab-ico" aria-hidden="true">🎲</span>
-            <span class="tab-label-full">Infinite Mix</span>
-            <span class="tab-label-short" aria-hidden="true">Mix</span>
-          </button>
-          <button type="button" role="tab" id="tab-exam" aria-selected="false" data-panel="panel-exam" tabindex="-1">
-            <span class="tab-ico" aria-hidden="true">📝</span>
-            <span class="tab-label-full">Mock Exams</span>
-            <span class="tab-label-short" aria-hidden="true">Exams</span>
-          </button>
-          <button type="button" role="tab" id="tab-reading" aria-selected="false" data-panel="panel-reading" tabindex="-1">
-            <span class="tab-ico" aria-hidden="true">📖</span>
-            <span class="tab-label-full">Reading Lab</span>
-            <span class="tab-label-short" aria-hidden="true">Read</span>
-          </button>
-          <button type="button" role="tab" id="tab-cards" aria-selected="false" data-panel="panel-cards" tabindex="-1">
-            <span class="tab-ico" aria-hidden="true">🃏</span>
-            <span class="tab-label-full">Flashcards & Writing</span>
-            <span class="tab-label-short" aria-hidden="true">Cards</span>
-          </button>
-          <button type="button" role="tab" id="tab-chapters" aria-selected="false" data-panel="panel-chapters" tabindex="-1">
-            <span class="tab-ico" aria-hidden="true">➕</span>
-            <span class="tab-label-full">Chapters & Upload</span>
-            <span class="tab-label-short" aria-hidden="true">Add</span>
-          </button>
-        </div>
-      </nav>
-    </div>
-
-    <main class="main-content">
-      <!-- ==================== PANEL 1: STUDY GUIDE ==================== -->
-      <section id="panel-guide" role="tabpanel" aria-labelledby="tab-guide">
-        <div class="panel-inner">
-          <div class="hero-banner">
+      <main class="main-content">
+        <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
+        <section id="view-home" role="tabpanel" aria-labelledby="nav-home">
+          <div class="page-header">
             <div>
-              <span class="eyebrow">UNIT 10 IMMERSION MODE</span>
-              <h2>Study in English — translate to Portuguese only when you need it!</h2>
-              <p>Every rule, example, and question is in clear Pre-Intermediate English to train your brain for class and daily life in Ireland. Stuck on something? Click <strong>🌐 PT</strong> on any card or turn on translations in the top bar.</p>
+              <h1>Study Workspace</h1>
+              <p>Choose a unit to study, jump into a general mixed quiz, or attach PDFs and class photos to your units.</p>
             </div>
-            <div class="hero-quick-actions">
-              <button type="button" class="btn-primary" id="hero-start-quiz">🎯 Start Quiz</button>
-              <button type="button" class="btn-secondary" id="hero-start-exam">📝 Take Test 10A</button>
+            <button type="button" class="btn-primary" id="home-upload-btn">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Add PDF / Photos
+            </button>
+          </div>
+
+          <div class="home-stats-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Active Unit</div>
+              <div class="kpi-value" id="kpi-active-unit">Unit 10</div>
+              <div class="kpi-sub" id="kpi-active-sub">Pre-Intermediate</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Questions Mastered</div>
+              <div class="kpi-value" id="kpi-mastered">0</div>
+              <div class="kpi-sub" id="kpi-total-qs">of 185 in unit</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Current Streak</div>
+              <div class="kpi-value" id="kpi-streak">0</div>
+              <div class="kpi-sub">correct in a row</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Saved Files</div>
+              <div class="kpi-value" id="kpi-files">0</div>
+              <div class="kpi-sub">PDFs & class photos</div>
             </div>
           </div>
 
-          <div class="guide-layout">
-            <aside class="guide-sidebar" id="guide-nav" aria-label="Guide topics"></aside>
-            <article class="guide-content" id="guide-body"></article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 2: QUIZ PRACTICE ==================== -->
-      <section id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
-        <div class="panel-inner">
-          <!-- Setup view -->
-          <div id="practice-setup">
-            <div class="section-head">
+          <div class="home-actions-grid">
+            <div class="action-hero-card dark">
               <div>
-                <span class="eyebrow">DYNAMIC PRACTICE</span>
-                <h2>Build your custom quiz session</h2>
-                <p>Pick a topic and how many questions you want. Every answer gives you a clear explanation in English (plus a 1-click Portuguese translation button!).</p>
+                <span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;border-color:transparent;margin-bottom:8px;">RECOMMENDED DAILY</span>
+                <h3>General Practice — Infinite Mix</h3>
+                <p style="margin-top:6px;">Auto-generated 4-option questions with new sentences, never repeating, and no fixed order. Great for daily 10-minute drills.</p>
               </div>
-              <button type="button" class="btn-danger-soft" id="practice-mistakes-btn" hidden>
-                🩹 Review My Mistakes (<span id="mistakes-badge">0</span>)
+              <div>
+                <button type="button" class="btn-outline" id="home-start-mix" style="background:#fff;color:#09090b;border-color:#fff;">
+                  Start General Quiz →
+                </button>
+              </div>
+            </div>
+
+            <div class="action-hero-card">
+              <div>
+                <span class="badge badge-ok" style="margin-bottom:8px;" id="home-active-badge">ACTIVE UNIT</span>
+                <h3 id="home-continue-title">Unit 10 — Movement, Phrasal Verbs & Passive</h3>
+                <p style="margin-top:6px;color:var(--fg-muted);" id="home-continue-desc">Review the Study Guide, take File Test 10A/10B mock exams, practise Reading Lab, and flip flashcards.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="home-open-unit">Open Unit</button>
+                <button type="button" class="btn-outline" id="home-open-exam">Take Mock Exam</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-bar">
+            <h2>Your Chapters & Units</h2>
+            <button type="button" class="btn-outline btn-sm" id="home-new-chapter-btn">+ New Chapter</button>
+          </div>
+
+          <div class="units-grid" id="home-units-grid"></div>
+
+          <details class="roadmap-box">
+            <summary>English File Pre-Intermediate Roadmap (Units 1–12) — Add a unit when you start studying it</summary>
+            <div class="roadmap-grid" id="roadmap-grid"></div>
+          </details>
+        </section>
+
+        <!-- ==================== VIEW 2: STUDY UNIT ==================== -->
+        <section id="view-unit" role="tabpanel" aria-labelledby="nav-unit" hidden>
+          <div class="page-header" style="margin-bottom:16px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <span class="badge badge-primary" id="unit-view-badge">Unit 10</span>
+                <span style="font-size:12px;color:var(--fg-muted);" id="unit-view-sub">English File Pre-Intermediate</span>
+              </div>
+              <h1 id="unit-view-title">Unit 10 — Movement, Phrasal Verbs & Passive</h1>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline btn-sm" id="unit-open-files-btn">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Unit Files (<span id="unit-files-count">0</span>)
               </button>
             </div>
+          </div>
 
-            <div class="topic-grid" id="topic-grid"></div>
+          <!-- CLEAN SEGMENTED SUB-TABS -->
+          <div class="segmented-bar" role="tablist" aria-label="Unit study modes" id="unit-subtabs">
+            <button type="button" class="seg-btn" role="tab" data-sub="sub-guide" aria-selected="true">Guide</button>
+            <button type="button" class="seg-btn" role="tab" data-sub="sub-practice" aria-selected="false">Quiz Practice</button>
+            <button type="button" class="seg-btn" role="tab" data-sub="sub-exam" aria-selected="false">Mock Exam</button>
+            <button type="button" class="seg-btn" role="tab" data-sub="sub-reading" aria-selected="false">Reading</button>
+            <button type="button" class="seg-btn" role="tab" data-sub="sub-cards" aria-selected="false">Flashcards</button>
+            <button type="button" class="seg-btn" role="tab" data-sub="sub-writing" aria-selected="false">Writing</button>
+          </div>
 
-            <div class="setup-footer-card">
-              <div class="setup-controls">
-                <div class="control-group">
-                  <label for="quiz-count-select">Questions:</label>
-                  <select id="quiz-count-select">
-                    <option value="10">10 questions (Quick)</option>
-                    <option value="20" selected>20 questions (Recommended)</option>
-                    <option value="35">35 questions (Deep Practice)</option>
-                    <option value="all">All questions in topic</option>
-                  </select>
+          <!-- SUB 1: STUDY GUIDE -->
+          <div id="sub-guide" class="unit-subpanel">
+            <div class="guide-layout">
+              <aside class="guide-sidebar" id="guide-nav" aria-label="Guide topics"></aside>
+              <article class="guide-content" id="guide-body"></article>
+            </div>
+          </div>
+
+          <!-- SUB 2: QUIZ PRACTICE -->
+          <div id="sub-practice" class="unit-subpanel" hidden>
+            <div id="practice-setup">
+              <div class="section-bar">
+                <div>
+                  <h3>Choose a topic to practise</h3>
+                  <p style="font-size:13px;color:var(--fg-muted);margin-top:2px;">All multiple-choice questions have 4 options. Click any dotted word in a sentence to see its meaning.</p>
                 </div>
-                <div class="control-group">
+                <button type="button" class="btn-danger-soft btn-sm" id="practice-mistakes-btn" hidden>
+                  Review Mistakes (<span id="mistakes-badge">0</span>)
+                </button>
+              </div>
+
+              <div class="topic-grid" id="topic-grid"></div>
+
+              <div class="setup-footer-card">
+                <div class="setup-controls">
+                  <div class="control-group">
+                    <label for="quiz-count-select">Questions:</label>
+                    <select id="quiz-count-select">
+                      <option value="10">10 questions</option>
+                      <option value="20" selected>20 questions</option>
+                      <option value="35">35 questions</option>
+                      <option value="all">All in topic</option>
+                    </select>
+                  </div>
                   <label class="checkbox-label">
                     <input type="checkbox" id="quiz-hard-mode" />
-                    <span>Challenge Mode (hide word bank / type answers)</span>
+                    <span>Challenge mode (type answers / hide word bank)</span>
                   </label>
                 </div>
-              </div>
-              <button type="button" class="btn-primary btn-lg" id="start-practice-btn">
-                Start Practice →
-              </button>
-            </div>
-          </div>
-
-          <!-- Active quiz view -->
-          <div id="practice-active" hidden>
-            <div class="quiz-topbar">
-              <button type="button" class="btn-ghost" id="exit-practice-btn">← Change topic</button>
-              <div class="quiz-meta">
-                <span class="pill-badge" id="pq-category-badge">Topic</span>
-                <span class="quiz-counter" id="pq-counter">1 / 20</span>
-              </div>
-              <div class="quiz-score-mini">
-                ✅ <span id="pq-correct-count">0</span> &nbsp; ❌ <span id="pq-wrong-count">0</span>
-              </div>
-            </div>
-            <progress id="pq-progress" value="0" max="100"></progress>
-
-            <div class="question-card" id="pq-card"></div>
-          </div>
-
-          <!-- Summary view -->
-          <div id="practice-summary" hidden></div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 2.5: INFINITE GENERATOR ==================== -->
-      <section id="panel-infinite" role="tabpanel" aria-labelledby="tab-infinite" hidden>
-        <div class="panel-inner">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">AUTO-GENERATED • NEVER REPEATS • NO FIXED ORDER</span>
-              <h2>🎲 Infinite Mix Generator</h2>
-              <p>Every question is built fresh on the spot with new sentences, names, countries, Ireland contexts, and fresh distractors — so you truly master the rules instead of memorizing fixed questions!</p>
-            </div>
-            <div class="inf-stats-wrap">
-              <span class="stat-pill" title="Unique auto-generated questions completed">
-                ✨ <strong id="inf-unique-count">0</strong> <span class="stat-label">unique done</span>
-              </span>
-              <button type="button" class="btn-ghost" id="inf-reset-seen-btn" title="Allow previously seen generated sentences again">
-                ↺ Reset history
-              </button>
-            </div>
-          </div>
-
-          <div class="inf-controls-card">
-            <div class="inf-topics-row" id="inf-topics-row" aria-label="Filter topics for generator"></div>
-            <div class="inf-bar-bottom">
-              <label class="checkbox-label">
-                <input type="checkbox" id="inf-mcq-only" />
-                <span>4-Option MCQ only (A, B, C, D)</span>
-              </label>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn-outline" id="inf-skip-btn">🔀 New Random Question</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="question-card" id="inf-card"></div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 3: MOCK EXAMS ==================== -->
-      <section id="panel-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
-        <div class="panel-inner">
-          <div id="exam-setup">
-            <div class="section-head">
-              <div>
-                <span class="eyebrow">REAL EXAM FORMAT</span>
-                <h2>Full File Test Mock Exams</h2>
-                <p>Just like the real paper test: <strong>Grammar</strong> + <strong>Vocabulary</strong> + <strong>Pronunciation</strong>. Choose between instant feedback to learn as you go, or pure exam mode with your full score report at the end.</p>
+                <button type="button" class="btn-primary" id="start-practice-btn">Start Practice →</button>
               </div>
             </div>
 
-            <div class="exam-options-bar">
-              <label class="checkbox-label">
-                <input type="checkbox" id="exam-instant-feedback" checked />
-                <span>Show explanation right after each question (best for learning)</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" id="exam-timer-toggle" checked />
-                <span>Show timer</span>
-              </label>
+            <div id="practice-active" hidden>
+              <div class="quiz-topbar">
+                <button type="button" class="btn-ghost btn-sm" id="exit-practice-btn">← Back to topics</button>
+                <div class="quiz-meta">
+                  <span class="badge badge-primary" id="pq-category-badge">Topic</span>
+                  <span class="quiz-counter" id="pq-counter">1 / 20</span>
+                </div>
+                <div class="quiz-score-mini">
+                  <span style="color:var(--ok)">✓ <span id="pq-correct-count">0</span></span>
+                  <span style="color:var(--err)">✕ <span id="pq-wrong-count">0</span></span>
+                </div>
+              </div>
+              <progress id="pq-progress" value="0" max="100"></progress>
+              <div class="question-card" id="pq-card"></div>
             </div>
 
-            <div class="exam-cards-grid" id="exam-cards-grid">
-              <div class="exam-choice-card">
-                <span class="exam-tag tag-coral">OFFICIAL TEST A</span>
-                <h3>File Test 10A</h3>
-                <p>All 50 questions from Version A: expressing movement, phrasal verb word order, passive voice, inventions, sports, phrasal verbs, sounds, and word stress.</p>
-                <ul class="exam-breakdown-list">
-                  <li>Grammar: 20 pts (Ex. 1, 2 & 3)</li>
-                  <li>Vocabulary: 20 pts (Ex. 4, 5 & 6)</li>
-                  <li>Pronunciation: 10 pts (Ex. 7 & 8)</li>
-                </ul>
-                <button type="button" class="btn-primary" data-start-exam="10A">Start File Test 10A</button>
-              </div>
-
-              <div class="exam-choice-card">
-                <span class="exam-tag tag-navy">OFFICIAL TEST B</span>
-                <h3>File Test 10B</h3>
-                <p>Complete Version B (52 questions) with different sentences so you test real understanding instead of memorizing Version A.</p>
-                <ul class="exam-breakdown-list">
-                  <li>Grammar: 22 questions (Ex. 1, 2 & 3)</li>
-                  <li>Vocabulary: 20 questions (Ex. 4, 5 & 6)</li>
-                  <li>Pronunciation: 10 questions (Ex. 7 & 8)</li>
-                </ul>
-                <button type="button" class="btn-primary" data-start-exam="10B">Start File Test 10B</button>
-              </div>
-
-              <div class="exam-choice-card">
-                <span class="exam-tag tag-teal">EXTRA TEST + COUNTRIES</span>
-                <h3>Super Extra Mock Test</h3>
-                <p>40 fresh questions from the Student’s Book and Workbook, including <strong>Countries & Nationalities</strong>, extra passives, sports, and pronunciation traps.</p>
-                <ul class="exam-breakdown-list">
-                  <li>Grammar & Countries: 22 questions</li>
-                  <li>Vocabulary & Sports: 10 questions</li>
-                  <li>Pronunciation: 8 questions</li>
-                </ul>
-                <button type="button" class="btn-secondary" data-start-exam="EXTRA">Start Extra Mock Test</button>
-              </div>
-            </div>
+            <div id="practice-summary" hidden></div>
           </div>
 
-          <div id="exam-active" hidden>
-            <div class="quiz-topbar">
-              <button type="button" class="btn-ghost" id="exit-exam-btn">← Exit exam</button>
-              <div class="quiz-meta">
-                <span class="pill-badge" id="exam-section-badge">GRAMMAR</span>
-                <span class="quiz-counter" id="exam-counter">1 / 50</span>
+          <!-- SUB 3: MOCK EXAMS -->
+          <div id="sub-exam" class="unit-subpanel" hidden>
+            <div id="exam-setup">
+              <div class="exam-options-bar">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="exam-instant-feedback" checked />
+                  <span>Show explanation immediately after each question</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="exam-timer-toggle" checked />
+                  <span>Show timer</span>
+                </label>
               </div>
-              <div class="exam-timer-pill" id="exam-timer">⏱ 00:00</div>
+              <div class="exam-cards-grid" id="exam-cards-grid"></div>
             </div>
-            <progress id="exam-progress" value="0" max="100"></progress>
-            <div class="question-card" id="exam-card"></div>
+
+            <div id="exam-active" hidden>
+              <div class="quiz-topbar">
+                <button type="button" class="btn-ghost btn-sm" id="exit-exam-btn">← Exit exam</button>
+                <div class="quiz-meta">
+                  <span class="badge badge-primary" id="exam-section-badge">GRAMMAR</span>
+                  <span class="quiz-counter" id="exam-counter">1 / 50</span>
+                </div>
+                <div class="exam-timer-pill" id="exam-timer">00:00</div>
+              </div>
+              <progress id="exam-progress" value="0" max="100"></progress>
+              <div class="question-card" id="exam-card"></div>
+            </div>
+
+            <div id="exam-summary" hidden></div>
           </div>
 
-          <div id="exam-summary" hidden></div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 4: READING LAB ==================== -->
-      <section id="panel-reading" role="tabpanel" aria-labelledby="tab-reading" hidden>
-        <div class="panel-inner">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">READING COMPREHENSION (15 POINTS ON THE TEST)</span>
-              <h2>Reading Lab with Clickable Dictionary</h2>
-              <p>Click any <span class="glossary-demo">highlighted word</span> in the article to hear it and see its simple English meaning (plus a Portuguese translation button if you need it!).</p>
+          <!-- SUB 4: READING LAB -->
+          <div id="sub-reading" class="unit-subpanel" hidden>
+            <div class="reading-selector" id="reading-selector"></div>
+            <div class="reading-split">
+              <article class="reading-article-card" id="reading-article"></article>
+              <div class="reading-questions-col" id="reading-questions"></div>
             </div>
           </div>
 
-          <div class="reading-selector" id="reading-selector"></div>
-
-          <div class="reading-split">
-            <article class="reading-article-card" id="reading-article"></article>
-            <div class="reading-questions-col" id="reading-questions"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 5: FLASHCARDS & WRITING ==================== -->
-      <section id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
-        <div class="panel-inner">
-          <div class="sub-switcher">
-            <button type="button" class="sub-btn active" id="sub-flashcards-btn">🃏 Interactive Flashcards</button>
-            <button type="button" class="sub-btn" id="sub-writing-btn">✍️ Exam Writing Lab</button>
-          </div>
-
-          <!-- Flashcards -->
-          <div id="sub-flashcards">
+          <!-- SUB 5: FLASHCARDS -->
+          <div id="sub-cards" class="unit-subpanel" hidden>
             <div class="deck-filter-bar" id="deck-filter-bar"></div>
-
             <div class="flashcard-stage">
               <div class="flashcard-counter-row">
                 <span id="fc-counter">Card 1 of 48</span>
@@ -347,19 +322,19 @@
               <div class="flashcard-scene">
                 <div class="flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="Flip flashcard">
                   <div class="flashcard-face flashcard-front">
-                    <span class="fc-tag" id="fc-tag">Phrasal Verb</span>
+                    <span class="badge" id="fc-tag">Phrasal Verb</span>
                     <div class="fc-front-text" id="fc-front">turn down</div>
-                    <button type="button" class="btn-audio-inline" id="fc-audio-front" title="Listen to pronunciation">🔊 Listen</button>
-                    <span class="fc-hint">Tap or Space to flip • Swipe for next ↻</span>
+                    <button type="button" class="btn-audio-inline" id="fc-audio-front">Listen</button>
+                    <span class="fc-hint">Click or press Space to flip</span>
                   </div>
                   <div class="flashcard-face flashcard-back">
-                    <span class="fc-tag fc-tag-back">Meaning</span>
+                    <span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;border-color:transparent;">Meaning</span>
                     <div class="fc-back-text" id="fc-back">Make the volume lower</div>
                     <p class="fc-example" id="fc-example">Turn the TV down. It’s too loud!</p>
                     <div class="fc-pt-reveal" id="fc-pt-box" hidden></div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-                      <button type="button" class="btn-audio-inline" id="fc-audio-example" title="Listen to example">🔊 Listen</button>
-                      <button type="button" class="btn-translate-dark" id="fc-toggle-pt">🌐 Traduzir (PT)</button>
+                      <button type="button" class="btn-translate-dark" id="fc-audio-example">Listen</button>
+                      <button type="button" class="btn-translate-dark" id="fc-toggle-pt">PT Translation</button>
                     </div>
                   </div>
                 </div>
@@ -367,20 +342,20 @@
 
               <div class="flashcard-actions">
                 <button type="button" class="btn-outline" id="fc-prev">← Previous</button>
-                <button type="button" class="btn-danger-soft" id="fc-review">↻ Review again</button>
-                <button type="button" class="btn-success" id="fc-know">✓ I know this!</button>
+                <button type="button" class="btn-danger-soft" id="fc-review">Review again</button>
+                <button type="button" class="btn-success" id="fc-know">I know this</button>
                 <button type="button" class="btn-outline" id="fc-next">Next →</button>
               </div>
             </div>
           </div>
 
-          <!-- Writing Lab -->
-          <div id="sub-writing" hidden>
+          <!-- SUB 6: WRITING LAB -->
+          <div id="sub-writing" class="unit-subpanel" hidden>
             <div class="writing-grid">
               <div class="writing-prompt-card">
-                <span class="eyebrow">FILE TEST 10 WRITING (10 POINTS)</span>
-                <h3>Write about an invention that has changed your life (100–150 words)</h3>
-                <p>Tick off all 5 exam questions as you write your answer:</p>
+                <span class="badge" style="margin-bottom:8px;">WRITING TASK • 100–150 WORDS</span>
+                <h3>Write about an invention that has changed your life</h3>
+                <p style="font-size:13px;color:var(--fg-muted);margin-top:4px;">Check off all 5 exam prompts as you write:</p>
 
                 <ul class="writing-checklist" id="writing-checklist">
                   <li><label><input type="checkbox" /> 1. <strong>What is the invention?</strong></label></li>
@@ -390,20 +365,18 @@
                   <li><label><input type="checkbox" /> 5. <strong>Do you think there might be a better invention in the future?</strong></label></li>
                 </ul>
 
-                <div class="writing-phrases">
-                  <h4>✨ Useful exam starters (click to insert!):</h4>
-                  <div class="phrase-chips" id="phrase-chips">
-                    <button type="button" class="chip-insert">The invention that has changed my life is </button>
-                    <button type="button" class="chip-insert">It was invented by </button>
-                    <button type="button" class="chip-insert">Before it was invented, people used </button>
-                    <button type="button" class="chip-insert">Nowadays, it is used by millions of people every day. </button>
-                    <button type="button" class="chip-insert">I use it every day because </button>
-                    <button type="button" class="chip-insert">In the future, I think there might be </button>
-                  </div>
+                <h4 style="font-size:12px;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.05em;">Sentence Starters (click to insert)</h4>
+                <div class="phrase-chips">
+                  <button type="button" class="chip-insert">The invention that has changed my life is </button>
+                  <button type="button" class="chip-insert">It was invented by </button>
+                  <button type="button" class="chip-insert">Before it was invented, people used </button>
+                  <button type="button" class="chip-insert">Nowadays, it is used by millions of people every day. </button>
+                  <button type="button" class="chip-insert">I use it every day because </button>
+                  <button type="button" class="chip-insert">In the future, I think there might be </button>
                 </div>
 
                 <details class="model-answer-box">
-                  <summary>👀 See a Model 10/10 Answer (126 words)</summary>
+                  <summary>View model answer (126 words)</summary>
                   <div class="model-answer-text">
                     <p><strong>An invention that has changed my life</strong></p>
                     <p>The invention that has changed my life is the smartphone. The first smartphone was invented by IBM, and today smartphones are used by billions of people all over the world.</p>
@@ -416,108 +389,208 @@
 
               <div class="writing-editor-card">
                 <div class="editor-header">
-                  <h4>Your Draft (auto-saved)</h4>
+                  <h4>Your Draft</h4>
                   <span class="word-counter-badge" id="word-counter-badge">0 words (goal: 100–150)</span>
                 </div>
                 <textarea id="writing-textarea" rows="15" placeholder="The invention that has changed my life is..."></textarea>
                 <div class="editor-footer">
-                  <button type="button" class="btn-ghost" id="writing-clear-btn">Clear draft</button>
-                  <button type="button" class="btn-outline" id="writing-read-btn">🔊 Listen to my text</button>
+                  <button type="button" class="btn-ghost btn-sm" id="writing-clear-btn">Clear</button>
+                  <button type="button" class="btn-outline btn-sm" id="writing-read-btn">Listen to my text</button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ==================== PANEL 6: CHAPTERS & UPLOAD STUDIO ==================== -->
-      <section id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
-        <div class="panel-inner">
-          <div class="section-head">
+        <!-- ==================== VIEW 3: INFINITE MIX ==================== -->
+        <section id="view-infinite" role="tabpanel" aria-labelledby="nav-infinite" hidden>
+          <div class="page-header">
             <div>
-              <span class="eyebrow">WEEKLY CHAPTERS & DAILY STUDY PACKS</span>
-              <h2>➕ Manage Chapters & Upload New Activities</h2>
-              <p>Add a new unit every week or quick daily exercises! Upload a <code>.json</code> pack, paste JSON generated from your class PDFs, or add individual questions, flashcards, and dotted dictionary words by hand.</p>
+              <h1>Infinite Mix</h1>
+              <p>Fresh auto-generated questions with varied sentences and contexts. Questions do not repeat until you reset history.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <div class="stat-chip">Unique done <strong id="inf-unique-count">0</strong></div>
+              <button type="button" class="btn-outline btn-sm" id="inf-reset-seen-btn">Reset history</button>
             </div>
           </div>
 
-          <div class="chapters-studio-grid">
-            <!-- LEFT: Chapter Library & Create New -->
-            <div class="studio-card">
-              <h3>📚 My Study Chapters</h3>
-              <p class="studio-muted">Click any chapter to study it across all tabs (Guide, Quiz, Infinite Mix, Mock Test & Flashcards).</p>
-              <div class="chapter-list" id="chapter-list"></div>
+          <div class="inf-controls-card">
+            <div class="inf-topics-row" id="inf-topics-row" aria-label="Filter topics for generator"></div>
+            <div class="inf-bar-bottom">
+              <label class="checkbox-label">
+                <input type="checkbox" id="inf-mcq-only" />
+                <span>4-Option MCQ only (A, B, C, D)</span>
+              </label>
+              <button type="button" class="btn-outline btn-sm" id="inf-skip-btn">New Random Question</button>
+            </div>
+          </div>
 
-              <form class="create-chapter-form" id="create-chapter-form">
-                <h4>✨ Create a New Chapter / Daily Pack</h4>
-                <div class="form-row-2">
-                  <input type="text" id="new-ch-badge" placeholder="Short tag (e.g. Unit 11 or Day 5)" required />
-                  <input type="text" id="new-ch-title" placeholder="Chapter title (e.g. Used to & Might)" required />
+          <div class="question-card" id="inf-card"></div>
+        </section>
+
+        <!-- ==================== VIEW 4: MATERIALS & UPLOADS (LIBRARY) ==================== -->
+        <section id="view-library" role="tabpanel" aria-labelledby="nav-library" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Materials & Uploads</h1>
+              <p>Store PDFs and class photos per unit offline in your browser, import quiz packs, or add daily items manually.</p>
+            </div>
+          </div>
+
+          <!-- Unit selector bar for Library -->
+          <div class="library-top-bar">
+            <div class="control-group" style="flex-wrap:wrap;">
+              <label for="lib-unit-select">Selected Unit:</label>
+              <select id="lib-unit-select" style="min-width:240px;"></select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline btn-sm" id="lib-study-selected-btn">Study this unit →</button>
+              <button type="button" class="btn-outline btn-sm" id="lib-export-json-btn" hidden>Export .json</button>
+              <button type="button" class="btn-danger-soft btn-sm" id="lib-delete-unit-btn" hidden>Delete unit</button>
+            </div>
+          </div>
+
+          <div class="library-grid">
+            <!-- LEFT: PDFs & PHOTOS VAULT -->
+            <div class="card">
+              <div class="section-bar" style="margin-bottom:12px;">
+                <div>
+                  <h3>PDFs & Class Photos</h3>
+                  <p style="font-size:12px;color:var(--fg-muted);margin-top:2px;">Saved locally in this browser (offline). Click any file to view it full-size.</p>
                 </div>
-                <input type="text" id="new-ch-subtitle" placeholder="Short description (optional, e.g. Class notes - Nov 27)" />
-                <button type="submit" class="btn-primary">+ Create & Switch to Chapter</button>
-              </form>
-            </div>
-
-            <!-- RIGHT: Upload / Paste JSON Pack -->
-            <div class="studio-card">
-              <h3>📥 Upload or Paste a Chapter Pack (.json)</h3>
-              <p class="studio-muted">Fastest way for new chapters! Upload a <code>.json</code> file (try <code>chapters/exemplo-unit11-preview.json</code>!) or paste a JSON pack generated from your PDF/notes.</p>
-
-              <div class="upload-drop-area">
-                <label for="json-file-input" class="btn-secondary" style="cursor:pointer;">📂 Choose .json File to Upload</label>
-                <input type="file" id="json-file-input" accept=".json,application/json" hidden />
-                <button type="button" class="btn-outline" id="copy-ai-prompt-btn">📋 Copy AI Prompt</button>
-                <button type="button" class="btn-ghost" id="download-template-btn">⬇️ Download Template</button>
+                <span class="badge" id="lib-files-badge">0 files</span>
               </div>
 
-              <label for="json-paste-area" style="display:block;font-weight:700;font-size:0.86rem;margin:12px 0 6px;">Or paste JSON directly here:</label>
-              <textarea id="json-paste-area" rows="6" placeholder='{ "badge": "Unit 11", "title": "Unit 11 — Used to", "questions": [ ... ] }'></textarea>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap;">
-                <span id="import-status-msg" class="studio-status"></span>
-                <button type="button" class="btn-primary" id="import-json-paste-btn">✨ Import Chapter</button>
+              <label class="dropzone" id="vault-dropzone" for="vault-file-input">
+                <svg class="icon" style="width:24px;height:24px;color:var(--fg-muted);" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <strong>Drop PDFs or Photos here, or click to browse</strong>
+                <p>Supports PDF worksheets, textbook scans, and board photos (JPG, PNG, WebP)</p>
+                <input type="file" id="vault-file-input" accept=".pdf,image/*" multiple hidden />
+              </label>
+
+              <div id="vault-status" class="studio-status" style="margin-top:8px;"></div>
+              <div class="vault-files-grid" id="vault-files-grid"></div>
+            </div>
+
+            <!-- RIGHT: CREATE UNIT + IMPORT QUIZ PACK (.json) -->
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div class="card">
+                <h3 style="margin-bottom:4px;">Create New Unit or Daily Pack</h3>
+                <p style="font-size:12px;color:var(--fg-muted);margin-bottom:12px;">Keep it simple — create a new unit only when you start studying it.</p>
+                <form class="form-stack" id="create-chapter-form">
+                  <div class="form-row-2">
+                    <div class="field-group">
+                      <label for="new-ch-badge">Tag</label>
+                      <input type="text" id="new-ch-badge" placeholder="Unit 11 or Day 4" required />
+                    </div>
+                    <div class="field-group">
+                      <label for="new-ch-title">Title</label>
+                      <input type="text" id="new-ch-title" placeholder="Used to & Might" required />
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label for="new-ch-subtitle">Description (optional)</label>
+                    <input type="text" id="new-ch-subtitle" placeholder="Class notes & exercises" />
+                  </div>
+                  <div><button type="submit" class="btn-primary">Create Unit</button></div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3 style="margin-bottom:4px;">Import Quiz Pack (.json)</h3>
+                <p style="font-size:12px;color:var(--fg-muted);margin-bottom:12px;">Upload a generated chapter pack (e.g. <code>chapters/exemplo-unit11-preview.json</code>) or copy the AI prompt to convert your PDFs/photos into interactive quizzes.</p>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                  <label for="json-file-input" class="btn-secondary btn-sm" style="cursor:pointer;">Upload .json</label>
+                  <input type="file" id="json-file-input" accept=".json,application/json" hidden />
+                  <button type="button" class="btn-outline btn-sm" id="copy-ai-prompt-btn">Copy AI Prompt</button>
+                  <button type="button" class="btn-ghost btn-sm" id="download-template-btn">Template</button>
+                </div>
+
+                <textarea id="json-paste-area" rows="4" placeholder='Or paste JSON here: { "badge": "Unit 11", "title": "...", "questions": [...] }'></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                  <span id="import-status-msg" class="studio-status"></span>
+                  <button type="button" class="btn-primary btn-sm" id="import-json-paste-btn">Import JSON</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- QUICK DAILY ADD FORM -->
-          <div class="studio-card" style="margin-top:20px;">
-            <div class="quick-add-head">
+          <!-- QUICK DAILY ADD -->
+          <div class="card" style="margin-top:20px;">
+            <div class="section-bar" style="margin-bottom:12px;">
               <div>
-                <h3>⚡ Quick Daily Add (Manual)</h3>
-                <p class="studio-muted" style="margin:2px 0 0;">Learned new words or grammar in class today? Add them in 10 seconds!</p>
+                <h3>Quick Manual Add</h3>
+                <p style="font-size:12px;color:var(--fg-muted);margin-top:2px;">Add a single 4-option question, flashcard, dotted dictionary word, or rule card directly to a unit.</p>
               </div>
               <div class="control-group">
-                <label for="quick-add-target">Add to:</label>
+                <label for="quick-add-target">Save to:</label>
                 <select id="quick-add-target"></select>
               </div>
             </div>
 
-            <div class="quick-add-tabs" id="quick-add-tabs">
-              <button type="button" class="deck-chip active" data-qa-mode="question">🎯 4-Option Question</button>
-              <button type="button" class="deck-chip" data-qa-mode="flashcard">🃏 Flashcard</button>
-              <button type="button" class="deck-chip" data-qa-mode="dictionary">📖 Dotted Dictionary Word</button>
-              <button type="button" class="deck-chip" data-qa-mode="rule">📚 Study Rule Card</button>
+            <div class="deck-filter-bar" id="quick-add-tabs">
+              <button type="button" class="deck-chip active" data-qa-mode="question">4-Option Question</button>
+              <button type="button" class="deck-chip" data-qa-mode="flashcard">Flashcard</button>
+              <button type="button" class="deck-chip" data-qa-mode="dictionary">Dotted Dictionary Word</button>
+              <button type="button" class="deck-chip" data-qa-mode="rule">Study Rule</button>
             </div>
 
-            <form id="quick-add-form" class="quick-add-form"></form>
-            <div id="quick-add-status" class="studio-status" style="margin-top:10px;"></div>
+            <form id="quick-add-form" class="form-stack"></form>
+            <div id="quick-add-status" class="studio-status" style="margin-top:8px;"></div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <!-- NATIVE MODAL DIALOG: QUICK NOTES / CHEAT SHEET -->
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn" data-view="view-home" aria-selected="true">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      Home
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="view-unit" aria-selected="false">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M2 6h7a4 4 0 0 1 4 4v10a3 3 0 0 0-3-3H2z"/><path d="M22 6h-7a4 4 0 0 0-4 4v10a3 3 0 0 1 3-3h8z"/></svg>
+      Unit
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="view-infinite" aria-selected="false">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/></svg>
+      Mix
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="view-library" aria-selected="false">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+      Files
+    </button>
+  </nav>
+
+  <!-- NATIVE MODAL: QUICK NOTES -->
   <dialog id="cheatsheet-dialog" closedby="any" aria-labelledby="cs-title">
-    <div class="sheet-handle" aria-hidden="true"></div>
     <div class="dialog-header">
-      <h1 id="cs-title">📌 Unit 10 Quick Notes & Irregular Verbs</h1>
+      <h1 id="cs-title">Quick Notes & Irregular Verbs</h1>
       <form method="dialog">
-        <button type="submit" class="btn-icon-close" aria-label="Close quick notes">✕</button>
+        <button type="submit" class="btn-outline btn-icon" aria-label="Close">✕</button>
       </form>
     </div>
     <div class="dialog-body" id="cheatsheet-body"></div>
+  </dialog>
+
+  <!-- NATIVE MODAL: PDF / PHOTO PREVIEW -->
+  <dialog id="file-preview-dialog" closedby="any" aria-labelledby="fp-title">
+    <div class="dialog-header">
+      <h1 id="fp-title">File Preview</h1>
+      <form method="dialog">
+        <button type="submit" class="btn-outline btn-icon" aria-label="Close preview">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="preview-media-box" id="fp-media-box"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="fp-meta" style="font-size:12px;color:var(--fg-muted);"></span>
+        <a id="fp-download-link" class="btn-outline btn-sm" download style="text-decoration:none;">Download copy</a>
+      </div>
+    </div>
   </dialog>
 
   <!-- FLOATING INLINE DICTIONARY POPOVER -->
@@ -525,8 +598,8 @@
     <div class="vocab-popover-head">
       <strong id="vp-word">word</strong>
       <div style="display:flex;gap:6px;align-items:center;">
-        <button type="button" class="btn-translate-dark" id="vp-audio" title="Listen">🔊</button>
-        <button type="button" class="btn-ghost" id="vp-close" style="color:#fff;padding:2px 7px;" aria-label="Close">✕</button>
+        <button type="button" class="btn-translate-dark" id="vp-audio" title="Listen">Listen</button>
+        <button type="button" class="btn-ghost btn-icon" id="vp-close" style="color:#fff;" aria-label="Close">✕</button>
       </div>
     </div>
     <div id="vp-en" class="vocab-popover-en"></div>
@@ -537,6 +610,7 @@
   <script src="data-questions.js"></script>
   <script src="dictionary.js"></script>
   <script src="chapters.js"></script>
+  <script src="vault.js"></script>
   <script src="generator.js"></script>
   <script src="app.js"></script>
 </body>
