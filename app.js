@@ -8,6 +8,30 @@
   const READINGS = window.UNIT10_READINGS || [];
   const GEN = window.UNIT10_GENERATOR;
   const DICT = window.UNIT10_DICTIONARY;
+  const CM = window.CHAPTER_MANAGER;
+
+  function isUnit10Active() {
+    return !CM || CM.getActiveChapter().builtin;
+  }
+
+  function getActiveChapter() {
+    return CM ? CM.getActiveChapter() : { id: 'unit10', builtin: true, badge: 'Unit 10', title: 'Unit 10', questions: ALL_QUESTIONS, flashcards: GUIDE.flashcards, readings: READINGS };
+  }
+
+  function getActiveQuestions() {
+    const ch = getActiveChapter();
+    return ch.builtin ? ALL_QUESTIONS : (ch.questions || []);
+  }
+
+  function getActiveFlashcards() {
+    const ch = getActiveChapter();
+    return ch.builtin ? GUIDE.flashcards : (ch.flashcards || []);
+  }
+
+  function getActiveReadings() {
+    const ch = getActiveChapter();
+    return ch.builtin ? READINGS : (ch.readings || []);
+  }
 
   const TOPICS = [
     { id: 'all', icon: '🌈', title: 'All Topics Mixed', desc: 'Everything from Unit 10 mixed together (best full review!)' },
@@ -229,8 +253,10 @@
   }
 
   function updateTopStats() {
-    const total = ALL_QUESTIONS.length;
-    const mastered = state.masteredIds.length;
+    const activeQs = getActiveQuestions();
+    const activeIds = new Set(activeQs.map(q => q.id));
+    const total = activeQs.length;
+    const mastered = state.masteredIds.filter(id => activeIds.has(id)).length;
     document.getElementById('streak-count').textContent = state.streak;
     document.getElementById('mastered-count').textContent = mastered;
     document.getElementById('total-q-count').textContent = total;
@@ -238,11 +264,19 @@
     prog.max = total || 1;
     prog.value = mastered;
 
+    const ch = getActiveChapter();
+    const stamp = document.getElementById('brand-stamp');
+    if (stamp) {
+      const short = String(ch.badge || 'U10').replace(/^Unit\s*/i, 'U').slice(0, 5).toUpperCase();
+      stamp.textContent = short;
+    }
+
+    const activeMistakes = state.mistakeIds.filter(id => activeIds.has(id));
     const mistakesBtn = document.getElementById('practice-mistakes-btn');
     const mistakesBadge = document.getElementById('mistakes-badge');
-    if (state.mistakeIds.length > 0) {
+    if (activeMistakes.length > 0) {
       mistakesBtn.hidden = false;
-      mistakesBadge.textContent = state.mistakeIds.length;
+      mistakesBadge.textContent = activeMistakes.length;
     } else {
       mistakesBtn.hidden = true;
     }
@@ -261,6 +295,14 @@
     saveState();
   }
 
+  function haptic(ms) {
+    try {
+      if (navigator.vibrate) navigator.vibrate(ms || 8);
+    } catch {
+      // ignore on unsupported browsers
+    }
+  }
+
   function switchTab(tabId) {
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     tabs.forEach(tab => {
@@ -269,10 +311,14 @@
       tab.tabIndex = selected ? 0 : -1;
       const panel = document.getElementById(tab.dataset.panel);
       if (panel) panel.hidden = !selected;
-      if (selected) {
+      if (selected && window.innerWidth > 768) {
         tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
     });
+    if (window.innerWidth <= 768) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      haptic(8);
+    }
   }
 
   function initTabs() {
@@ -300,9 +346,13 @@
       startExam('10A');
     });
 
-    document.getElementById('audio-speed-btn').addEventListener('click', () => {
+    document.getElementById('audio-speed-btn').addEventListener('click', (e) => {
       audioSlow = !audioSlow;
+      e.currentTarget.setAttribute('aria-pressed', String(audioSlow));
       document.getElementById('audio-speed-label').textContent = audioSlow ? 'Slow 0.7x' : 'Normal';
+      const shortLbl = document.getElementById('audio-speed-short');
+      if (shortLbl) shortLbl.textContent = audioSlow ? '0.7x' : '1x';
+      haptic(8);
     });
 
     document.getElementById('global-pt-btn').addEventListener('click', () => {
@@ -397,7 +447,77 @@
 
   // ==================== TAB 1: STUDY GUIDE ====================
   function renderGuide() {
+    const ch = getActiveChapter();
     const nav = document.getElementById('guide-nav');
+    const body = document.getElementById('guide-body');
+
+    if (!ch.builtin) {
+      nav.innerHTML = `
+        <button type="button" class="guide-nav-btn active">
+          <span class="guide-nav-icon">📘</span>
+          <span>
+            <span class="guide-nav-badge">${escapeHtml(ch.badge)}</span>
+            <span class="guide-nav-title">${escapeHtml(ch.title)}</span>
+          </span>
+        </button>
+      `;
+
+      const rules = ch.rules || [];
+      const rulesHtml = rules.length === 0
+        ? `<div class="callout amber"><div class="callout-title">No study rules yet in this chapter</div><div>Go to <strong>➕ Chapters & Upload</strong> to add rule cards, questions, flashcards, or import a JSON pack!</div></div>`
+        : `<div class="rule-cards-grid">${rules.map((it, iIdx) => {
+            const uid = `cg-${ch.id}-${iIdx}`;
+            const ptParts = [it.defPt ? `<strong>${escapeHtml(it.defPt)}</strong>` : '', it.exPt ? `<em>${escapeHtml(it.exPt)}</em>` : ''].filter(Boolean).join('<br>');
+            return `
+              <div class="rule-card">
+                <div class="rule-card-top">
+                  <span class="rule-word">${escapeHtml(it.en)}</span>
+                  <div class="rule-card-actions">
+                    ${it.audio ? `<button type="button" class="btn-audio-inline" data-speak="${escapeHtml(it.audio)}">🔊 Listen</button>` : ''}
+                  </div>
+                </div>
+                <div class="rule-pt">${escapeHtml(it.defEn)}</div>
+                ${it.exEn ? `<p class="rule-example-en">${annotateVocab(formatBold(it.exEn), [it.en])}</p>` : ''}
+                ${ptParts ? renderPtToggleBlock(ptParts, uid, true) : ''}
+              </div>
+            `;
+          }).join('')}</div>`;
+
+      body.innerHTML = `
+        <div class="guide-header">
+          <span class="eyebrow">${escapeHtml(ch.badge)}</span>
+          <h3>📘 ${escapeHtml(ch.title)}</h3>
+          <p style="margin:0;color:var(--ink-muted)">${escapeHtml(ch.subtitle)}</p>
+        </div>
+        <div class="guide-section">
+          <h4>Key Grammar & Vocabulary Notes</h4>
+          ${rulesHtml}
+        </div>
+        <div class="guide-cta-bar">
+          <span style="font-weight:700">${(ch.questions || []).length} quiz questions & ${(ch.flashcards || []).length} flashcards ready!</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-outline" id="custom-go-add">➕ Add More Items</button>
+            ${(ch.questions || []).length > 0 ? `<button type="button" class="btn-primary" id="custom-practice-now">🎯 Practice This Chapter →</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => speakEnglish(btn.dataset.speak));
+      });
+      bindPtToggles(body);
+      const goAdd = body.querySelector('#custom-go-add');
+      if (goAdd) goAdd.addEventListener('click', () => switchTab('tab-chapters'));
+      const pracNow = body.querySelector('#custom-practice-now');
+      if (pracNow) pracNow.addEventListener('click', () => {
+        selectedTopic = 'all';
+        renderTopicGrid();
+        switchTab('tab-practice');
+        startPracticeSession('all');
+      });
+      return;
+    }
+
     nav.innerHTML = GUIDE.modules.map(m => `
       <button type="button" class="guide-nav-btn ${m.id === activeGuideId ? 'active' : ''}" data-guide-id="${m.id}">
         <span class="guide-nav-icon">${m.icon}</span>
@@ -416,7 +536,6 @@
     });
 
     const mod = GUIDE.modules.find(m => m.id === activeGuideId) || GUIDE.modules[0];
-    const body = document.getElementById('guide-body');
 
     const sectionsHtml = mod.sections.map((sec, sIdx) => {
       let content = '';
@@ -852,12 +971,42 @@
   }
 
   // ==================== TAB 2: PRACTICE QUIZ ====================
+  function getDynamicTopics() {
+    const activeQs = getActiveQuestions();
+    if (isUnit10Active()) return TOPICS;
+    const map = new Map();
+    for (const q of activeQs) {
+      const cat = q.category || 'general';
+      if (!map.has(cat)) {
+        map.set(cat, {
+          id: cat,
+          icon: '📘',
+          title: q.categoryLabel || cat,
+          desc: `Practice questions from ${q.categoryLabel || cat}`
+        });
+      }
+    }
+    return [
+      { id: 'all', icon: '🌈', title: 'All Questions Mixed', desc: `All questions in ${getActiveChapter().badge}` },
+      ...Array.from(map.values())
+    ];
+  }
+
   function renderTopicGrid() {
     const grid = document.getElementById('topic-grid');
-    grid.innerHTML = TOPICS.map(t => {
+    const activeQs = getActiveQuestions();
+    const topicsList = getDynamicTopics();
+    if (!topicsList.some(t => t.id === selectedTopic)) selectedTopic = 'all';
+
+    if (activeQs.length === 0) {
+      grid.innerHTML = `<div class="callout amber" style="grid-column:1/-1;"><div class="callout-title">No quiz questions in this chapter yet!</div><div>Open the <strong>➕ Chapters & Upload</strong> tab to add 4-option questions or import a JSON file.</div></div>`;
+      return;
+    }
+
+    grid.innerHTML = topicsList.map(t => {
       const count = t.id === 'all'
-        ? ALL_QUESTIONS.length
-        : ALL_QUESTIONS.filter(q => q.category === t.id).length;
+        ? activeQs.length
+        : activeQs.filter(q => q.category === t.id).length;
       return `
         <button type="button" class="topic-card ${selectedTopic === t.id ? 'selected' : ''}" data-topic="${t.id}">
           <div class="topic-card-head">
@@ -881,10 +1030,11 @@
   function startPracticeSession(topicId, customQuestions) {
     const countVal = document.getElementById('quiz-count-select').value;
     const hardMode = document.getElementById('quiz-hard-mode').checked;
+    const activeQs = getActiveQuestions();
 
     let pool = customQuestions
       ? customQuestions.slice()
-      : (topicId === 'all' ? ALL_QUESTIONS.slice() : ALL_QUESTIONS.filter(q => q.category === topicId));
+      : (topicId === 'all' ? activeQs.slice() : activeQs.filter(q => q.category === topicId));
 
     pool = shuffle(pool);
     if (!customQuestions && countVal !== 'all') {
@@ -1008,13 +1158,79 @@
       document.getElementById('practice-setup').hidden = false;
     });
     document.getElementById('practice-mistakes-btn').addEventListener('click', () => {
-      const missed = ALL_QUESTIONS.filter(q => state.mistakeIds.includes(q.id));
+      const missed = getActiveQuestions().filter(q => state.mistakeIds.includes(q.id));
       if (missed.length) startPracticeSession('mistakes', missed);
     });
   }
 
   // ==================== TAB 3: MOCK EXAMS ====================
+  function renderExamSetupCards() {
+    const grid = document.getElementById('exam-cards-grid');
+    if (!grid) return;
+    const ch = getActiveChapter();
+
+    if (ch.builtin) {
+      grid.innerHTML = `
+        <div class="exam-choice-card">
+          <span class="exam-tag tag-coral">OFFICIAL TEST A</span>
+          <h3>File Test 10A</h3>
+          <p>All 50 questions from Version A: expressing movement, phrasal verb word order, passive voice, inventions, sports, phrasal verbs, sounds, and word stress.</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar: 20 pts (Ex. 1, 2 & 3)</li>
+            <li>Vocabulary: 20 pts (Ex. 4, 5 & 6)</li>
+            <li>Pronunciation: 10 pts (Ex. 7 & 8)</li>
+          </ul>
+          <button type="button" class="btn-primary" data-start-exam="10A">Start File Test 10A</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="exam-tag tag-navy">OFFICIAL TEST B</span>
+          <h3>File Test 10B</h3>
+          <p>Complete Version B (52 questions) with different sentences so you test real understanding instead of memorizing Version A.</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar: 22 questions (Ex. 1, 2 & 3)</li>
+            <li>Vocabulary: 20 questions (Ex. 4, 5 & 6)</li>
+            <li>Pronunciation: 10 questions (Ex. 7 & 8)</li>
+          </ul>
+          <button type="button" class="btn-primary" data-start-exam="10B">Start File Test 10B</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="exam-tag tag-teal">EXTRA TEST + COUNTRIES</span>
+          <h3>Super Extra Mock Test</h3>
+          <p>40 fresh questions from the Student’s Book and Workbook, including <strong>Countries & Nationalities</strong>, extra passives, sports, and pronunciation traps.</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar & Countries: 22 questions</li>
+            <li>Vocabulary & Sports: 10 questions</li>
+            <li>Pronunciation: 8 questions</li>
+          </ul>
+          <button type="button" class="btn-secondary" data-start-exam="EXTRA">Start Extra Mock Test</button>
+        </div>
+      `;
+    } else {
+      const qs = getActiveQuestions();
+      grid.innerHTML = `
+        <div class="exam-choice-card">
+          <span class="exam-tag tag-coral">${escapeHtml(ch.badge)} FULL TEST</span>
+          <h3>${escapeHtml(ch.title)}</h3>
+          <p>${qs.length > 0 ? `Take a complete timed mock test with all ${qs.length} questions from this chapter in random order.` : 'Add questions to this chapter in ➕ Chapters & Upload to unlock the mock test!'}</p>
+          ${qs.length > 0 ? `<button type="button" class="btn-primary" data-start-exam="CUSTOM">Start Chapter Test (${qs.length} Qs)</button>` : `<button type="button" class="btn-outline" id="exam-go-add-btn">➕ Add Questions</button>`}
+        </div>
+      `;
+      const addBtn = grid.querySelector('#exam-go-add-btn');
+      if (addBtn) addBtn.addEventListener('click', () => switchTab('tab-chapters'));
+    }
+
+    grid.querySelectorAll('[data-start-exam]').forEach(btn => {
+      btn.addEventListener('click', () => startExam(btn.dataset.startExam));
+    });
+  }
+
   function buildExamQuestions(version) {
+    if (version === 'CUSTOM') {
+      return shuffle(getActiveQuestions()).map(q => ({
+        ...q,
+        examSection: q.categoryLabel || q.category || 'Chapter Test'
+      }));
+    }
     const byCat = (cat, ex) => ALL_QUESTIONS.filter(q => q.category === cat && q.exam === ex);
 
     if (version === '10A' || version === '10B') {
@@ -1192,9 +1408,7 @@
   }
 
   function initExam() {
-    document.querySelectorAll('[data-start-exam]').forEach(btn => {
-      btn.addEventListener('click', () => startExam(btn.dataset.startExam));
-    });
+    renderExamSetupCards();
     document.getElementById('exit-exam-btn').addEventListener('click', () => {
       clearInterval(examTimerInterval);
       document.getElementById('exam-active').hidden = true;
@@ -1205,9 +1419,27 @@
   // ==================== TAB 4: READING LAB ====================
   function renderReadingLab() {
     const sel = document.getElementById('reading-selector');
+    const artEl = document.getElementById('reading-article');
+    const qCol = document.getElementById('reading-questions');
+    const activeReadings = getActiveReadings();
+
+    if (activeReadings.length === 0) {
+      sel.innerHTML = '';
+      artEl.innerHTML = `
+        <span class="eyebrow">${escapeHtml(getActiveChapter().badge)}</span>
+        <h3>No reading articles in this chapter yet</h3>
+        <p style="color:var(--ink-muted)">You can include reading articles when uploading a <code>.json</code> chapter pack, or switch back to <strong>Unit 10</strong> anytime to practise the official File Test 10A/10B reading!</p>
+        <button type="button" class="btn-outline" id="rd-back-u10">📚 Open Unit 10 Readings</button>
+      `;
+      qCol.innerHTML = '';
+      const b = artEl.querySelector('#rd-back-u10');
+      if (b) b.addEventListener('click', () => switchActiveChapter('unit10'));
+      return;
+    }
+
     const buttons = [];
-    READINGS.forEach(r => {
-      Object.entries(r.sets).forEach(([setKey, setObj]) => {
+    activeReadings.forEach(r => {
+      Object.entries(r.sets || {}).forEach(([setKey, setObj]) => {
         const active = r.id === activeReadingId && setKey === activeReadingSetKey;
         buttons.push(`
           <button type="button" class="reading-pill ${active ? 'active' : ''}" data-rid="${r.id}" data-skey="${setKey}">
@@ -1226,10 +1458,8 @@
       });
     });
 
-    const reading = READINGS.find(r => r.id === activeReadingId) || READINGS[0];
+    const reading = activeReadings.find(r => r.id === activeReadingId) || activeReadings[0];
     const setObj = reading.sets[activeReadingSetKey] || Object.values(reading.sets)[0];
-
-    const artEl = document.getElementById('reading-article');
     const parasHtml = reading.paragraphs.map(p => {
       const processed = p.text.replace(/\[\[([^\]]+)\]\]/g, (_, word) => {
         return `<span class="glossary-word" tabindex="0" role="button" data-gword="${escapeHtml(word)}">${escapeHtml(word)}</span>`;
@@ -1290,7 +1520,6 @@
       span.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showDef(); } });
     });
 
-    const qCol = document.getElementById('reading-questions');
     const allItems = [...setObj.mcq, ...setObj.tf];
     const answeredCount = allItems.filter(it => readingAnswers[it.id]).length;
     const correctCount = allItems.filter(it => readingAnswers[it.id] === it.answer).length;
@@ -1380,20 +1609,29 @@
 
   // ==================== TAB 5: FLASHCARDS & WRITING ====================
   function getActiveDeckCards() {
-    if (activeDeck === 'all') return GUIDE.flashcards;
-    if (activeDeck === 'review') return GUIDE.flashcards.filter(c => !state.knownCards.includes(c.id));
-    return GUIDE.flashcards.filter(c => c.deck === activeDeck);
+    const allCards = getActiveFlashcards();
+    if (activeDeck === 'all') return allCards;
+    if (activeDeck === 'review') return allCards.filter(c => !state.knownCards.includes(c.id));
+    return allCards.filter(c => c.deck === activeDeck);
   }
 
   function renderFlashcards() {
-    const decks = [
-      { id: 'all', label: `All (${GUIDE.flashcards.length})` },
-      { id: 'review', label: `To review (${GUIDE.flashcards.filter(c => !state.knownCards.includes(c.id)).length})` },
-      { id: 'phrasal', label: '🧩 Phrasal Verbs' },
-      { id: 'movement', label: '🏃 Movement' },
-      { id: 'countries', label: '🌍 Countries' },
-      { id: 'passive', label: '🔦 Passive' }
-    ];
+    const allCards = getActiveFlashcards();
+    const decks = isUnit10Active()
+      ? [
+          { id: 'all', label: `All (${allCards.length})` },
+          { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` },
+          { id: 'phrasal', label: '🧩 Phrasal Verbs' },
+          { id: 'movement', label: '🏃 Movement' },
+          { id: 'countries', label: '🌍 Countries' },
+          { id: 'passive', label: '🔦 Passive' }
+        ]
+      : [
+          { id: 'all', label: `All (${allCards.length})` },
+          { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` }
+        ];
+
+    if (!decks.some(d => d.id === activeDeck)) activeDeck = 'all';
 
     const bar = document.getElementById('deck-filter-bar');
     bar.innerHTML = decks.map(d => `
@@ -1417,9 +1655,11 @@
 
     if (cards.length === 0) {
       document.getElementById('fc-counter').textContent = '0 cards';
-      document.getElementById('fc-front').textContent = '🎉 You mastered them all!';
-      document.getElementById('fc-back').textContent = 'Well done!';
-      document.getElementById('fc-example').textContent = 'Switch filter to review again.';
+      document.getElementById('fc-known-stat').textContent = `Mastered: 0 / ${allCards.length}`;
+      document.getElementById('fc-tag').textContent = getActiveChapter().badge;
+      document.getElementById('fc-front').textContent = allCards.length === 0 ? 'No flashcards yet' : '🎉 You mastered them all!';
+      document.getElementById('fc-back').textContent = allCards.length === 0 ? 'Add cards in ➕ Chapters & Upload' : 'Well done!';
+      document.getElementById('fc-example').textContent = allCards.length === 0 ? 'Or import a JSON chapter pack!' : 'Switch filter to review again.';
       ptBox.hidden = true;
       return;
     }
@@ -1428,9 +1668,10 @@
     if (fcIndex < 0) fcIndex = cards.length - 1;
     const card = cards[fcIndex];
     const isKnown = state.knownCards.includes(card.id);
+    const knownInActive = allCards.filter(c => state.knownCards.includes(c.id)).length;
 
     document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${cards.length} ${isKnown ? '• ✓ Mastered' : ''}`;
-    document.getElementById('fc-known-stat').textContent = `Mastered: ${state.knownCards.length} / ${GUIDE.flashcards.length}`;
+    document.getElementById('fc-known-stat').textContent = `Mastered: ${knownInActive} / ${allCards.length}`;
     document.getElementById('fc-tag').textContent = card.tag;
     document.getElementById('fc-front').textContent = card.front;
     document.getElementById('fc-back').textContent = card.backEn;
@@ -1462,9 +1703,33 @@
     });
 
     const cardEl = document.getElementById('flashcard-el');
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let swipedRecently = false;
+
+    cardEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    cardEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        swipedRecently = true;
+        fcIndex += dx < 0 ? 1 : -1;
+        haptic(10);
+        renderFlashcards();
+        setTimeout(() => { swipedRecently = false; }, 280);
+      }
+    }, { passive: true });
+
     cardEl.addEventListener('click', (e) => {
-      if (e.target.closest('button')) return;
+      if (swipedRecently || e.target.closest('button')) return;
       cardEl.classList.toggle('flipped');
+      haptic(6);
     });
     cardEl.addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key === 'Enter') {
@@ -1647,8 +1912,15 @@
   }
 
   // ==================== BOOT ====================
+  function registerServiceWorker() {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
   function init() {
     initTabs();
+    initVocabPopover();
     initCheatSheet();
     renderGuide();
     initPractice();
@@ -1657,6 +1929,7 @@
     renderReadingLab();
     initFlashcardsAndWriting();
     updateTopStats();
+    registerServiceWorker();
   }
 
   document.addEventListener('DOMContentLoaded', init);

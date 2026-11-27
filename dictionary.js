@@ -226,10 +226,31 @@ window.UNIT10_DICTIONARY = (function () {
     'indoors': { en: 'inside a building', pt: 'dentro de casa / em ambiente fechado' }
   };
 
-  // Pre-compile regex sorted by phrase length descending
-  const SORTED_KEYS = Object.keys(ENTRIES).sort((a, b) => b.length - a.length);
-  const ESCAPED_PATTERN = SORTED_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  const MATCH_RE = new RegExp(`\\b(${ESCAPED_PATTERN})\\b`, 'gi');
+  // Pre-compile regex sorted by phrase length descending (rebuilt when custom words are added)
+  let MATCH_RE = null;
+
+  function rebuildRegex() {
+    const sorted = Object.keys(ENTRIES).sort((a, b) => b.length - a.length);
+    const pattern = sorted.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    MATCH_RE = new RegExp(`\\b(${pattern})\\b`, 'gi');
+  }
+  rebuildRegex();
+
+  function addEntries(map) {
+    if (!map || typeof map !== 'object') return;
+    let changed = false;
+    for (const [rawKey, val] of Object.entries(map)) {
+      const k = String(rawKey || '').trim().toLowerCase();
+      if (!k || !val) continue;
+      const en = typeof val === 'string' ? val : (val.en || '');
+      const pt = typeof val === 'string' ? val : (val.pt || en);
+      if (en || pt) {
+        ENTRIES[k] = { en: en || pt, pt: pt || en };
+        changed = true;
+      }
+    }
+    if (changed) rebuildRegex();
+  }
 
   function buildExcludeSet(excludeWords) {
     const set = new Set();
@@ -277,6 +298,7 @@ window.UNIT10_DICTIONARY = (function () {
   return {
     ENTRIES,
     annotateHtml,
-    lookup
+    lookup,
+    addEntries
   };
 })();

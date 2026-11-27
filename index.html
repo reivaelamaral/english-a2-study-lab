@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Unit 10 Study Lab — English File Pre-Intermediate</title>
+  <meta name="theme-color" content="#faf7f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Unit 10" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,68 +19,90 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOP PASSPORT HEADER -->
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-stamp" aria-hidden="true">U10</div>
-          <div class="brand-text">
-            <h1>Unit 10 Study Lab</h1>
-            <p>English File Pre-Intermediate • Exam Practice (Ireland Edition)</p>
+    <!-- TOP PASSPORT HEADER + RESPONSIVE NAVIGATION -->
+    <div class="top-chrome">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="brand-stamp" id="brand-stamp" aria-hidden="true">U10</div>
+            <div class="brand-text">
+              <h1>English Study Lab</h1>
+              <div class="chapter-switcher-row">
+                <label for="chapter-switcher" class="sr-only">Active chapter</label>
+                <select id="chapter-switcher" class="chapter-select" title="Switch active chapter or daily study pack"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="topbar-stats">
+            <div class="stat-pill" title="Correct answers in a row">
+              <span class="stat-icon">🔥</span>
+              <span id="streak-count">0</span>
+              <span class="stat-label">streak</span>
+            </div>
+            <div class="stat-pill" title="Mastered questions">
+              <span class="stat-icon">⭐</span>
+              <span id="mastered-count">0</span>/<span id="total-q-count">0</span>
+            </div>
+            <button type="button" class="btn-outline btn-lang-toggle" id="global-pt-btn" aria-pressed="false" aria-label="Toggle Portuguese translations" title="Toggle Portuguese translations everywhere">
+              🌐 <span id="global-pt-label" class="btn-label-hide-mobile">English Only</span><span class="btn-label-mobile-only" aria-hidden="true">PT</span>
+            </button>
+            <button type="button" class="btn-ghost btn-audio-speed" id="audio-speed-btn" aria-pressed="false" aria-label="Toggle English audio speed" title="Toggle English audio speed">
+              🔊 <span id="audio-speed-label" class="btn-label-hide-mobile">Normal</span><span id="audio-speed-short" class="btn-label-mobile-only" aria-hidden="true">1x</span>
+            </button>
+            <button type="button" class="btn-outline" id="open-cheatsheet-btn" aria-label="Quick Notes">
+              📌 <span class="btn-label-hide-mobile">Quick Notes</span>
+            </button>
           </div>
         </div>
 
-        <div class="topbar-stats">
-          <div class="stat-pill" title="Correct answers in a row">
-            <span class="stat-icon">🔥</span>
-            <span id="streak-count">0</span>
-            <span class="stat-label">streak</span>
-          </div>
-          <div class="stat-pill" title="Mastered questions">
-            <span class="stat-icon">⭐</span>
-            <span id="mastered-count">0</span>/<span id="total-q-count">0</span>
-          </div>
-          <button type="button" class="btn-outline btn-lang-toggle" id="global-pt-btn" aria-pressed="false" title="Toggle Portuguese translations everywhere">
-            🌐 <span id="global-pt-label">English Only</span>
-          </button>
-          <button type="button" class="btn-ghost btn-audio-speed" id="audio-speed-btn" title="Toggle English audio speed">
-            🔊 <span id="audio-speed-label">Normal</span>
-          </button>
-          <button type="button" class="btn-outline" id="open-cheatsheet-btn">
-            📌 Quick Notes
-          </button>
+        <div class="mastery-bar-wrap">
+          <label for="overall-progress" class="sr-only">Overall Unit 10 mastery progress</label>
+          <progress id="overall-progress" value="0" max="100"></progress>
         </div>
-      </div>
+      </header>
 
-      <div class="mastery-bar-wrap">
-        <label for="overall-progress" class="sr-only">Overall Unit 10 mastery progress</label>
-        <progress id="overall-progress" value="0" max="100"></progress>
-      </div>
-
-      <!-- ACCESSIBLE SINGLE-ROW TAB BAR -->
+      <!-- ACCESSIBLE SINGLE-ROW TAB BAR (TOP ON DESKTOP, NATIVE BOTTOM BAR ON MOBILE) -->
       <nav class="tab-bar-wrap" aria-label="Study modes">
         <div class="tablist" role="tablist" aria-label="App sections">
           <button type="button" role="tab" id="tab-guide" aria-selected="true" data-panel="panel-guide" tabindex="0">
-            <span class="tab-ico">📚</span> Study Guide
+            <span class="tab-ico" aria-hidden="true">📚</span>
+            <span class="tab-label-full">Study Guide</span>
+            <span class="tab-label-short" aria-hidden="true">Guide</span>
           </button>
           <button type="button" role="tab" id="tab-practice" aria-selected="false" data-panel="panel-practice" tabindex="-1">
-            <span class="tab-ico">🎯</span> Quiz Practice
+            <span class="tab-ico" aria-hidden="true">🎯</span>
+            <span class="tab-label-full">Quiz Practice</span>
+            <span class="tab-label-short" aria-hidden="true">Quiz</span>
           </button>
           <button type="button" role="tab" id="tab-infinite" aria-selected="false" data-panel="panel-infinite" tabindex="-1">
-            <span class="tab-ico">🎲</span> Infinite Mix
+            <span class="tab-ico" aria-hidden="true">🎲</span>
+            <span class="tab-label-full">Infinite Mix</span>
+            <span class="tab-label-short" aria-hidden="true">Mix</span>
           </button>
           <button type="button" role="tab" id="tab-exam" aria-selected="false" data-panel="panel-exam" tabindex="-1">
-            <span class="tab-ico">📝</span> Mock Exams
+            <span class="tab-ico" aria-hidden="true">📝</span>
+            <span class="tab-label-full">Mock Exams</span>
+            <span class="tab-label-short" aria-hidden="true">Exams</span>
           </button>
           <button type="button" role="tab" id="tab-reading" aria-selected="false" data-panel="panel-reading" tabindex="-1">
-            <span class="tab-ico">📖</span> Reading Lab
+            <span class="tab-ico" aria-hidden="true">📖</span>
+            <span class="tab-label-full">Reading Lab</span>
+            <span class="tab-label-short" aria-hidden="true">Read</span>
           </button>
           <button type="button" role="tab" id="tab-cards" aria-selected="false" data-panel="panel-cards" tabindex="-1">
-            <span class="tab-ico">🃏</span> Flashcards & Writing
+            <span class="tab-ico" aria-hidden="true">🃏</span>
+            <span class="tab-label-full">Flashcards & Writing</span>
+            <span class="tab-label-short" aria-hidden="true">Cards</span>
+          </button>
+          <button type="button" role="tab" id="tab-chapters" aria-selected="false" data-panel="panel-chapters" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true">➕</span>
+            <span class="tab-label-full">Chapters & Upload</span>
+            <span class="tab-label-short" aria-hidden="true">Add</span>
           </button>
         </div>
       </nav>
-    </header>
+    </div>
 
     <main class="main-content">
       <!-- ==================== PANEL 1: STUDY GUIDE ==================== -->
@@ -220,7 +250,7 @@
               </label>
             </div>
 
-            <div class="exam-cards-grid">
+            <div class="exam-cards-grid" id="exam-cards-grid">
               <div class="exam-choice-card">
                 <span class="exam-tag tag-coral">OFFICIAL TEST A</span>
                 <h3>File Test 10A</h3>
@@ -320,7 +350,7 @@
                     <span class="fc-tag" id="fc-tag">Phrasal Verb</span>
                     <div class="fc-front-text" id="fc-front">turn down</div>
                     <button type="button" class="btn-audio-inline" id="fc-audio-front" title="Listen to pronunciation">🔊 Listen</button>
-                    <span class="fc-hint">Click or press Space to flip ↻</span>
+                    <span class="fc-hint">Tap or Space to flip • Swipe for next ↻</span>
                   </div>
                   <div class="flashcard-face flashcard-back">
                     <span class="fc-tag fc-tag-back">Meaning</span>
@@ -399,11 +429,88 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== PANEL 6: CHAPTERS & UPLOAD STUDIO ==================== -->
+      <section id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">WEEKLY CHAPTERS & DAILY STUDY PACKS</span>
+              <h2>➕ Manage Chapters & Upload New Activities</h2>
+              <p>Add a new unit every week or quick daily exercises! Upload a <code>.json</code> pack, paste JSON generated from your class PDFs, or add individual questions, flashcards, and dotted dictionary words by hand.</p>
+            </div>
+          </div>
+
+          <div class="chapters-studio-grid">
+            <!-- LEFT: Chapter Library & Create New -->
+            <div class="studio-card">
+              <h3>📚 My Study Chapters</h3>
+              <p class="studio-muted">Click any chapter to study it across all tabs (Guide, Quiz, Infinite Mix, Mock Test & Flashcards).</p>
+              <div class="chapter-list" id="chapter-list"></div>
+
+              <form class="create-chapter-form" id="create-chapter-form">
+                <h4>✨ Create a New Chapter / Daily Pack</h4>
+                <div class="form-row-2">
+                  <input type="text" id="new-ch-badge" placeholder="Short tag (e.g. Unit 11 or Day 5)" required />
+                  <input type="text" id="new-ch-title" placeholder="Chapter title (e.g. Used to & Might)" required />
+                </div>
+                <input type="text" id="new-ch-subtitle" placeholder="Short description (optional, e.g. Class notes - Nov 27)" />
+                <button type="submit" class="btn-primary">+ Create & Switch to Chapter</button>
+              </form>
+            </div>
+
+            <!-- RIGHT: Upload / Paste JSON Pack -->
+            <div class="studio-card">
+              <h3>📥 Upload or Paste a Chapter Pack (.json)</h3>
+              <p class="studio-muted">Fastest way for new chapters! Upload a <code>.json</code> file (try <code>chapters/exemplo-unit11-preview.json</code>!) or paste a JSON pack generated from your PDF/notes.</p>
+
+              <div class="upload-drop-area">
+                <label for="json-file-input" class="btn-secondary" style="cursor:pointer;">📂 Choose .json File to Upload</label>
+                <input type="file" id="json-file-input" accept=".json,application/json" hidden />
+                <button type="button" class="btn-outline" id="copy-ai-prompt-btn">📋 Copy AI Prompt</button>
+                <button type="button" class="btn-ghost" id="download-template-btn">⬇️ Download Template</button>
+              </div>
+
+              <label for="json-paste-area" style="display:block;font-weight:700;font-size:0.86rem;margin:12px 0 6px;">Or paste JSON directly here:</label>
+              <textarea id="json-paste-area" rows="6" placeholder='{ "badge": "Unit 11", "title": "Unit 11 — Used to", "questions": [ ... ] }'></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                <span id="import-status-msg" class="studio-status"></span>
+                <button type="button" class="btn-primary" id="import-json-paste-btn">✨ Import Chapter</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK DAILY ADD FORM -->
+          <div class="studio-card" style="margin-top:20px;">
+            <div class="quick-add-head">
+              <div>
+                <h3>⚡ Quick Daily Add (Manual)</h3>
+                <p class="studio-muted" style="margin:2px 0 0;">Learned new words or grammar in class today? Add them in 10 seconds!</p>
+              </div>
+              <div class="control-group">
+                <label for="quick-add-target">Add to:</label>
+                <select id="quick-add-target"></select>
+              </div>
+            </div>
+
+            <div class="quick-add-tabs" id="quick-add-tabs">
+              <button type="button" class="deck-chip active" data-qa-mode="question">🎯 4-Option Question</button>
+              <button type="button" class="deck-chip" data-qa-mode="flashcard">🃏 Flashcard</button>
+              <button type="button" class="deck-chip" data-qa-mode="dictionary">📖 Dotted Dictionary Word</button>
+              <button type="button" class="deck-chip" data-qa-mode="rule">📚 Study Rule Card</button>
+            </div>
+
+            <form id="quick-add-form" class="quick-add-form"></form>
+            <div id="quick-add-status" class="studio-status" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
   <!-- NATIVE MODAL DIALOG: QUICK NOTES / CHEAT SHEET -->
   <dialog id="cheatsheet-dialog" closedby="any" aria-labelledby="cs-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
     <div class="dialog-header">
       <h1 id="cs-title">📌 Unit 10 Quick Notes & Irregular Verbs</h1>
       <form method="dialog">
@@ -429,6 +536,7 @@
   <script src="data-guide.js"></script>
   <script src="data-questions.js"></script>
   <script src="dictionary.js"></script>
+  <script src="chapters.js"></script>
   <script src="generator.js"></script>
   <script src="app.js"></script>
 </body>

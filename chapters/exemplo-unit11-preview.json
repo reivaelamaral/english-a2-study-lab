@@ -1,0 +1,148 @@
+{
+  "id": "unit11_starter_preview",
+  "badge": "Unit 11",
+  "title": "Unit 11 — Used to, Might & Expressing Agreement",
+  "subtitle": "English File Pre-Intermediate • Starter Pack (Example Upload)",
+  "rules": [
+    {
+      "en": "used to / didn't use to",
+      "defEn": "Talk about past habits or things that were true in the past, but are NOT true now.",
+      "exEn": "I **used to** wear a school uniform. I **didn't use to** like coffee. **Did** you **use to** play rugby?",
+      "defPt": "Usado para hábitos ou fatos do passado que hoje não acontecem mais. Atenção: na negativa e pergunta perde o -d (use to)!",
+      "exPt": "Eu costumava usar uniforme escolar. Eu não costumava gostar de café. Você costumava jogar rugby?"
+    },
+    {
+      "en": "might / might not",
+      "defEn": "Use might + infinitive to say that something is possible in the future (maybe yes, maybe no).",
+      "exEn": "Take an umbrella — it **might** rain later in Dublin. I **might not** go to the party tonight.",
+      "defPt": "Use might para falar de uma possibilidade (talvez sim, talvez não).",
+      "exPt": "Leve um guarda-chuva — pode chover mais tarde em Dublin. Talvez eu não vá à festa hoje à noite."
+    },
+    {
+      "en": "So do I / Neither do I",
+      "defEn": "Agree with a positive sentence using SO + auxiliary + I. Agree with a negative sentence using NEITHER + auxiliary + I.",
+      "exEn": "A: 'I love Irish music.' B: '**So do I!**'\nA: 'I can't swim.' B: '**Neither can I!**'",
+      "defPt": "Concordar com frase positiva: SO + auxiliar + I. Concordar com frase negativa: NEITHER + auxiliar + I.",
+      "exPt": "A: 'Eu amo música irlandesa.' B: 'Eu também!' | A: 'Eu não sei nadar.' B: 'Eu também não!'"
+    }
+  ],
+  "questions": [
+    {
+      "category": "used_to",
+      "categoryLabel": "Used to (11A)",
+      "type": "mcq",
+      "prompt": "Did you _____ wear a uniform at primary school?",
+      "options": ["use to", "used to", "using to", "used"],
+      "answer": "use to",
+      "explainEn": "After <em>Did</em> (and <em>didn't</em>), drop the -d: <strong>Did you use to...?</strong>",
+      "explainPt": "Depois de Did ou didn't, o 'used' perde o -d → <strong>use to</strong>!"
+    },
+    {
+      "category": "used_to",
+      "categoryLabel": "Used to (11A)",
+      "type": "mcq",
+      "prompt": "My brother _____ have long hair, but now he’s bald.",
+      "options": ["used to", "use to", "was used to", "uses to"],
+      "answer": "used to",
+      "explainEn": "In positive sentences about a past state that changed, use <strong>used to</strong> + infinitive.",
+      "explainPt": "Em frases afirmativas sobre algo que era verdade no passado e mudou, usamos <strong>used to</strong>."
+    },
+    {
+      "category": "used_to",
+      "categoryLabel": "Used to (11A)",
+      "type": "mcq",
+      "prompt": "She _____ like vegetables when she was a child, but now she’s a vegetarian.",
+      "options": ["didn't use to", "didn't used to", "not used to", "doesn't use to"],
+      "answer": "didn't use to",
+      "explainEn": "Past negative of <em>used to</em> is <strong>didn't use to</strong> (no -d on <em>use</em>!).",
+      "explainPt": "A negativa no passado é <strong>didn't use to</strong> (sem -d no use!)."
+    },
+    {
+      "category": "might",
+      "categoryLabel": "Might (11B)",
+      "type": "mcq",
+      "prompt": "Don’t wait for me — I _____ be a bit late because of the Dublin traffic.",
+      "options": ["might", "might to", "mights", "am might"],
+      "answer": "might",
+      "explainEn": "<em>Might</em> is a modal verb: never add <em>to</em> or <em>-s</em> → <strong>might be</strong>.",
+      "explainPt": "<em>Might</em> é verbo modal: vai direto antes do verbo normal (sem 'to' e sem 's') → <strong>might be</strong>."
+    },
+    {
+      "category": "might",
+      "categoryLabel": "Might (11B)",
+      "type": "mcq",
+      "prompt": "He isn’t feeling well, so he _____ come to class tomorrow.",
+      "options": ["might not", "doesn't might", "mightn't to", "not might"],
+      "answer": "might not",
+      "explainEn": "The negative of <em>might</em> is simply <strong>might not</strong> + infinitive.",
+      "explainPt": "A forma negativa é sempre <strong>might not</strong> + verbo."
+    },
+    {
+      "category": "so_neither",
+      "categoryLabel": "So / Neither (11C)",
+      "type": "mcq",
+      "prompt": "A: “I’ve never been to Cork.” B: “_____.”",
+      "options": ["Neither have I", "So have I", "Neither did I", "Neither am I"],
+      "answer": "Neither have I",
+      "explainEn": "<em>Never</em> makes the sentence negative → use <strong>Neither</strong> + the same auxiliary (<em>have</em>) + <em>I</em>!",
+      "explainPt": "<em>Never</em> deixa a frase negativa → usamos <strong>Neither</strong> + o mesmo auxiliar (<em>have</em>) + <em>I</em>!"
+    },
+    {
+      "category": "so_neither",
+      "categoryLabel": "So / Neither (11C)",
+      "type": "mcq",
+      "prompt": "A: “I’m really tired after work today.” B: “_____.”",
+      "options": ["So am I", "So do I", "Neither am I", "So I am"],
+      "answer": "So am I",
+      "explainEn": "Positive sentence with verb <em>be</em> (<em>I'm</em>) → <strong>So am I</strong>.",
+      "explainPt": "Frase positiva com verbo TO BE (I'm) → <strong>So am I</strong>."
+    },
+    {
+      "category": "so_neither",
+      "categoryLabel": "So / Neither (11C)",
+      "type": "mcq",
+      "prompt": "A: “I went to Galway last weekend.” B: “_____! Did you enjoy it?”",
+      "options": ["So did I", "So was I", "So do I", "Neither did I"],
+      "answer": "So did I",
+      "explainEn": "Positive Past Simple sentence (<em>went</em>) → auxiliary is <strong>did</strong> → <strong>So did I</strong>!",
+      "explainPt": "Frase positiva no passado simples (went) → auxiliar é <strong>did</strong> → <strong>So did I</strong>!"
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "used to",
+      "backEn": "Past habit or state that is not true anymore",
+      "backPt": "Costumava (hábito/situação do passado)",
+      "example": "I used to hate waking up early.",
+      "tag": "Grammar 11A"
+    },
+    {
+      "front": "might / might not",
+      "backEn": "Maybe / possible in the future",
+      "backPt": "Talvez / pode ser que (não)",
+      "example": "It might rain this afternoon.",
+      "tag": "Grammar 11B"
+    },
+    {
+      "front": "So do I / So did I",
+      "backEn": "Me too! (agreeing with a positive sentence)",
+      "backPt": "Eu também! (concordando com frase positiva)",
+      "example": "A: I love Dublin. B: So do I!",
+      "tag": "Grammar 11C"
+    },
+    {
+      "front": "Neither do I / Neither have I",
+      "backEn": "Me neither! (agreeing with a negative sentence)",
+      "backPt": "Eu também não! (concordando com frase negativa)",
+      "example": "A: I don't like cold weather. B: Neither do I!",
+      "tag": "Grammar 11C"
+    }
+  ],
+  "dictionary": {
+    "uniform": { "en": "special clothes worn by students at school", "pt": "uniforme" },
+    "bald": { "en": "having little or no hair on your head", "pt": "careca" },
+    "umbrella": { "en": "object you hold over your head to keep off the rain", "pt": "guarda-chuva" },
+    "vegetarian": { "en": "a person who does not eat meat or fish", "pt": "vegetariano(a)" },
+    "traffic": { "en": "cars and buses moving along the roads", "pt": "trânsito" }
+  }
+}

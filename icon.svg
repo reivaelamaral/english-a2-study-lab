@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e54454"/>
+      <stop offset="100%" stop-color="#b72736"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="34" y="34" width="444" height="444" rx="84" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6" stroke-dasharray="14 10"/>
+  <text x="256" y="290" text-anchor="middle" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="192" letter-spacing="-8" fill="#ffffff">U10</text>
+  <rect x="148" y="342" width="216" height="48" rx="24" fill="rgba(20,33,61,0.3)"/>
+  <text x="256" y="374" text-anchor="middle" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="3" fill="#ffd166">STUDY LAB</text>
+</svg>
