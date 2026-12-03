@@ -915,11 +915,12 @@
           </div>
         `;
       } else if (sec.type === 'table') {
+        const fmtCell = (c) => String(c).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         content = `
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead><tr>${sec.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-              <tbody>${sec.rows.map(r => `<tr>${r.map((cell, i) => `<td>${i === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join('')}</tr>`).join('')}</tbody>
+              <tbody>${sec.rows.map(r => `<tr>${r.map((cell, i) => `<td>${i === 0 ? `<strong>${fmtCell(cell)}</strong>` : fmtCell(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
             </table>
           </div>
           ${sec.notePt ? renderPtToggleBlock(sec.notePt, `t-${mod.id}-${sIdx}`, false) : ''}
@@ -927,8 +928,47 @@
       } else if (sec.type === 'bullets') {
         const ptList = sec.items.map(i => `• ${i.pt}`).join('<br>');
         content = `
-          <ul class="guide-bullets">${sec.items.map(i => `<li>${i.en}</li>`).join('')}</ul>
+          <ul class="guide-bullets">${sec.items.map(i => `<li>${annotateVocab(i.en, [])}</li>`).join('')}</ul>
           ${renderPtToggleBlock(ptList, `b-${mod.id}-${sIdx}`, false)}
+        `;
+      } else if (sec.type === 'steps') {
+        content = `
+          <div class="guide-steps-list">
+            ${sec.steps.map((st, idx) => `
+              <div class="guide-step-card">
+                <div class="guide-step-num">${idx + 1}</div>
+                <div class="guide-step-body">
+                  <div class="guide-step-title">${st.titleEn}</div>
+                  <div class="guide-step-desc">${annotateVocab(st.bodyEn, [])}</div>
+                  ${st.exampleEn ? `<div class="rule-example-en" style="margin-top:6px;">${annotateVocab(formatBold(st.exampleEn), [])}</div>` : ''}
+                  ${st.pt ? renderPtToggleBlock(st.pt, `st-${mod.id}-${sIdx}-${idx}`, true) : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (sec.type === 'exampleBox') {
+        content = `
+          <div class="example-model-grid">
+            ${sec.models.map((m, idx) => {
+              const speakText = m.paragraphs.map(p => p.replace(/<[^>]+>/g, '').replace(/\*\*/g, '')).join(' ');
+              return `
+                <div class="example-model-card">
+                  <div class="example-model-head">
+                    <div>
+                      <span class="badge" style="margin-bottom:4px;">${escapeHtml(m.badge || 'MODEL TEXT')}</span>
+                      <h5>${escapeHtml(m.title)}</h5>
+                    </div>
+                    <button type="button" class="btn-audio-inline" data-speak="${escapeHtml(speakText)}">Listen</button>
+                  </div>
+                  <div class="example-model-body">
+                    ${m.paragraphs.map(p => `<p>${annotateVocab(p.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), [])}</p>`).join('')}
+                  </div>
+                  ${m.pt ? renderPtToggleBlock(m.pt, `exm-${mod.id}-${sIdx}-${idx}`, false) : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
         `;
       } else if (sec.type === 'stressList') {
         content = `<div class="stress-demo-grid">${sec.words.map(w => {
@@ -942,7 +982,8 @@
 
     const topicMap = {
       movement: 'movement', phrasal: 'phrasal_order', passive: 'passive', countries: 'countries', pronunciation: 'pron_sound',
-      u1_word_order: 'word_order', u1_present: 'present_tenses', u1_people_clothes: 'personality', u1_preps_rel: 'prepositions', u1_practical: 'practical_english', u1_pron: 'pron_sound'
+      u1_word_order: 'word_order', u1_present_simple: 'present_tenses', u1_present_cont: 'present_tenses',
+      u1_people: 'personality', u1_clothes_preps: 'clothes', u1_practical: 'practical_english', u1_pron: 'pron_sound'
     };
     body.innerHTML = `
       <div class="guide-header">
@@ -1417,13 +1458,13 @@
         <div class="exam-choice-card">
           <span class="badge badge-ok" style="align-self:flex-start;">STUDENT’S BOOK & WORKBOOK</span>
           <h3>Coursebook Practice Pack</h3>
-          <p>60 official exercises from Unit 1 Student’s Book (1A–1C, Grammar & Vocab Bank, Practical English) and Workbook.</p>
+          <p>75 official exercises from Unit 1 Student’s Book (1A–1C, Grammar & Vocab Bank, Practical English) and Workbook.</p>
           <ul class="exam-breakdown-list">
-            <li>Grammar & Verbs: 30 Qs (1A Verb Phrases, Word Order, Frequency, Present tenses)</li>
-            <li>Vocabulary & Practical English: 24 Qs (People, Clothes, Hotel & Social English)</li>
+            <li>Grammar & Verbs: 34 Qs (1A Verb Phrases, Word Order, Spelling, Present tenses)</li>
+            <li>Vocabulary & Practical English: 35 Qs (People, Adjectives, Clothes, Hotel & Social English)</li>
             <li>Pronunciation: 6 Qs (Alphabet, Final -s/-es, /ə/ vs /ɜː/)</li>
           </ul>
-          <button type="button" class="btn-outline" data-start-exam="SB_WB">Start Book Pack (60 Qs)</button>
+          <button type="button" class="btn-outline" data-start-exam="SB_WB">Start Book Pack (75 Qs)</button>
         </div>
         <div class="exam-choice-card">
           <span class="badge" style="align-self:flex-start;">NEF TEST BOOKLET</span>

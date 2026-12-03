@@ -7,267 +7,501 @@ window.UNIT1_DATA = {
   title: 'Unit 1 — Word Order, Present Tenses & Describing People',
   subtitle: 'Student’s Book, Workbook, Practical English 1 & File Tests 1A/1B',
 
-  // ==================== STUDY GUIDE ====================
+  // ==================== COMPLETE STUDY GUIDE (7 Educational Modules) ====================
   guide: {
     modules: [
+      // ==================== MODULE 1: 1A WORD ORDER & VERB PHRASES ====================
       {
         id: 'u1_word_order',
-        badge: 'Unit 1A',
-        title: 'Word Order in Questions (QUASI & ASI)',
-        titlePt: 'Ordem das Palavras em Perguntas (QUASI e ASI)',
-        subtitle: 'How to put English questions in the right order every single time',
-        subtitlePt: 'Como montar perguntas em inglês na ordem certa sem errar nunca',
-        introEn: 'In English, questions follow a strict recipe: Question word + Auxiliary + Subject + Infinitive (QUASI). For Yes/No questions, just drop the Question word (ASI)!',
-        introPt: 'Em inglês, quase toda pergunta segue a fórmula QUASI: Palavra de pergunta + Auxiliar (do/does/did/are/can) + Pessoa (Sujeito) + Verbo!',
+        badge: 'Lesson 1A',
+        title: 'How to Make Any Question + Common Verb Phrases',
+        titlePt: 'Como Fazer Qualquer Pergunta em Inglês + Verbos Comuns (1A)',
+        subtitle: 'Simple step-by-step guide to English questions (QUASI / ASI), Question Words & Getting to Know You',
+        subtitlePt: 'Passo a passo bem fácil de como montar perguntas + todas as palavras de pergunta + vocabulário 1A',
+        introEn: 'In Portuguese, you can make a question just by changing your voice ("Você trabalha aqui?"). In English, you MUST change the word order! Good news: there are only TWO simple paths to remember.',
+        introPt: 'Em português basta mudar o tom de voz para fazer uma pergunta ("Você mora aqui?"). Em inglês NÃO funciona assim — você precisa seguir a ordem certa das palavras! A boa notícia: só existem 2 caminhos super fáceis.',
         sections: [
           {
-            heading: '1. The QUASI / ASI Recipe',
-            type: 'table',
-            headers: ['Question word (Q)', 'Auxiliary (A)', 'Subject (S)', 'Infinitive / Main Verb (I)'],
-            rows: [
-              ['Why', 'are', 'they', 'wearing tracksuits?'],
-              ['How many cups of tea', 'did', 'you', 'drink?'],
-              ['Which school', 'does', 'Tessa', 'go to?'],
-              ['What', 'are', 'you', 'studying at university?'],
-              ['— (Yes/No)', 'Do', 'you', 'read the news headlines every day?'],
-              ['— (Yes/No)', 'Can', 'Eryk', 'play any musical instruments?']
-            ],
-            notePt: 'Dica de ouro: o auxiliar (do, does, did, are, can) SEMPRE vem ANTES da pessoa (you, they, Tessa, Eryk)!'
+            heading: '1. The 2 Easy Paths to Ask Any Question (Step-by-Step)',
+            type: 'steps',
+            steps: [
+              {
+                titleEn: 'Path 1 — Questions with BE (am/is/are/was/were) or CAN: Just swap!',
+                bodyEn: 'When the sentence uses <strong>be</strong> or <strong>can</strong>, do NOT use <em>do/does/did</em>. Just move <strong>be/can</strong> in front of the person — like flipping two cards.',
+                exampleEn: 'You **are** from Brazil. → **Are** you from Brazil?  |  He **can** drive. → **Can** he drive?',
+                pt: 'Caminho 1 (verbo BE ou CAN): você NÃO usa do/does/did! Só troca de lugar o verbo com a pessoa, como virar duas cartas: "She is a student" → "Is she a student?"'
+              },
+              {
+                titleEn: 'Path 2 — Questions with ALL other verbs (live, work, like, go, study, have): Call a helper!',
+                bodyEn: 'Normal action verbs cannot jump to the front by themselves. They call a helper word (<strong>do / does / did</strong>) and follow the <strong>QUASI</strong> formula: <em>Question word + Auxiliary + Subject + Infinitive</em>.',
+                exampleEn: '**Where** (Q) + **do** (A) + **you** (S) + **live** (I)?  |  **What** (Q) + **did** (A) + **you** (S) + **do** (I) yesterday?',
+                pt: 'Caminho 2 (todos os outros verbos): verbos normais precisam de um "ajudante" na frente da pessoa! Use <strong>do</strong> (I/you/we/they no presente), <strong>does</strong> (he/she/it no presente) ou <strong>did</strong> (qualquer pessoa no passado).'
+              },
+              {
+                titleEn: 'The Backpack Rule: After DOES or DID, the main verb stays simple!',
+                bodyEn: 'Think of <strong>does</strong> and <strong>did</strong> as carrying the heavy backpack (the <em>-s</em> or the <em>past tense</em>). So the main verb stays light in its normal base form!',
+                exampleEn: '✅ Where **does** your father **work**? (❌ NOT works)  |  ✅ Where **did** she **learn** English? (❌ NOT learnt)',
+                pt: 'Regra da Mochila: o <strong>does</strong> já carrega o "-s" e o <strong>did</strong> já carrega o "passado". Então o verbo principal fica leve, na forma normal! Nunca diga "Where works your father?" nem "did you went?".'
+              }
+            ]
           },
           {
-            heading: '2. Common Verb Phrases (Student’s Book 1A — Getting to Know You)',
+            heading: '2. Question Words Cheat Table (Learn Every One!)',
             type: 'table',
-            headers: ['Verb', 'Common Collocations (1A)', 'Example Question'],
+            headers: ['Question Word', 'Meaning', 'Real-Life Example'],
             rows: [
-              ['be born', 'in Kraków / in Brazil / in 1998', 'Where were you born?'],
-              ['live', 'in a house or a flat / with friends', 'Where do you live?'],
-              ['have', 'brothers and sisters / pets / lunch', 'Do you have any pets?'],
-              ['do', 'exercise / sport / homework', 'Do you do any sport or exercise?'],
-              ['listen to', 'music / dance music / R&B', 'What kind of music do you listen to?'],
-              ['read / watch', 'magazines, emails / TV series, films', 'What TV series do you watch?'],
-              ['speak / study', 'a foreign language / English', 'Can you speak any other languages?'],
-              ['go / get up', 'to bed / to the cinema / get up at 7.00', 'What time do you get up during the week?']
+              ['What ...?', 'Things / jobs / info', '**What** do you do? (= What is your job?)'],
+              ['Where ...?', 'Places', '**Where** were you born? / **Where** do you live?'],
+              ['When ...?', 'Time / dates', '**When** did you start studying English?'],
+              ['Who ...?', 'People', '**Who** do you live with? / **Who** are you talking to?'],
+              ['Why ...?', 'Reason', '**Why** are you learning English?'],
+              ['Which ...?', 'A small choice', '**Which** school does Tessa go to?'],
+              ['How often ...?', 'Frequency', '**How often** do you go to the cinema?'],
+              ['How many ...?', 'Countable quantity', '**How many** cups of coffee do you drink a day?'],
+              ['What time ...?', 'Exact clock time', '**What time** do you usually get up?'],
+              ['What kind of ...?', 'Type / style', '**What kind of** music do you listen to?']
             ],
-            notePt: 'Dica do Student’s Book 1A: para devolver uma pergunta na conversa, diga "And you?", "What about you?" ou repita enfatizando YOU ("Where are YOU from?").'
+            notePt: 'Atenção: expressões com 2 ou 3 palavras (How often, How many cups of tea, What time, What kind of music) ficam SEMPRE grudadas no começo da pergunta!'
           },
           {
-            heading: '3. Common Exam Traps in Word Order',
-            type: 'callout',
-            tone: 'coral',
-            titleEn: 'Watch out for prepositions at the END & "How many..." phrases!',
-            bodyEn: '• Prepositions like <em>to</em> or <em>with</em> stay at the end: <strong>Which school does Tessa go to?</strong> / <strong>Who do you live with?</strong><br>• Keep <em>How many + noun</em> glued together at the start: <strong>How many cups of tea</strong> did you drink?<br>• Always use <em>do/does/did</em> with main verbs: ❌ <em>Where works your father?</em> → ✅ <strong>Where does your father work?</strong><br>• With <em>be</em> or <em>can</em>, just invert: ✅ <strong>Where were you born?</strong> / <strong>Can you play a musical instrument?</strong>',
-            titlePt: 'Pegadinhas clássicas do Student’s Book 1A e das Provas:',
-            bodyPt: '• Preposições como <em>to</em> e <em>with</em> ficam no final: <em>Who do you live with?</em><br>• Com verbos normais use <em>do/does/did</em>: <em>Where does your father work?</em> (nunca "Where works your father?").<br>• Com <em>be</em> e <em>can</em> não usa do/did: apenas inverta!'
+            heading: '3. Common Verb Phrases (Student’s Book 1A — Getting to Know You)',
+            type: 'table',
+            headers: ['Verb', 'Words That Go Together', 'Ready-to-Use Question'],
+            rows: [
+              ['be born', 'in Brazil / in 1998', 'Where were you **born**?'],
+              ['live', 'in a house / in a flat / with friends', 'Do you **live** in a house or a flat?'],
+              ['have', 'brothers and sisters / pets / lunch', 'Do you **have** any pets?'],
+              ['get up / go to bed', 'early / late / at 7.00', 'What time do you usually **get up**?'],
+              ['study / speak', 'English / a foreign language', 'Can you **speak** any other languages?'],
+              ['listen to', 'music / pop / rock / R&B', 'What kind of music do you **listen to**?'],
+              ['watch / read', 'TV series, films / magazines, emails', 'What TV series do you **watch**?'],
+              ['do / go', 'do sport, do exercise / go to the cinema', 'Do you **do** any sport or exercise?']
+            ],
+            notePt: 'Dica para conversar na Irlanda (Student’s Book p. 7): depois de responder, devolva a pergunta dizendo **"And you?"**, **"What about you?"**, ou repetindo a pergunta enfatizando o **YOU** ("Where are YOU from?").'
+          },
+          {
+            heading: '4. Model Dialogue — First Day at English School in Ireland',
+            type: 'exampleBox',
+            models: [
+              {
+                badge: 'CONVERSATION MODEL · 1A',
+                title: 'Meeting a New Classmate',
+                paragraphs: [
+                  '**Ana:** Hi! I’m Ana. **Where are you from?**',
+                  '**Lucas:** Hi Ana! I’m from Brazil, and I’m living in a flat near the city centre. **What about you?**',
+                  '**Ana:** I’m from Poland — I was born in Kraków. **What do you do?**',
+                  '**Lucas:** I’m studying English here, and I work part-time in a café. **How often do you** go out at the weekend?',
+                  '**Ana:** Usually once a week with friends. **What kind of music do you listen to?**',
+                  '**Lucas:** I love rock and indie! **Who do you live with** here in Ireland?'
+                ],
+                pt: '<strong>Ana:</strong> Oi! Sou a Ana. De onde você é? — <strong>Lucas:</strong> Oi Ana! Sou do Brasil e estou morando num apartamento perto do centro. E você? — <strong>Ana:</strong> Sou da Polônia, nasci em Cracóvia. O que você faz? — <strong>Lucas:</strong> Estou estudando inglês aqui e trabalho meio período num café. Com que frequência você sai no fim de semana? — <strong>Ana:</strong> Geralmente uma vez por semana com amigos. Que tipo de música você ouve? — <strong>Lucas:</strong> Adoro rock e indie! Com quem você mora aqui na Irlanda?'
+              }
+            ]
           }
         ]
       },
+
+      // ==================== MODULE 2: 1B PRESENT SIMPLE & FREQUENCY ====================
       {
-        id: 'u1_present',
-        badge: 'Unit 1B & 1C',
-        title: 'Present Simple, Frequency Adverbs & Present Continuous',
-        titlePt: 'Presente Simples, Advérbios de Frequência e Contínuo',
-        subtitle: 'Habits, adverbs of frequency, spelling rules, and actions happening now',
-        subtitlePt: 'Hábitos, advérbios de frequência, ortografia e ações acontecendo agora',
-        introEn: 'Both tenses talk about the present, but they have completely different jobs. Watch time clues like "every day / usually" (Simple) vs "now / today / at the moment / Shhhh! / Listen!" (Continuous).',
-        introPt: 'Os dois falam do presente, mas têm funções diferentes! Olhe as pistas de tempo: "every day / usually" = Simples; "now / today / at the moment / Listen!" = Contínuo (-ing).',
+        id: 'u1_present_simple',
+        badge: 'Lesson 1B',
+        title: 'Present Simple, Spelling (-s/-es) & Frequency Adverbs',
+        titlePt: 'Presente Simples, Regra do -S e Advérbios de Frequência (1B)',
+        subtitle: 'Talking about routines, habits, facts, likes, and how often you do things',
+        subtitlePt: 'Como falar da sua rotina, hábitos, gostos e com que frequência você faz cada coisa',
+        introEn: 'Use the Present Simple for things that happen regularly (every day, usually, at weekends) and things that are always or generally true (where you live, what you like, your job).',
+        introPt: 'Use o Present Simple para tudo que é rotina (todo dia, geralmente, nos fins de semana) e fatos verdadeiros (onde você mora, o que você gosta, seu trabalho).',
         sections: [
           {
-            heading: '1. Side-by-Side Comparison',
-            type: 'versus',
-            left: {
-              word: 'PRESENT SIMPLE',
-              meaningEn: 'Habits, routines, permanent facts, and non-action verbs (love, like, prefer, want, need, know).',
-              meaningPt: 'Hábitos, rotina, fatos fixos e verbos de sentimento/opinião (love, prefer, want, know).',
-              examples: ['I usually work at home. My brother studies English.', 'Fiona drinks four cups of coffee every day.', 'My dog isn’t dangerous. He doesn’t bite.']
-            },
-            right: {
-              word: 'PRESENT CONTINUOUS (be + -ing)',
-              meaningEn: 'Actions happening right now, temporary situations this week/month, or describing a photo/painting.',
-              meaningPt: 'Ações acontecendo agora mesmo, temporariamente (esta semana/mês), ou descrevendo uma foto/pintura.',
-              examples: ['Shhhh! The children are sleeping.', 'Marc lives in Paris, but he’s working in Nice at the moment.', 'In the painting, the woman is pouring milk into a bowl.']
-            }
-          },
-          {
-            heading: '2. Adverbs & Expressions of Frequency (Grammar Bank 1B)',
+            heading: '1. How to Build Present Simple Sentences (I/You/We/They vs He/She/It)',
             type: 'table',
-            headers: ['Rule', 'Correct Sentence', 'Common Mistake'],
+            headers: ['Form', 'I / You / We / They (Normal)', 'He / She / It (The Special Trio!)'],
             rows: [
-              ['BEFORE the main verb', 'We **often go** out on Friday night.', '❌ We go often out.'],
-              ['AFTER the verb BE', 'He **is always** late for work. / She **is never** ill.', '❌ He always is late.'],
-              ['NEVER uses a + verb', 'It **never rains** here in July.', '❌ It doesn’t never rain.'],
-              ['Time expressions at the END', 'I go to the dentist’s **twice a year**. / I visit my mum **once a month**.', '❌ I twice a year go...']
+              ['Positive (+)', 'I **work** in a café. / We **live** in Dublin.', 'He **works** in a café. / She **lives** in Dublin.'],
+              ['Negative (−)', 'I **don’t** like cold weather.', 'He **doesn’t** like cold weather. (NO -s on like!)'],
+              ['Question (?)', '**Do** you **speak** Spanish?', '**Does** she **speak** Spanish? (NO -s on speak!)'],
+              ['Short Answer', 'Yes, I **do**. / No, I **don’t**.', 'Yes, she **does**. / No, she **doesn’t**.']
             ],
-            notePt: 'Regra de ouro: advérbios de frequência (always, usually, often, sometimes, hardly ever, never) vão ANTES do verbo normal e DEPOIS de am/is/are!'
+            notePt: 'Lembre do Trio Especial (<strong>He, She, It</strong> — ou o nome de 1 pessoa, como "My brother", "Maria", "My dog"): na frase afirmativa, o verbo ganha <strong>-s / -es</strong>! Na negativa (<strong>doesn’t</strong>) e na pergunta (<strong>Does</strong>), o verbo perde o -s.'
           },
           {
-            heading: '3. Exam Trap: Non-Action (Stative) Verbs!',
+            heading: '2. Exact Spelling Rules for He / She / It (Grammar Bank 1B)',
+            type: 'cards',
+            items: [
+              { en: 'Normal verbs → add -s', defEn: 'Most verbs simply take -s at the end.', exEn: 'work → **works** · live → **lives** · drink → **drinks** · play → **plays**', defPt: 'A maioria dos verbos só ganha -s.', exPt: 'He works from 9 to 5. She plays tennis.', audio: 'works, lives, drinks, plays' },
+              { en: 'Consonant + y → -ies', defEn: 'If there is a consonant before -y, change -y to -ies! (Vowel + y just adds -s: plays, buys).', exEn: 'study → **studies** · try → **tries** · carry → **carries** (but play → **plays**!)', defPt: 'Consoante + Y vira -IES (vogal + Y só ganha -S!).', exPt: 'My brother studies English. He tries to eat healthy food.', audio: 'studies, tries, carries, plays' },
+              { en: '-ch, -sh, -s, -x → add -es', defEn: 'Verbs ending in hissing sounds take -es (pronounced as an extra syllable /ɪz/).', exEn: 'watch → **watches** · finish → **finishes** · teach → **teaches** · relax → **relaxes**', defPt: 'Terminados em ch, sh, s, x ganham -ES.', exPt: 'José watches a lot of TV. The class finishes at 8.', audio: 'watches, finishes, teaches, relaxes' },
+              { en: '3 Irregulars: go, do, have', defEn: 'Memorize these three super common verbs!', exEn: 'go → **goes** · do → **does** · have → **has**', defPt: 'Os 3 especiais que você usa todo dia!', exPt: 'She goes to the gym. My sister has a lot of hobbies.', audio: 'goes, does, has' }
+            ]
+          },
+          {
+            heading: '3. Adverbs & Expressions of Frequency (0% to 100%)',
+            type: 'table',
+            headers: ['Frequency', 'Word / Phrase', 'Where it goes in the sentence'],
+            rows: [
+              ['100%', '**always**', 'BEFORE main verb / AFTER be: *I **always** drink coffee. He’s **always** late.*'],
+              ['80%', '**usually / normally**', 'BEFORE main verb / AFTER be: *We **usually** eat at home.*'],
+              ['60%', '**often**', 'BEFORE main verb / AFTER be: *They **often** go out on Fridays.*'],
+              ['40%', '**sometimes**', 'BEFORE main verb / AFTER be: *They **sometimes** have breakfast in bed.*'],
+              ['10%', '**hardly ever** (almost never)', 'BEFORE main verb (+ positive verb!): *Kate **hardly ever** sees her family.*'],
+              ['0%', '**never**', 'BEFORE main verb / AFTER be (+ positive verb!): *She’s **never** ill. It **never** rains.*'],
+              ['At the END', '**every day / once a week / twice a year**', 'Always at the END: *I go to the dentist’s **twice a year**.*']
+            ],
+            notePt: 'Pegadinha nº 1 da prova: ❌ "He always is late" está ERRADO! Com <strong>am / is / are</strong>, o advérbio vem DEPOIS: ✅ <strong>He is always late</strong>. E nunca junte "doesn’t" com "never" (use ✅ <em>It never rains</em>).'
+          }
+        ]
+      },
+
+      // ==================== MODULE 3: 1C PRESENT CONTINUOUS VS SIMPLE ====================
+      {
+        id: 'u1_present_cont',
+        badge: 'Lesson 1C',
+        title: 'Present Continuous vs Present Simple & Describing Photos',
+        titlePt: 'Presente Contínuo (-ing) vs Simples e Como Descrever Fotos (1C)',
+        subtitle: 'Right now vs routines, -ing spelling rules, non-action verbs, and picture description',
+        subtitlePt: 'Agora vs rotina, regras do -ing, verbos proibidos no -ing e como descrever fotos',
+        introEn: 'The Present Continuous (am / is / are + verb-ing) is like a live camera showing what is happening RIGHT NOW, around now temporarily, or inside a photo.',
+        introPt: 'Pense no Present Continuous (am/is/are + verbo com -ing) como uma câmera ligada ao vivo: ele mostra o que está acontecendo AGORA, temporariamente, ou dentro de uma foto!',
+        sections: [
+          {
+            heading: '1. The 3 Jobs of Present Continuous (Step-by-Step)',
+            type: 'steps',
+            steps: [
+              {
+                titleEn: 'Job 1 — Actions happening RIGHT NOW (at this exact second)',
+                bodyEn: 'Look for clues like <strong>now, right now, Look!, Listen!, Shhhh!, Be careful!</strong>',
+                exampleEn: 'Shhhh! The children **are sleeping**.  |  Be careful! The baby **is putting** your pen in her mouth!',
+                pt: 'Uso 1 (Agora neste segundo): olhe pistas como "now", "Look!", "Listen!", "Shhhh!".'
+              },
+              {
+                titleEn: 'Job 2 — Temporary situations around now (this week, this month, at the moment)',
+                bodyEn: 'Even if you are not doing it at this exact second, use Present Continuous for temporary life phases.',
+                exampleEn: 'Marc **lives** in Paris (permanent), but he **is working** in Nice **at the moment** (temporary).',
+                pt: 'Uso 2 (Temporário): coisas que estão durando só um tempo — "I’m living in Ireland this year", "I’m working in a shop during the holidays".'
+              },
+              {
+                titleEn: 'Job 3 — Describing what people are doing in a PHOTO or PAINTING',
+                bodyEn: 'Use <strong>There is / There are</strong> for objects, and <strong>Present Continuous</strong> for actions and clothes people are wearing.',
+                exampleEn: 'In the photo, a man **is standing** near a window. He **is wearing** a blue apron and **pouring** milk.',
+                pt: 'Uso 3 (Fotos e pinturas): para objetos use "There is / There are"; para o que as pessoas estão fazendo ou vestindo na imagem, use sempre Present Continuous!'
+              }
+            ]
+          },
+          {
+            heading: '2. Exact -ING Spelling Rules (Grammar Bank 1C)',
+            type: 'table',
+            headers: ['Verb Ending', 'Rule', 'Examples'],
+            rows: [
+              ['Most verbs', 'Just add **-ing**', 'cook → **cooking** · study → **studying** · wear → **wearing**'],
+              ['Silent **-e** at the end', 'Drop the **-e**, add **-ing**', 'live → **living** · make → **making** · write → **writing** · smile → **smiling**'],
+              ['Short **C-V-C** (Consonant-Vowel-Consonant)', 'Double the last letter + **-ing**', 'run → **running** · sit → **sitting** · put → **putting** · swim → **swimming** · stop → **stopping**']
+            ],
+            notePt: 'Atenção: não corte o Y em "studying" (nunca "studing"!) e dobre a última consoante em verbos curtinhos de 1 sílaba como run → running, sit → sitting, put → putting!'
+          },
+          {
+            heading: '3. BIG TRAP: Non-Action (Stative) Verbs — NEVER Use -ING!',
             type: 'callout',
             tone: 'amber',
-            titleEn: 'NEVER use -ing with these verbs on the exam:',
-            bodyEn: '<strong>love, like, hate, prefer, want, need, know, understand, believe</strong>.<br>Even if the sentence says "today" or "now", use Present Simple: ✅ <em>I usually drink tea, but I <strong>want</strong> a coffee today.</em> (❌ NOT <em>am wanting</em>) · ✅ <em>I <strong>need</strong> to find a cash machine.</em>',
-            titlePt: 'Regra de ouro do Grammar Bank 1C e dos e-mails na prova:',
-            bodyPt: 'Os verbos <strong>love, like, prefer, want, need, know</strong> NÃO usam -ing! Mesmo com "today" ou "now", ficam no Present Simple.'
+            titleEn: 'Feelings, wants, and thoughts stay in Present Simple even with "now" or "today":',
+            bodyEn: '• <strong>Feelings:</strong> love, like, hate, prefer<br>• <strong>Wants & Needs:</strong> want, need<br>• <strong>Mind & Knowledge:</strong> know, understand, believe, remember<br>✅ <em>I usually drink tea, but I <strong>want</strong> a coffee today.</em> (❌ NOT <em>I am wanting</em>)<br>✅ <em>I <strong>need</strong> to find a cash machine right now.</em> (❌ NOT <em>I am needing</em>)',
+            titlePt: 'Pegadinha nº 1 das provas 1A/1B e do Workbook:',
+            bodyPt: 'Esses verbos expressam sentimento, vontade ou pensamento (não são ações físicas que você vê acontecer). Por isso <strong>NUNCA</strong> levam -ing, mesmo quando a frase tem "today" ou "right now"!'
+          },
+          {
+            heading: '4. Model Text — How to Describe a Picture (Student’s Book 1C Style)',
+            type: 'exampleBox',
+            models: [
+              {
+                badge: 'PICTURE DESCRIPTION · 1C',
+                title: 'Describing a Scene in a Park (Workbook p. 9)',
+                paragraphs: [
+                  'In this picture, **there are** several people in a sunny park. **In the middle** of the picture, a man **is sitting** on a bench and he **is reading** a newspaper.',
+                  '**Behind** him, **under** a big tree, two boys **are playing** football. **On the right**, a man **is running** in a T-shirt and shorts, and another man **is sleeping** on the grass.',
+                  '**In front of** the bench, **on the left**, a young woman **is riding** a bicycle. She **is wearing** trainers and a hoodie. **On the right**, another woman **is walking** past the bench and **carrying** a shopping bag.'
+                ],
+                pt: 'Nesta imagem, há várias pessoas num parque ensolarado. No meio da foto, um homem está sentado num banco lendo jornal. Atrás dele, embaixo de uma árvore grande, dois meninos estão jogando futebol. À direita, um homem está correndo de camiseta e shorts, e outro está dormindo na grama. Na frente do banco, à esquerda, uma jovem está andando de bicicleta usando tênis e moletom. À direita, outra mulher está passando pelo banco carregando uma sacola.'
+              }
+            ]
           }
         ]
       },
+
+      // ==================== MODULE 4: 1B DESCRIBING PEOPLE (SUPER COMPLETE!) ====================
       {
-        id: 'u1_people_clothes',
-        badge: 'Unit 1B & 1C',
-        title: 'Describing People & Things You Wear',
-        titlePt: 'Descrevendo Pessoas e Roupas (Vocabulary Bank)',
-        subtitle: 'Complete Student’s Book Vocabulary Bank (pp. 150–151) + Workbook 1B & 1C',
-        subtitlePt: 'Todo o vocabulário do Student’s Book e Workbook sobre aparência, personalidade e roupas',
-        introEn: 'Learn the difference between "What does she look like?" (appearance) and "What is she like?" (personality), adjective order for hair, wear vs carry vs dress, and all Unit 1 clothes!',
-        introPt: 'Domine a diferença entre aparência e personalidade, a ordem dos adjetivos de cabelo, wear vs carry vs dress e todas as peças de roupa da Unidade 1!',
+        id: 'u1_people',
+        badge: 'Lesson 1B · Deep Guide',
+        title: 'Describing People: Appearance, Personality & Model Texts',
+        titlePt: 'Descrevendo Pessoas: Guia Completo de Aparência, Personalidade e Textos',
+        subtitle: 'Complete A2 adjective bank, hair order, the 3 "likes", funny vs fun & ready-to-use profile models',
+        subtitlePt: 'Banco completo de adjetivos e características, diferença entre os 3 "likes" e textos prontos!',
+        introEn: 'Describing people is one of the biggest topics in Unit 1 (speaking, reading, writing, and exams!). Here you have every appearance word, 16 personality opposite pairs, and real profile examples.',
+        introPt: 'Descrever pessoas é o coração da Unidade 1 (cai na fala, leitura, redação e prova!). Aqui você tem TODAS as características físicas, 16 pares de personalidade e textos modelo prontos.',
         sections: [
           {
-            heading: '1. Appearance vs Personality — Key Grammar & Politeness Tips (SB p. 150)',
-            type: 'callout',
-            tone: 'teal',
-            titleEn: '4 Student’s Book rules teachers love testing:',
-            bodyEn: '• <strong>What does she look like?</strong> = Appearance (<em>She has long straight blonde hair</em>).<br>• <strong>What is she like?</strong> = Personality (<em>She’s friendly, clever, and generous</em>).<br>• <strong>Hair adjective order:</strong> <em>size → style → colour</em> (✅ <strong>long straight blonde hair</strong> / <strong>short curly red hair</strong>).<br>• <strong>Politeness:</strong> <em>slim</em> = thin in an attractive way; <em>overweight</em> is more polite than <em>fat</em>; <em>handsome</em> is for men, <em>beautiful</em> for women, <em>attractive / good-looking</em> for both.',
-            titlePt: '4 regras do Student’s Book que sempre caem:',
-            bodyPt: '• <strong>What does she look like?</strong> = aparência física. <strong>What is she like?</strong> = jeito/personalidade.<br>• Ordem do cabelo: tamanho → estilo → cor (<em>long straight blonde hair</em>).<br>• Mais educado: use <em>overweight</em> em vez de <em>fat</em>; <em>slim</em> = magro(a) bonito/saudável.'
+            heading: '1. The 3 Questions with "LIKE" That Confuse Everyone!',
+            type: 'table',
+            headers: ['Question', 'What it asks about', 'Example Answer'],
+            rows: [
+              ['What **does** she **look like**?', '**Appearance** (what you see with your eyes)', 'She’s tall and slim, with long wavy brown hair and green eyes.'],
+              ['What **is** she **like**?', '**Personality** (what kind of person she is inside)', 'She’s really friendly, generous, and funny!'],
+              ['What **does** she **like** (doing)?', '**Hobbies & tastes** (what she enjoys)', 'She likes travelling, cooking Italian food, and running.']
+            ],
+            notePt: 'Truque para nunca mais confundir: tem <strong>LOOK</strong> ("olhar") = aparência física! Só <strong>IS ... LIKE</strong> (sem look) = personalidade! Tem <strong>DOES ... LIKE</strong> (sem look) = o que a pessoa gosta!'
           },
           {
-            heading: '2. Personality & Appearance (Exam & Workbook Words)',
+            heading: '2. Complete Appearance Guide (Height, Build, Age, Hair & Face)',
             type: 'cards',
             items: [
-              { en: 'extrovert ≠ shy', defEn: 'Loves meeting new people (extrovert) ≠ nervous with new people (shy).', exEn: 'Tamsin is very **extrovert**, but Paula is really **shy**.', defPt: 'Extrovertido(a) ≠ tímido(a).', exPt: 'Tamsin é muito extrovertida, mas Paula é bem tímida.', audio: 'Tamsin is very extrovert, but Paula is really shy.' },
-              { en: 'talkative ≠ quiet', defEn: 'Talks a lot (talkative) ≠ says very little (quiet).', exEn: 'My sister is very **talkative** – she never stops talking!', defPt: 'Falante ≠ quieto(a).', exPt: 'Minha irmã é muito falante – não para de falar!', audio: 'My sister is very talkative. She never stops talking.' },
-              { en: 'generous ≠ mean', defEn: 'Happy to give/pay (generous) ≠ hates spending money (mean).', exEn: 'Thanks for paying – that was very **generous**. Dan is **mean** – he never pays.', defPt: 'Generoso(a) ≠ pão-duro / mesquinho(a).', exPt: 'Obrigado por pagar – muito generoso. Dan é pão-duro.', audio: 'Thanks for paying, that was very generous. Dan is really mean.' },
-              { en: 'hard-working ≠ lazy', defEn: 'Works hard (hard-working) ≠ avoids work (lazy).', exEn: 'My dad is really **hard-working**. John never does homework – he’s **lazy**.', defPt: 'Esforçado(a) ≠ preguiçoso(a).', exPt: 'Meu pai é muito esforçado. John é preguiçoso.', audio: 'My dad is really hard-working. John is very lazy.' },
-              { en: 'clever ≠ stupid · kind ≠ unkind', defEn: 'Quick at learning (clever) / friendly and good to others (kind).', exEn: 'Imogen is a **clever** girl. That was an **unkind** thing to say.', defPt: 'Esperto(a)/inteligente ≠ bobo · gentil ≠ indelicado.', exPt: 'Imogen é uma garota esperta. Foi algo indelicado de se dizer.', audio: 'Imogen is a clever girl. That was an unkind thing to say.' },
-              { en: 'wear vs carry vs dress (SB p. 151)', defEn: 'WEAR clothes/jewellery/glasses · CARRY bags/cases · DRESS (no object) = how someone dresses.', exEn: 'She’s **wearing** sunglasses and **carrying** a bag. The Italians **dress** very well.', defPt: 'WEAR = vestir/usar no corpo · CARRY = carregar bolsa/mala · DRESS = vestir-se (sem objeto).', exPt: 'Ela está usando óculos e carregando uma bolsa. Os italianos se vestem muito bem.', audio: 'She is wearing sunglasses and carrying a bag. The Italians dress very well.' }
+              { en: 'Height & Build (Altura e Corpo)', defEn: 'tall · medium height · short  |  slim · thin · average build · well-built · athletic · a bit overweight.', exEn: 'He’s **medium height** and **slim**. My uncle is quite **short** and **a bit overweight**.', defPt: 'Use "slim" para magro(a) bonito/saudável, e "a bit overweight" (mais educado que "fat") para acima do peso.', exPt: 'Ele tem altura média e é magro. Meu tio é baixinho e um pouco acima do peso.', audio: 'He is medium height and slim. He is quite short and a bit overweight.' },
+              { en: 'Hair — Order: SIZE → STYLE → COLOUR', defEn: 'Size: long, shoulder-length, medium-length, short, bald (no hair) · Style: straight, wavy, curly, spiky · Colour: blonde/fair, brown, dark, black, red, grey.', exEn: 'She has **long straight blonde hair**. Olga has **long curly red hair**. Jamie is **bald**.', defPt: 'Sempre use a ordem: TAMANHO → ESTILO → COR + hair! (Ex: long straight blonde hair). Cuidado: cabelo é LONG ou SHORT, nunca "tall"!', exPt: 'Ela tem cabelo comprido, liso e loiro. Jamie é careca.', audio: 'She has long straight blonde hair. Olga has long curly red hair. Jamie is bald.' },
+              { en: 'Face, Eyes & Features (Rosto)', defEn: 'big/small eyes · blue, green, brown, hazel eyes · a beard · a moustache · glasses · freckles · a warm smile.', exEn: 'He has **big brown eyes**, **glasses**, a **beard**, and a **moustache**.', defPt: 'Use HAS (ter) para olhos, cabelo, barba, bigode e óculos (ou "wears glasses").', exPt: 'Ele tem olhos castanhos grandes, óculos, barba e bigode.', audio: 'He has big brown eyes, glasses, a beard, and a moustache.' },
+              { en: 'Age & General Look (Idade e Beleza)', defEn: 'in his/her early 20s (20–23), mid-30s (34–36), late 40s (47–49) · handsome (men), beautiful/pretty (women), attractive / good-looking (both).', exEn: 'She’s **in her mid-twenties** and very **attractive**. He’s a **handsome** man in his **early thirties**.', defPt: 'Handsome = bonito (homens) · Beautiful/pretty = bonita (mulheres) · Attractive / good-looking = serve para ambos!', exPt: 'Ela tem uns vinte e poucos anos e é muito atraente.', audio: 'She is in her mid-twenties and very attractive. He is a handsome man.' }
             ]
           },
           {
-            heading: '3. Complete Clothes Vocabulary Bank (SB p. 151 & WB 1C)',
+            heading: '3. Complete Personality Dictionary — 16 Essential A2 Opposite Pairs',
             type: 'table',
-            headers: ['Word', 'Definition / Clue', 'Category'],
+            headers: ['Positive / Trait', 'Opposite', 'Simple Meaning (EN)', 'PT'],
             rows: [
-              ['blouse / shirt / top / T-shirt', 'Blouse = like a shirt for women · T-shirt = casual summer top', 'Tops'],
-              ['cardigan / sweater (jumper) / coat', 'Cardigan = open knitted jumper · Coat = worn outside over clothes', 'Warm wear'],
-              ['suit / dress / skirt / tracksuit', 'Suit = formal jacket + trousers/skirt (job interviews) · Tracksuit = sports', 'Outfits'],
-              ['jeans / trousers / leggings / shorts / tights', 'Plural! Use "a pair of jeans / trousers / tights"', 'Bottoms'],
-              ['pyjamas / underwear / socks', 'Pyjamas = for bed · Underwear = under trousers/top · Socks = keep feet warm', 'Essentials'],
-              ['boots / shoes / trainers / sandals / flip-flops', 'Boots = winter · Trainers = sport · Flip-flops = beach', 'Footwear'],
-              ['belt / cap / hat / gloves / scarf / tie', 'Gloves = hands · Scarf = neck · Hat/cap = head · Tie = with a suit', 'Accessories'],
-              ['ring / bracelet / necklace / earrings', 'Finger / wrist / neck / ears (all are jewellery)', 'Jewellery']
+              ['friendly', 'unfriendly', 'Open, warm, and nice to everyone', 'simpático ≠ antipático'],
+              ['kind', 'unkind', 'Caring, helpful, and good to others', 'gentil ≠ indelicado/maldoso'],
+              ['generous', 'mean', 'Happy to share/pay ≠ hates spending money', 'generoso ≠ pão-duro'],
+              ['funny', 'serious', 'Makes people laugh ≠ rarely jokes', 'engraçado ≠ sério'],
+              ['talkative', 'quiet', 'Likes talking a lot ≠ says very little', 'falante ≠ quieto'],
+              ['extrovert', 'shy', 'Loves meeting new people ≠ nervous with strangers', 'extrovertido ≠ tímido'],
+              ['hard-working', 'lazy', 'Works/studies with effort ≠ avoids work', 'esforçado ≠ preguiçoso'],
+              ['clever / intelligent', 'stupid', 'Quick to learn and understand', 'esperto/inteligente ≠ bobo'],
+              ['polite', 'rude', 'Uses "please/thank you", good manners', 'educado ≠ mal-educado'],
+              ['patient', 'impatient', 'Can wait calmly without getting angry', 'paciente ≠ impaciente'],
+              ['honest', 'dishonest', 'Always tells the truth', 'honesto ≠ desonesto'],
+              ['confident', 'insecure', 'Believes in themselves', 'confiante ≠ inseguro'],
+              ['easy-going', 'stressed', 'Relaxed and easy to get on with', 'tranquilo/de boa ≠ estressado'],
+              ['optimistic / hopeful', 'pessimistic', 'Expects good things to happen', 'otimista ≠ pessimista'],
+              ['calm', 'nervous', 'Relaxed under pressure', 'calmo ≠ nervoso'],
+              ['warm', 'cold', 'Affectionate and welcoming', 'caloroso ≠ frio']
             ],
-            notePt: 'Dica: roupas com duas pernas ou dois pés são sempre PLURAL e aceitam "a pair of..." (a pair of jeans, trainers, boots, tights, shorts, pyjamas).'
+            notePt: 'Dica de ouro do Student’s Book (p. 9): <strong>funny</strong> = pessoa que faz você rir contando piadas; <strong>fun</strong> = pessoa divertida com quem é gostoso passar tempo! ("He’s funny AND he’s fun to be with!").'
+          },
+          {
+            heading: '4. Model Texts — How to Describe a Friend or Yourself (Read & Listen!)',
+            type: 'exampleBox',
+            models: [
+              {
+                badge: 'MODEL TEXT 1 · DESCRIBING A FRIEND',
+                title: 'My Best Friend, Sofia',
+                paragraphs: [
+                  'My best friend’s name is Sofia. She is **in her mid-twenties** and she’s from São Paulo, but **at the moment** she **is living** in Dublin with two housemates. She works as a graphic designer and she really loves her job.',
+                  'Sofia is **medium height** and **slim**. She has **long wavy brown hair**, big dark eyes, and a very **warm smile**. She usually wears casual clothes like jeans, a cosy cardigan, and trainers.',
+                  'When you first meet her, she seems a bit **quiet**, but with close friends she is very **talkative**, **funny**, and **easy-going**. She is also extremely **generous** and **kind** — she always helps everyone. In her free time, she likes photography, travelling, and trying new cafés.'
+                ],
+                pt: 'O nome da minha melhor amiga é Sofia. Ela tem vinte e poucos anos e é de São Paulo, mas no momento está morando em Dublin com duas colegas de casa. Ela trabalha como designer gráfica e ama o trabalho. Sofia tem altura média e é magra. Tem cabelo castanho comprido e ondulado, olhos escuros grandes e um sorriso caloroso. Geralmente usa roupas casuais como jeans, cardigã confortável e tênis. Quando você a conhece parece meio quieta, mas com amigos próximos é muito falante, engraçada e tranquila. Também é muito generosa e gentil.'
+              },
+              {
+                badge: 'MODEL TEXT 2 · DESCRIBING YOURSELF',
+                title: 'My Profile — Exchange Student in Ireland',
+                paragraphs: [
+                  'Hi! My name is Rafael and I’m 26 years old. I’m from Brazil and I’m single. Right now, I **am studying** English in Ireland because I want to improve my career and meet people from all over the world.',
+                  'I’m quite **tall** with **short straight dark hair** and brown eyes. Sometimes I have a **beard**, and I usually wear a T-shirt, a jacket, jeans, and comfortable trainers. My friends say I’m **friendly**, **hard-working**, and **patient**, although I can be a little **shy** when I speak English with strangers!',
+                  'In my free time, I love listening to music, doing exercise, and walking around new neighbourhoods. I’d like to meet **open-minded** and **easy-going** people to practise English and have fun!'
+                ],
+                pt: 'Oi! Meu nome é Rafael e tenho 26 anos. Sou do Brasil e solteiro. Agora estou estudando inglês na Irlanda porque quero melhorar minha carreira e conhecer gente do mundo todo. Sou bem alto, tenho cabelo curto liso escuro e olhos castanhos. Às vezes deixo barba e geralmente uso camiseta, jaqueta, jeans e tênis confortável. Meus amigos dizem que sou simpático, esforçado e paciente, embora eu possa ser um pouco tímido falando inglês com desconhecidos!'
+              }
+            ]
           }
         ]
       },
+
+      // ==================== MODULE 5: 1C CLOTHES, PREPOSITIONS & RELATIVES ====================
       {
-        id: 'u1_preps_rel',
-        badge: 'Unit 1C + Booklet',
-        title: 'Prepositions of Place & Relative Clauses (who/which/where)',
-        titlePt: 'Preposições de Lugar e Pronomes Relativos (who/which/where)',
-        subtitle: 'Describing a photo or room + defining people, things, and places',
-        subtitlePt: 'Como descrever fotos e lugares + explicar o que algo é',
-        introEn: 'In Unit 1C you describe where people and things are in a room or photo — and the Test Booklet also tests defining words with who, which, and where!',
-        introPt: 'Na Unidade 1C você descreve onde coisas e pessoas estão (em fotos e quartos), e o Booklet também cobra definir palavras com who, which e where!',
+        id: 'u1_clothes_preps',
+        badge: 'Lesson 1C + Booklet',
+        title: 'Clothes, Wear/Carry/Dress, Prepositions & Who/Which/Where',
+        titlePt: 'Roupas Completas, Wear/Carry/Dress, Preposições e Who/Which/Where',
+        subtitle: 'Full Vocabulary Bank (35+ items), exact verbs for clothes, describing places, and paraphrasing',
+        subtitlePt: 'Vocabulário completo de roupas, verbos certos, onde as coisas estão e como explicar palavras!',
+        introEn: 'Master every clothing item from the Vocabulary Bank, learn the difference between wear, put on, carry, and dress, describe where things are in a room, and explain any unknown word with who, which, or where!',
+        introPt: 'Aprenda todas as roupas do livro, os verbos certos (wear, put on, carry, dress), as preposições de lugar para descrever fotos/quartos e como explicar palavras com who, which e where!',
         sections: [
           {
-            heading: '1. Prepositions of Place (Watch the "OF" trap!)',
+            heading: '1. Wear vs Put On vs Carry vs Dress (Don’t Mix Them Up!)',
             type: 'cards',
             items: [
-              { en: 'in front of ≠ behind', defEn: 'In front OF (+ noun) = ahead of something. Behind = at the back (NO "of"!).', exEn: 'There’s a big tree **in front of** our house. Who is standing **behind** you?', defPt: 'Na frente de (sempre tem OF!) ≠ atrás de (SEM of!).', exPt: 'Tem uma árvore grande na frente da nossa casa. Quem está atrás de você?', audio: 'There is a big tree in front of our house. Who is standing behind you?' },
-              { en: 'on the wall / in the middle', defEn: 'Flat surfaces (wall, table, floor) = ON. Inside the centre = IN the middle.', exEn: 'My son has posters **on** the walls. That’s me **in** the middle.', defPt: 'Na parede = ON the wall. No meio = IN the middle.', exPt: 'Meu filho tem pôsteres nas paredes. Aquele sou eu no meio.', audio: 'My son has posters on the walls. That is me in the middle.' },
-              { en: 'between / next to / near', defEn: 'Between = in the space separating TWO things. Next to = right beside. Near = close to.', exEn: 'There’s a table **between** my desk and the window. Who do you sit **next to**?', defPt: 'Entre (2 coisas) / ao lado de / perto de.', exPt: 'Tem uma mesa entre minha escrivaninha e a janela. Ao lado de quem você senta?', audio: 'There is a table between my desk and the window. My desk is near the window.' }
+              { en: 'WEAR (estar usando)', defEn: 'The state of having clothes, jewellery, or glasses on your body right now.', exEn: 'She’s **wearing** a blue coat and sunglasses.', defPt: 'Usar / estar vestindo roupas, óculos, joias ou perfume.', exPt: 'Ela está usando um casaco azul e óculos escuros.', audio: 'She is wearing a blue coat and sunglasses.' },
+              { en: 'PUT ON (vestir / colocar agora)', defEn: 'The quick action of putting clothes onto your body (opposite: take off).', exEn: 'It’s freezing! **Put on** your scarf and gloves before going out.', defPt: 'A ação de vestir/colocar a roupa (oposto: take off = tirar).', exPt: 'Está congelando! Coloque seu cachecol e luvas antes de sair.', audio: 'It is freezing! Put on your scarf and gloves.' },
+              { en: 'CARRY (carregar na mão/ombro)', defEn: 'For bags, backpacks, suitcases, umbrellas — things you hold, NOT clothes!', exEn: 'He’s **carrying** a heavy suitcase and a black umbrella.', defPt: 'Carregar bolsa, mochila, mala ou guarda-chuva (nunca use "wear" para bolsa!).', exPt: 'Ele está carregando uma mala pesada e um guarda-chuva preto.', audio: 'He is carrying a heavy suitcase and a black umbrella.' },
+              { en: 'DRESS (vestir-se — SEM objeto)', defEn: 'Describes the style/way people dress (never say "dress a shirt"!).', exEn: 'The Italians **dress** very well. Lucy always **dresses** in black.', defPt: 'Vestir-se bem / se vestir de certo estilo (nunca coloque o nome da roupa logo depois!).', exPt: 'Os italianos se vestem muito bem. Lucy sempre se veste de preto.', audio: 'The Italians dress very well. Lucy always dresses in black.' }
             ]
           },
           {
-            heading: '2. Defining Relative Clauses (Test Booklet)',
+            heading: '2. Complete Things You Wear Bank (Student’s Book p. 151 & Workbook 1C)',
             type: 'table',
-            headers: ['Word', 'Use for...', 'Exam Example'],
+            headers: ['Category', 'Words to Know (with Plural Tip)', 'Quick Meaning'],
             rows: [
-              ['who', 'People', 'A pilot is a person **who** flies a plane.'],
-              ['which', 'Things & Animals', 'A dictionary is a book **which** gives definitions. Kangaroos are animals **which** live in Australia.'],
-              ['where', 'Places (where an action happens)', 'A pharmacy is a shop **where** you can buy medicines.']
+              ['Tops', 'T-shirt, shirt, **blouse**, top, **sweater (jumper)**, **cardigan**', 'Blouse = woman’s shirt · Cardigan = knitted jumper open at front'],
+              ['Outerwear', 'coat, jacket, raincoat, hoodie', 'Worn over your clothes outside when it’s cold or raining'],
+              ['Outfits', '**suit**, dress, skirt, **tracksuit**', 'Suit = formal (job interview) · Tracksuit = matching sports set'],
+              ['Bottoms (Plural!)', 'jeans, **trousers**, **leggings**, shorts, **tights**', 'Always PLURAL! Use **a pair of** trousers / jeans / tights'],
+              ['Home & Under', '**pyjamas**, **underwear**, **socks**, apron', 'Pyjamas = bed · Socks = feet warmers · Apron = kitchen'],
+              ['Footwear (Plural!)', 'shoes, **boots**, **trainers**, **sandals**, **flip-flops**', 'Boots = winter · Trainers = sneakers · Flip-flops = beach'],
+              ['Accessories', 'belt, cap, hat, **gloves**, **scarf**, tie', 'Gloves = hands · Scarf = neck · Tie = formal neck accessory'],
+              ['Jewellery', 'ring, **bracelet**, **necklace**, **earrings**', 'Finger / wrist / neck / ears (uncountable: *jewellery*, no -s!)']
             ],
-            notePt: 'Regra fácil: WHO = pessoas | WHICH = coisas e animais | WHERE = lugares onde algo acontece!'
+            notePt: 'Dica de ouro na Irlanda: lá se fala muito <strong>jumper</strong> (suéter), <strong>trainers</strong> (tênis) e <strong>trousers</strong> (calça social/normal) — exatamente como no livro britânico!'
+          },
+          {
+            heading: '3. Prepositions of Place (Watch the "OF" Trap!)',
+            type: 'table',
+            headers: ['Preposition', 'Needs "OF"?', 'Example Sentence'],
+            rows: [
+              ['**in front of**', 'YES — always OF!', 'There’s a big tree **in front of** our house.'],
+              ['**on the left of / on the right of**', 'YES (before a noun)', 'The painting is **on the left of** the window.'],
+              ['**in the middle of**', 'YES (before a noun)', 'That’s me **in the middle** (of the photo).'],
+              ['**behind**', 'NO "of"!', 'Who’s the man standing **behind** you?'],
+              ['**near / next to / opposite**', 'NO "of"!', 'My desk is **near** the window. Sit **next to** me.'],
+              ['**between ... and ...**', 'Needs TWO things!', 'There’s a table **between** my desk **and** the window.'],
+              ['**on / in / under / above**', 'NO "of"!', 'Posters **on** the wall · Milk **in** the jug · Mirror **above** the table.']
+            ],
+            notePt: 'Pegadinha clássica das provas 1A e 1B: se já existe a palavra <strong>"of"</strong> depois do espaço ("a big tree _____ of our house"), a resposta só pode ser <strong>in front</strong> (nunca "behind"!).'
+          },
+          {
+            heading: '4. Paraphrasing with WHO, WHICH, WHERE (Life-Saver Skill!)',
+            type: 'steps',
+            steps: [
+              {
+                titleEn: 'Use WHO for PEOPLE',
+                bodyEn: 'When you forget a job or person word, say: <em>It’s a person <strong>who</strong>...</em>',
+                exampleEn: 'A pilot is a person **who** flies a plane.  |  A generous person is someone **who** likes giving things.',
+                pt: '<strong>WHO</strong> = para PESSOAS ("é uma pessoa que...").'
+              },
+              {
+                titleEn: 'Use WHICH for THINGS & ANIMALS',
+                bodyEn: 'When you forget the name of an object or animal, say: <em>It’s a thing <strong>which</strong>...</em>',
+                exampleEn: 'A dictionary is a book **which** gives definitions.  |  Kangaroos are animals **which** live in Australia.',
+                pt: '<strong>WHICH</strong> = para COISAS e ANIMAIS ("é uma coisa/animal que...").'
+              },
+              {
+                titleEn: 'Use WHERE for PLACES (where you do an action)',
+                bodyEn: 'When describing a shop, room, or building, say: <em>It’s a place <strong>where</strong> you...</em>',
+                exampleEn: 'A pharmacy is a shop **where** you can buy medicines.  |  A kitchen is a room **where** you cook.',
+                pt: '<strong>WHERE</strong> = para LUGARES onde algo acontece ("é um lugar onde você...").'
+              }
+            ]
           }
         ]
       },
+
+      // ==================== MODULE 6: PRACTICAL ENGLISH 1 ====================
       {
         id: 'u1_practical',
         badge: 'Practical English 1',
         title: 'Hotel Problems, Calling Reception & Social English',
         titlePt: 'Problemas no Hotel, Recepção e Inglês Social (Episódio 1)',
-        subtitle: 'Student’s Book pp. 13–14 & Workbook p. 10 — Real-life phrases for travel & Ireland',
-        subtitlePt: 'Frases reais do livro para ligar na recepção, oferecer ajuda com I’ll e conversar',
-        introEn: 'In Episode 1, Rob calls hotel reception about his air conditioning and wi-fi, and then meets Jenny in New York. Learn the exact polite phrases and offers with I’ll!',
-        introPt: 'No Episódio 1, Rob liga para a recepção sobre o ar-condicionado e o wi-fi e depois encontra Jenny. Aprenda essas frases super úteis para a vida real!',
+        subtitle: 'Student’s Book pp. 13–14 & Workbook p. 10 — Real-life phrases for travel & daily life in Ireland',
+        subtitlePt: 'Diálogo real completo + como oferecer ajuda com I’ll + expressões sociais do dia a dia',
+        introEn: 'In Episode 1, Rob calls hotel reception about problems in his room (air conditioning and wi-fi) and meets Jenny in the evening. These polite phrases are super useful in hotels, hostels, and shared houses in Ireland!',
+        introPt: 'No Episódio 1, Rob liga para a recepção para resolver problemas no quarto e depois encontra Jenny. São frases muito educadas e reais que você usa em hotel, hostel ou casa de intercâmbio!',
         sections: [
           {
-            heading: '1. Calling Reception & Offers with I’ll (SB p. 14 & WB p. 10)',
-            type: 'cards',
-            items: [
-              { en: 'Hello. This is room 613.', defEn: 'How you identify yourself when calling hotel reception (NEVER "I am room 613").', exEn: 'Hello. **This is room 613**. There’s a problem with the air conditioning.', defPt: 'Olá, aqui é do quarto 613 (use "This is", não "I am").', exPt: 'Olá, aqui é do quarto 613. Há um problema com o ar-condicionado.', audio: 'Hello. This is room 613. There is a problem with the air conditioning.' },
-              { en: 'I’m sorry to bother you (again).', defEn: 'Polite way to apologize before asking for help.', exEn: 'Hello. **I’m sorry to bother you** again. I have a problem with the wi-fi.', defPt: 'Desculpe incomodar (novamente).', exPt: 'Olá. Desculpe incomodar de novo. Estou com um problema no wi-fi.', audio: 'Hello. I am sorry to bother you again. I have a problem with the wi-fi.' },
-              { en: 'I’ll send somebody up right now.', defEn: 'Use I’ll (= I will) + verb to offer help immediately.', exEn: 'I’m sorry, sir. **I’ll send somebody up** to look at it right now.', defPt: 'Vou mandar alguém subir agora mesmo ("I’ll" = oferta de ajuda na hora).', exPt: 'Sinto muito, senhor. Vou mandar alguém subir para olhar agora mesmo.', audio: 'I am sorry, sir. I will send somebody up to look at it right now.' },
-              { en: 'I’ll put you through to IT.', defEn: 'Put someone through = connect a phone call to another department.', exEn: 'I can’t get a signal. — I’m sorry, sir. **I’ll put you through to IT**.', defPt: 'Vou transferir você para o TI (put through = transferir ligação).', exPt: 'Não consigo sinal. — Sinto muito, vou transferir para o TI.', audio: 'I cannot get a signal. I will put you through to IT.' }
+            heading: '1. Full Model Dialogue — Calling Hotel Reception (Listen & Repeat!)',
+            type: 'exampleBox',
+            models: [
+              {
+                badge: 'REAL-LIFE DIALOGUE · SB p. 14',
+                title: 'Reporting Room Problems Politely',
+                paragraphs: [
+                  '**Receptionist:** Hello, reception. **How can I help you?**',
+                  '**Guest (Rob):** Hello. **This is room 613.** **There’s a problem with** the air conditioning. It isn’t working, and it’s very hot in my room.',
+                  '**Receptionist:** I’m sorry, sir. **I’ll send somebody up** to look at it right now.',
+                  '**Guest (Rob):** Thank you.',
+                  '*(Ten minutes later...)*',
+                  '**Guest (Rob):** Hello. **I’m sorry to bother you again.** This is room 613. **I have a problem with** the wi-fi. **I can’t get a signal.**',
+                  '**Receptionist:** I’m sorry, sir. **I’ll put you through to IT.**',
+                  '**Guest (Rob):** Thanks.'
+                ],
+                pt: '<strong>Recepção:</strong> Olá, recepção. Como posso ajudar? — <strong>Hóspede:</strong> Olá. Aqui é do quarto 613. Há um problema com o ar-condicionado. Não está funcionando e está muito quente no meu quarto. — <strong>Recepção:</strong> Sinto muito, senhor. Vou mandar alguém subir para olhar agora mesmo. — <em>(Depois)</em> — <strong>Hóspede:</strong> Olá. Desculpe incomodar novamente. Aqui é do quarto 613. Estou com um problema no wi-fi. Não consigo sinal. — <strong>Recepção:</strong> Sinto muito, senhor. Vou transferir você para o TI.'
+              }
             ]
           },
           {
-            heading: '2. Social English Phrases (Episode 1)',
+            heading: '2. Using I’LL (= I will) to Offer Help Immediately',
             type: 'table',
-            headers: ['Social English Phrase', 'When to use it', 'PT Meaning'],
+            headers: ['Problem', 'Polite Offer with I’ll + verb'],
             rows: [
-              ['It’s **great to be** here.', 'When you arrive somewhere nice', 'É ótimo estar aqui.'],
-              ['Do you have a **good view**?', 'Asking what someone can see from their hotel window', 'Você tem uma boa vista?'],
-              ['You **must be** really tired.', 'Sympathising after someone’s long flight/day', 'Você deve estar muito cansado(a).'],
-              ['I **guess** you’re right.', 'Agreeing casually with someone', 'Acho que você tem razão.'],
-              ['**By the way**, ...', 'Changing topic or adding an extra detail', 'A propósito / aliás, ...'],
-              ['It’s great to see you, **too**.', 'Replying when a friend says "It’s great to see you"', 'É ótimo ver você também.']
+              ['I have a problem with the wi-fi.', '**I’ll put you through** to IT.'],
+              ['The air conditioning / shower isn’t working.', '**I’ll send somebody up** right now.'],
+              ['This room is very noisy.', '**I’ll see** if we have a quieter one.'],
+              ['I want to talk to the manager.', '**I’ll ask** her to call you.'],
+              ['There’s no water in my mini-bar.', '**I’ll send** two bottles to your room right now.']
             ],
-            notePt: 'Atenção: "By the way" (aliás/a propósito) é diferente de "On the way" (a caminho). E "too" (também) se escreve com dois Os!'
+            notePt: 'Sempre que você quiser oferecer ajuda na hora (sem ter planejado antes), use <strong>I’ll + verbo normal</strong>! Ex: "I’ll help you with that bag!"'
+          },
+          {
+            heading: '3. Social English Phrases (Episode 1 — SB p. 14 & WB p. 10)',
+            type: 'table',
+            headers: ['Phrase', 'When to Use It', 'PT Meaning'],
+            rows: [
+              ['It’s **great to be** here.', 'Arriving somewhere you’re happy to visit', 'É ótimo estar aqui.'],
+              ['Do you have a **good view**?', 'Asking what someone sees from their window', 'Você tem uma boa vista?'],
+              ['You **must be** really tired.', 'After a long flight, shift, or busy day', 'Você deve estar muito cansado(a).'],
+              ['I **guess** you’re right.', 'Agreeing naturally in conversation', 'Acho que você tem razão.'],
+              ['**By the way**, ...', 'Changing subject or adding a quick reminder', 'A propósito / aliás, ...'],
+              ['It’s great to see you, **too**.', 'Replying warmly to a friend', 'É ótimo ver você também.']
+            ],
+            notePt: 'Cuidado na prova: <strong>By the way</strong> (a propósito) ≠ <em>On the way</em> (a caminho). E <strong>too</strong> (também) tem dois Os!'
           }
         ]
       },
+
+      // ==================== MODULE 7: PRONUNCIATION ====================
       {
         id: 'u1_pron',
         badge: '1A · 1B · 1C + Exam',
-        title: 'Pronunciation: Alphabet, -s/-es, /ə/ vs /ɜː/ & Stress',
-        titlePt: 'Pronúncia: Alfabeto, -s/-es, /ə/ vs /ɜː/ e Sílaba Forte',
-        subtitle: 'All Student’s Book 1A/1B/1C sounds + exact File Test 1A & 1B pairs',
-        subtitlePt: 'Todos os sons do Student’s Book 1A/1B/1C + os pares exatos das Provas 1A e 1B',
-        introEn: 'Unit 1 teaches three essential pronunciation topics: the 7 vowel sounds of the Alphabet (1A), final -s/-es endings /s/, /z/, /ɪz/ (1B), and unstressed /ə/ vs stressed /ɜː/ (1C)!',
-        introPt: 'A Unidade 1 ensina 3 temas essenciais de pronúncia: os 7 sons do alfabeto (1A), o final -s/-es (1B) e a diferença entre /ə/ fraco e /ɜː/ forte (1C)!',
+        title: 'Pronunciation: Alphabet, Final -s/-es, /ə/ vs /ɜː/ & Stress',
+        titlePt: 'Pronúncia Completa: Alfabeto, -s/-es, Som Preguiçoso /ə/ e Sílaba Forte',
+        subtitle: 'Easy pronunciation tricks from 1A, 1B, 1C + all official exam sound pairs with audio',
+        subtitlePt: 'Truques fáceis para falar mais natural + todos os pares de sons da prova com áudio',
+        introEn: 'Good pronunciation makes people understand you immediately in Ireland! Unit 1 focuses on 4 super practical sound rules — listen and repeat every word below.',
+        introPt: 'Boa pronúncia faz todo mundo te entender de primeira na Irlanda! A Unidade 1 foca em 4 regras muito práticas — clique nos botões para ouvir e repetir.',
         sections: [
           {
-            heading: '1. The Alphabet Sound Groups (Student’s Book 1A p. 8)',
+            heading: '1. The 7 Alphabet Sound Families (Student’s Book 1A — Essential for Spelling!)',
             type: 'table',
-            headers: ['Sound Picture', 'Vowel Sound', 'Alphabet Letters'],
+            headers: ['Sound Picture', 'Vowel Sound', 'Letters in This Family'],
             rows: [
-              ['train', '/eɪ/', 'A, H, J, K'],
-              ['tree', '/iː/', 'B, C, D, E, G, P, T, V'],
-              ['egg', '/e/', 'F, L, M, N, S, X, Z'],
-              ['bike', '/aɪ/', 'I, Y'],
-              ['phone', '/əʊ/', 'O'],
-              ['boot', '/uː/', 'Q, U, W'],
-              ['car', '/ɑː/', 'R']
+              ['train', '/eɪ/ (ei)', '**A, H, J, K**'],
+              ['tree', '/iː/ (i longo)', '**B, C, D, E, G, P, T, V**'],
+              ['egg', '/e/ (é)', '**F, L, M, N, S, X, Z**'],
+              ['bike', '/aɪ/ (ai)', '**I, Y**'],
+              ['phone', '/əʊ/ (ou)', '**O**'],
+              ['boot', '/uː/ (u longo)', '**Q, U, W**'],
+              ['car', '/ɑː/ (ar)', '**R**']
             ],
-            notePt: 'Super útil para soletrar seu nome, endereço e e-mail na Irlanda! Ex: A-H-J-K têm o mesmo som de "train" (/eɪ/).'
+            notePt: 'Dica para a vida real na Irlanda: quando você precisar soletrar seu nome, e-mail ou Eircode no telefone, lembrar dessas famílias evita confundir <strong>A / E / I</strong> e <strong>G / J</strong>!'
           },
           {
-            heading: '2. Final -s / -es (1B) & Official Exam Sound Pairs (1A/1B)',
-            type: 'table',
-            headers: ['Sound', 'Rule / Student’s Book Examples', 'Exam Word Pair (1A/1B)'],
-            rows: [
-              ['/s/ (snake)', 'likes, meets, cooks, stops, books, shops', 'boots ↔ laughs'],
-              ['/z/ (zebra)', 'pays, wears, goes, lives, boys, friends', 'trousers ↔ wears'],
-              ['/ɪz/ (extra syllable!)', 'After c, ch, g, s, sh, x, z: uses, watches, chooses, teaches, classes, languages', 'watches / uses'],
-              ['/ə/ (computer — unstressed)', 'trousers, trainers, sweater, cardigan, bracelet, fashion, sandals', 'necklace ↔ occasion'],
-              ['/ɜː/ (bird — stressed)', 'shirt, skirt, T-shirt, prefer, work, first, curly, third, world', 'university ↔ hard-working'],
-              ['/iː/ (tree) & /e/ (egg)', 'people, mean (/iː/) · friend, belt (/e/)', 'people ↔ mean · friend ↔ belt']
-            ],
-            notePt: 'Dica do Student’s Book 1B: só adiciona sílaba extra /ɪz/ depois de sons chiados (ch, sh, s, x, z, ge, ce), como wat-ches e u-ses!'
+            heading: '2. The Lazy Sound /ə/ (computer) vs Stressed /ɜː/ (bird)',
+            type: 'callout',
+            tone: 'teal',
+            titleEn: 'Easy Trick: /ə/ is ALWAYS weak (unstressed), /ɜː/ is ALWAYS strong (stressed)!',
+            bodyEn: '• <strong>/ə/ (schwa — computer)</strong> is the most common sound in English! Relax your mouth completely — it sounds like a tiny weak "uh": <em>neckl<u>a</u>ce, <u>o</u>ccasion, cardig<u>a</u>n, trous<u>er</u>s, train<u>er</u>s, sweat<u>er</u></em>.<br>• <strong>/ɜː/ (bird)</strong> is long and strong, always on the stressed syllable: <em>sh<u>ir</u>t, sk<u>ir</u>t, T-sh<u>ir</u>t, pref<u>er</u>, w<u>or</u>k, f<u>ir</u>st, c<u>ur</u>ly, univ<u>er</u>sity, hard-w<u>or</u>king</em>.',
+            titlePt: 'Truque super fácil:',
+            bodyPt: 'O som <strong>/ə/</strong> é o "som preguiçoso" das sílabas fracas (quase um "ã" bem curtinho e relaxado). Já o <strong>/ɜː/</strong> (como em <em>bird, shirt, work, prefer</em>) é longo e sempre cai na sílaba FORTE!'
           },
           {
-            heading: '3. Official Unit 1 Stress List (Click to listen!)',
+            heading: '3. Final -s / -es (1B) & Official Exam Sound Pairs (1A/1B)',
+            type: 'table',
+            headers: ['Sound', 'Easy Rule & Book Examples', 'Official Exam Pair (1A/1B)'],
+            rows: [
+              ['/s/ (snake — hiss)', 'After voiceless sounds (p, t, k, f): likes, meets, cooks, stops, books', 'boots ↔ laughs'],
+              ['/z/ (zebra — buzz)', 'After voiced sounds & vowels: pays, wears, goes, lives, boys, friends', 'trousers ↔ wears'],
+              ['/ɪz/ (extra syllable!)', 'After c, ch, g, s, sh, x, z: uses, watches, chooses, teaches, classes, languages', 'wat-ches / lan-gua-ges'],
+              ['/iː/ (tree) & /e/ (egg)', 'Long /iː/: people, mean · Short /e/: friend, belt', 'people ↔ mean · friend ↔ belt'],
+              ['/ə/ vs /ɜː/', 'Weak /ə/: necklace, occasion · Strong /ɜː/: university, hard-working', 'necklace ↔ occasion · university ↔ hard-working']
+            ],
+            notePt: 'Coloque a mão na garganta falando S e Z: em <strong>boots</strong> e <strong>laughs</strong> a garganta NÃO vibra (/s/). Em <strong>trousers</strong> e <strong>wears</strong> ela vibra (/z/). E depois de ch/sh/s/ge ganha uma sílaba extra: wat-ches, tea-ches!'
+          },
+          {
+            heading: '4. Official Unit 1 Stress List (Click any word to listen!)',
             type: 'stressList',
             words: [
               { syllables: ['cur', 'ly'], stress: 0 },
@@ -1317,6 +1551,128 @@ window.UNIT1_DATA = {
       answer: 'prefer',
       explainEn: '<strong>Pre-FER</strong> has the stressed <strong>/ɜː/</strong> (bird) sound; cardigan, sandals, and fashion have unstressed /ə/.',
       explainPt: '<strong>Prefer</strong> tem o som forte /ɜː/ (bird), igual a shirt, skirt e third!'
+    },
+
+    // ---------- EXTRA DEEP-GUIDE PRACTICE: 3 "LIKES", ADJECTIVES, SPELLING & CLOTHES VERBS (15 Qs) ----------
+    {
+      id: 'u1_sb_ex1', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: What _____ your brother like doing at weekends?  B: He loves cycling and playing chess.',
+      options: ['does', 'is', 'looks', 'has'],
+      answer: 'does',
+      explainEn: 'To ask about <strong>hobbies / tastes</strong>: <strong>What does he like (doing)?</strong>',
+      explainPt: 'Para perguntar sobre gostos e hobbies: <strong>What does he like doing?</strong>'
+    },
+    {
+      id: 'u1_sb_ex2', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Charlotte says her dad is really _____ — she always has a great time when they go out together! (SB p. 9)',
+      options: ['fun', 'funny', 'serious', 'quiet'],
+      answer: 'fun',
+      explainEn: '<strong>Fun</strong> = enjoyable to spend time with; <strong>funny</strong> = makes you laugh with jokes.',
+      explainPt: '<strong>Fun</strong> = divertido passar tempo junto; <strong>funny</strong> = engraçado (faz rir).'
+    },
+    {
+      id: 'u1_sb_ex3', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'He always says “please” and “thank you” to everybody. He’s very _____.',
+      options: ['polite', 'rude', 'impatient', 'mean'],
+      answer: 'polite',
+      explainEn: 'Good manners = <strong>polite</strong> (opposite: <em>rude</em>).',
+      explainPt: 'Boas maneiras = <strong>polite</strong> (educado); oposto: <em>rude</em>.'
+    },
+    {
+      id: 'u1_sb_ex4', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'My bus was 20 minutes late, but Emma stayed completely calm and waited. She’s really _____.',
+      options: ['patient', 'impatient', 'nervous', 'rude'],
+      answer: 'patient',
+      explainEn: 'Able to wait calmly without getting angry = <strong>patient</strong> (opposite: <em>impatient</em>).',
+      explainPt: 'Sabe esperar com calma = <strong>patient</strong> (paciente).'
+    },
+    {
+      id: 'u1_sb_ex5', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'You can always trust Daniel — he never lies. He’s completely _____.',
+      options: ['honest', 'dishonest', 'shy', 'lazy'],
+      answer: 'honest',
+      explainEn: 'Always telling the truth = <strong>honest</strong> (opposite: <em>dishonest</em>).',
+      explainPt: 'Sempre fala a verdade = <strong>honest</strong> (honesto).'
+    },
+    {
+      id: 'u1_sb_ex6', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'My flatmate never gets stressed about small problems. He’s very relaxed and _____.',
+      options: ['easy-going', 'impatient', 'rude', 'mean'],
+      answer: 'easy-going',
+      explainEn: '<strong>Easy-going</strong> = relaxed, calm, and easy to live or get on with.',
+      explainPt: '<strong>Easy-going</strong> = tranquilo / de boa / fácil de conviver.'
+    },
+    {
+      id: 'u1_sb_ex7', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the MOST polite way to describe someone who is heavier than average (SB p. 150):',
+      options: ['He’s a bit overweight.', 'He’s very fat.', 'He’s too big.', 'He’s very tall.'],
+      answer: 'He’s a bit overweight.',
+      explainEn: 'In English, <em>fat</em> is impolite; say <strong>a bit overweight</strong> instead.',
+      explainPt: 'Em inglês, "fat" é grosseiro; o jeito educado é <strong>a bit overweight</strong>.'
+    },
+    {
+      id: 'u1_sb_ex8', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'She is 25 years old, so we can say she is _____.',
+      options: ['in her mid-twenties', 'in her early thirties', 'in her late twenties', 'middle-aged'],
+      answer: 'in her mid-twenties',
+      explainEn: '24–26 = <strong>in her mid-twenties</strong> (20–23 = early twenties; 27–29 = late twenties).',
+      explainPt: 'Entre 24 e 26 anos = <strong>in her mid-twenties</strong>.'
+    },
+    {
+      id: 'u1_sb_ex9', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Which adjective is usually used for MEN, not women? (SB p. 150)',
+      options: ['handsome', 'attractive', 'good-looking', 'slim'],
+      answer: 'handsome',
+      explainEn: '<strong>Handsome</strong> is normally used for men; <em>beautiful</em> for women; <em>attractive / good-looking</em> for both.',
+      explainPt: '<strong>Handsome</strong> é usado normalmente para homens; <em>attractive</em> e <em>good-looking</em> servem para ambos!'
+    },
+    {
+      id: 'u1_sb_ex10', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'It’s really cold outside! _____ your coat and gloves before you leave.',
+      options: ['Put on', 'Wear', 'Dress', 'Carry'],
+      answer: 'Put on',
+      explainEn: '<strong>Put on</strong> = the action of putting clothes onto your body right now!',
+      explainPt: '<strong>Put on</strong> = a ação de vestir/colocar a roupa agora.'
+    },
+    {
+      id: 'u1_sb_ex11', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'I need to buy a new _____ of trainers for running in the park. (SB p. 151)',
+      options: ['pair', 'piece', 'set', 'one'],
+      answer: 'pair',
+      explainEn: 'For plural footwear/clothes (shoes, trainers, boots, jeans, trousers), use <strong>a pair of</strong>.',
+      explainPt: 'Para calçados e calças no plural usamos sempre <strong>a pair of</strong> (um par de).'
+    },
+    {
+      id: 'u1_sb_ex12', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Spelling check (1B): My brother _____ English at university in Cork.',
+      options: ['studies', 'studys', 'studyies', 'study'],
+      answer: 'studies',
+      explainEn: 'Consonant + <em>y</em> → drop <em>y</em> and add <strong>-ies</strong>: <em>study → <strong>studies</strong></em>.',
+      explainPt: 'Consoante + Y vira -IES: <strong>studies</strong>.'
+    },
+    {
+      id: 'u1_sb_ex13', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Spelling check (1C): Look! That man _____ across the street.',
+      options: ['is running', 'is runing', 'runs', 'running'],
+      answer: 'is running',
+      explainEn: 'C-V-C short verb <em>run</em> doubles the <strong>n</strong> before <em>-ing</em>: <strong>is running</strong>!',
+      explainPt: 'Verbo curtinho consoante-vogal-consoante (run) dobra o N: <strong>is running</strong>!'
+    },
+    {
+      id: 'u1_sb_ex14', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Spelling check (1C): In the painting, she _____ at the camera.',
+      options: ['isn’t smiling', 'isn’t smileing', 'doesn’t smiling', 'not smiling'],
+      answer: 'isn’t smiling',
+      explainEn: 'Drop silent <em>-e</em> before <em>-ing</em>: <em>smile → <strong>smiling</strong></em>!',
+      explainPt: 'Corta o E mudo antes do -ing: smile → <strong>smiling</strong>!'
+    },
+    {
+      id: 'u1_sb_ex15', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Returning a question (SB 1A): “I’m from Brazil. _____?”',
+      options: ['What about you', 'How are you from', 'Where you from', 'What you about'],
+      answer: 'What about you',
+      explainEn: 'To return a question naturally in conversation, say <strong>And you?</strong> or <strong>What about you?</strong>',
+      explainPt: 'Para devolver a pergunta de forma natural: <strong>And you?</strong> ou <strong>What about you?</strong> (E você?).'
     }
   ],
 
@@ -1661,6 +2017,24 @@ window.UNIT1_DATA = {
     'noisy': { en: 'making a lot of loud sound', pt: 'barulhento(a)' },
     'quieter': { en: 'making less noise', pt: 'mais silencioso(a)' },
     'flight': { en: 'a journey by plane', pt: 'voo' },
-    'leather': { en: 'strong material made from animal skin', pt: 'couro' }
+    'leather': { en: 'strong material made from animal skin', pt: 'couro' },
+    'polite': { en: 'having good manners and showing respect', pt: 'educado(a)' },
+    'rude': { en: 'impolite; not showing good manners', pt: 'mal-educado(a) / grosseiro(a)' },
+    'patient': { en: 'able to wait calmly without getting angry', pt: 'paciente' },
+    'impatient': { en: 'easily annoyed when you have to wait', pt: 'impaciente' },
+    'honest': { en: 'always telling the truth', pt: 'honesto(a)' },
+    'dishonest': { en: 'not truthful; lying or cheating', pt: 'desonesto(a)' },
+    'confident': { en: 'feeling sure about yourself and your abilities', pt: 'confiante' },
+    'easy-going': { en: 'relaxed, calm, and easy to get on with', pt: 'tranquilo(a) / de boa' },
+    'optimistic': { en: 'expecting good things to happen in the future', pt: 'otimista' },
+    'wavy': { en: 'hair with soft gentle curves (between straight and curly)', pt: 'ondulado (cabelo)' },
+    'freckles': { en: 'small light brown spots on the skin of the face', pt: 'sardas' },
+    'cosy': { en: 'warm, comfortable, and relaxing', pt: 'aconchegante / quentinho' },
+    'bench': { en: 'a long seat for two or more people in a park', pt: 'banco (de parque)' },
+    'pouring': { en: 'making a liquid flow from a jug or bottle into a cup/bowl', pt: 'despejando / servindo líquido' },
+    'hoodie': { en: 'a casual warm sweatshirt with a hood', pt: 'blusa de moletom com capuz' },
+    'raincoat': { en: 'a waterproof coat worn when it rains', pt: 'capa de chuva' },
+    'strangers': { en: 'people you do not know', pt: 'desconhecidos / estranhos' },
+    'neighbourhoods': { en: 'areas of a town or city where people live', pt: 'bairros / vizinhanças' }
   }
 };
