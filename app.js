@@ -560,7 +560,7 @@
     document.getElementById('home-continue-title').textContent = ch.title;
     const activeCards = getActiveFlashcards();
     document.getElementById('home-continue-desc').textContent = ch.id === 'unit1'
-      ? `Complete Unit 1 study guide, ${activeQs.length} exam questions (File Tests 1A & 1B + Booklet), 2 Reading articles, and ${activeCards.length} flashcards.`
+      ? `Complete Unit 1 study guide (1A–1C + Practical English), ${activeQs.length} questions (Student’s Book, Workbook & File Tests 1A/1B), 3 Reading articles, and ${activeCards.length} flashcards.`
       : ch.id === 'unit10'
         ? `Complete Unit 10 study guide, ${activeQs.length} exam questions (File Tests 10A & 10B), Reading Lab, and ${activeCards.length} flashcards.`
         : `${activeQs.length} quiz questions, ${activeCards.length} flashcards, and ${(ch.rules || []).length} study rules.`;
@@ -942,7 +942,7 @@
 
     const topicMap = {
       movement: 'movement', phrasal: 'phrasal_order', passive: 'passive', countries: 'countries', pronunciation: 'pron_sound',
-      u1_word_order: 'word_order', u1_present: 'present_tenses', u1_people_clothes: 'personality', u1_preps_rel: 'prepositions', u1_pron: 'pron_sound'
+      u1_word_order: 'word_order', u1_present: 'present_tenses', u1_people_clothes: 'personality', u1_preps_rel: 'prepositions', u1_practical: 'practical_english', u1_pron: 'pron_sound'
     };
     body.innerHTML = `
       <div class="guide-header">
@@ -987,6 +987,7 @@
       : q.exam === '1A' ? 'File Test 1A'
       : q.exam === '1B' ? 'File Test 1B'
       : q.exam === 'BOOKLET' ? 'Test Booklet'
+      : q.exam === 'SB_WB' ? 'Student’s Book & WB'
       : q.exam === 'GENERATED' ? 'Auto-Generated'
       : (q.exam || 'Practice');
     const excludeVocab = [q.answer, q.word, q.referenceWord, ...(q.options || []), ...(q.accepted || []), ...(q.choices || [])];
@@ -1414,7 +1415,18 @@
           <button type="button" class="btn-primary" data-start-exam="1B">Start Test 1B</button>
         </div>
         <div class="exam-choice-card">
-          <span class="badge badge-ok" style="align-self:flex-start;">NEF TEST BOOKLET</span>
+          <span class="badge badge-ok" style="align-self:flex-start;">STUDENT’S BOOK & WORKBOOK</span>
+          <h3>Coursebook Practice Pack</h3>
+          <p>60 official exercises from Unit 1 Student’s Book (1A–1C, Grammar & Vocab Bank, Practical English) and Workbook.</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar & Verbs: 30 Qs (1A Verb Phrases, Word Order, Frequency, Present tenses)</li>
+            <li>Vocabulary & Practical English: 24 Qs (People, Clothes, Hotel & Social English)</li>
+            <li>Pronunciation: 6 Qs (Alphabet, Final -s/-es, /ə/ vs /ɜː/)</li>
+          </ul>
+          <button type="button" class="btn-outline" data-start-exam="SB_WB">Start Book Pack (60 Qs)</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge" style="align-self:flex-start;">NEF TEST BOOKLET</span>
           <h3>Booklet Extra Pack</h3>
           <p>25 extra exam questions from the New English File Test Booklet (File 1A & 1B).</p>
           <ul class="exam-breakdown-list">
@@ -1482,9 +1494,20 @@
     if (version === 'CUSTOM') {
       return shuffle(getActiveQuestions()).map(q => ({ ...q, examSection: q.categoryLabel || q.category || 'Unit Test' }));
     }
-    if (version === '1A' || version === '1B' || version === 'BOOKLET') {
+    if (version === '1A' || version === '1B' || version === 'BOOKLET' || version === 'SB_WB') {
       const u1Qs = (window.UNIT1_DATA && window.UNIT1_DATA.questions) ? window.UNIT1_DATA.questions : [];
       const u1Cat = (cat) => u1Qs.filter(q => q.category === cat && q.exam === version);
+      if (version === 'SB_WB') {
+        return [
+          ...u1Cat('verb_phrases').map(q => ({ ...q, examSection: 'Grammar & Verbs' })),
+          ...u1Cat('word_order').map(q => ({ ...q, examSection: 'Grammar & Verbs' })),
+          ...u1Cat('present_tenses').map(q => ({ ...q, examSection: 'Grammar & Verbs' })),
+          ...u1Cat('personality').map(q => ({ ...q, examSection: 'Vocabulary & Practical English' })),
+          ...u1Cat('clothes').map(q => ({ ...q, examSection: 'Vocabulary & Practical English' })),
+          ...u1Cat('practical_english').map(q => ({ ...q, examSection: 'Vocabulary & Practical English' })),
+          ...u1Cat('pron_sound').map(q => ({ ...q, examSection: 'Pronunciation' }))
+        ];
+      }
       if (version === '1A') {
         return [
           ...u1Cat('word_order').map(q => ({ ...q, examSection: 'Grammar' })),
@@ -1842,7 +1865,9 @@
           { id: 'personality', label: 'Personality' },
           { id: 'appearance', label: 'Appearance' },
           { id: 'clothes', label: 'Clothes' },
+          { id: 'verbs', label: 'Verb Phrases' },
           { id: 'prepositions', label: 'Prepositions' },
+          { id: 'practical', label: 'Practical English' },
           { id: 'grammar', label: 'Grammar' }
         ]
       : isUnit10Active()

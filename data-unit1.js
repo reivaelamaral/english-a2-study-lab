@@ -5,7 +5,7 @@ window.UNIT1_DATA = {
   builtin: true,
   badge: 'Unit 1',
   title: 'Unit 1 — Word Order, Present Tenses & Describing People',
-  subtitle: 'English File Pre-Intermediate · File Tests 1A, 1B & Test Booklet',
+  subtitle: 'Student’s Book, Workbook, Practical English 1 & File Tests 1A/1B',
 
   // ==================== STUDY GUIDE ====================
   guide: {
@@ -35,90 +35,127 @@ window.UNIT1_DATA = {
             notePt: 'Dica de ouro: o auxiliar (do, does, did, are, can) SEMPRE vem ANTES da pessoa (you, they, Tessa, Eryk)!'
           },
           {
-            heading: '2. Common Exam Traps in Word Order',
+            heading: '2. Common Verb Phrases (Student’s Book 1A — Getting to Know You)',
+            type: 'table',
+            headers: ['Verb', 'Common Collocations (1A)', 'Example Question'],
+            rows: [
+              ['be born', 'in Kraków / in Brazil / in 1998', 'Where were you born?'],
+              ['live', 'in a house or a flat / with friends', 'Where do you live?'],
+              ['have', 'brothers and sisters / pets / lunch', 'Do you have any pets?'],
+              ['do', 'exercise / sport / homework', 'Do you do any sport or exercise?'],
+              ['listen to', 'music / dance music / R&B', 'What kind of music do you listen to?'],
+              ['read / watch', 'magazines, emails / TV series, films', 'What TV series do you watch?'],
+              ['speak / study', 'a foreign language / English', 'Can you speak any other languages?'],
+              ['go / get up', 'to bed / to the cinema / get up at 7.00', 'What time do you get up during the week?']
+            ],
+            notePt: 'Dica do Student’s Book 1A: para devolver uma pergunta na conversa, diga "And you?", "What about you?" ou repita enfatizando YOU ("Where are YOU from?").'
+          },
+          {
+            heading: '3. Common Exam Traps in Word Order',
             type: 'callout',
             tone: 'coral',
             titleEn: 'Watch out for prepositions at the END & "How many..." phrases!',
-            bodyEn: '• Prepositions like <em>to</em> or <em>at</em> often stay at the end: <strong>Which school does Sophia go to?</strong> / <strong>What are you listening to?</strong><br>• Keep <em>How many + noun</em> glued together at the start: <strong>How many cups of coffee</strong> did you drink?<br>• Never put the subject before the auxiliary: ❌ <em>Why you are wearing...</em> → ✅ <strong>Why are you wearing...</strong>',
-            titlePt: 'Pegadinhas clássicas da Prova 1A e 1B:',
-            bodyPt: '• Preposições como <em>to</em> ficam no final: <em>Which school does Tessa go to?</em><br>• <em>How many + substantivo</em> ficam grudados no começo: <em>How many cups of tea did you drink?</em><br>• Nunca coloque a pessoa antes de <em>are/do/does/did</em> na pergunta!'
+            bodyEn: '• Prepositions like <em>to</em> or <em>with</em> stay at the end: <strong>Which school does Tessa go to?</strong> / <strong>Who do you live with?</strong><br>• Keep <em>How many + noun</em> glued together at the start: <strong>How many cups of tea</strong> did you drink?<br>• Always use <em>do/does/did</em> with main verbs: ❌ <em>Where works your father?</em> → ✅ <strong>Where does your father work?</strong><br>• With <em>be</em> or <em>can</em>, just invert: ✅ <strong>Where were you born?</strong> / <strong>Can you play a musical instrument?</strong>',
+            titlePt: 'Pegadinhas clássicas do Student’s Book 1A e das Provas:',
+            bodyPt: '• Preposições como <em>to</em> e <em>with</em> ficam no final: <em>Who do you live with?</em><br>• Com verbos normais use <em>do/does/did</em>: <em>Where does your father work?</em> (nunca "Where works your father?").<br>• Com <em>be</em> e <em>can</em> não usa do/did: apenas inverta!'
           }
         ]
       },
       {
         id: 'u1_present',
         badge: 'Unit 1B & 1C',
-        title: 'Present Simple vs Present Continuous',
-        titlePt: 'Presente Simples vs Presente Contínuo',
-        subtitle: 'Habits and facts vs actions happening right now or temporarily',
-        subtitlePt: 'Hábitos e fatos permanentes vs ações acontecendo agora ou por um tempo',
-        introEn: 'Both tenses talk about the present, but they have completely different jobs. Watch time clues like "every day" (Simple) vs "now / today / at the moment / Listen!" (Continuous).',
-        introPt: 'Os dois falam do presente, mas têm funções diferentes! Olhe as pistas de tempo: "every day" = Simples; "now / today / at the moment / Listen!" = Contínuo (-ing).',
+        title: 'Present Simple, Frequency Adverbs & Present Continuous',
+        titlePt: 'Presente Simples, Advérbios de Frequência e Contínuo',
+        subtitle: 'Habits, adverbs of frequency, spelling rules, and actions happening now',
+        subtitlePt: 'Hábitos, advérbios de frequência, ortografia e ações acontecendo agora',
+        introEn: 'Both tenses talk about the present, but they have completely different jobs. Watch time clues like "every day / usually" (Simple) vs "now / today / at the moment / Shhhh! / Listen!" (Continuous).',
+        introPt: 'Os dois falam do presente, mas têm funções diferentes! Olhe as pistas de tempo: "every day / usually" = Simples; "now / today / at the moment / Listen!" = Contínuo (-ing).',
         sections: [
           {
             heading: '1. Side-by-Side Comparison',
             type: 'versus',
             left: {
               word: 'PRESENT SIMPLE',
-              meaningEn: 'Habits, routines, permanent facts, and stative verbs (love, like, prefer, want, need, know).',
+              meaningEn: 'Habits, routines, permanent facts, and non-action verbs (love, like, prefer, want, need, know).',
               meaningPt: 'Hábitos, rotina, fatos fixos e verbos de sentimento/opinião (love, prefer, want, know).',
-              examples: ['I live in Madrid and I love the theatre.', 'Colette reads the news headlines every day.', 'We don’t know Julieta very well.']
+              examples: ['I usually work at home. My brother studies English.', 'Fiona drinks four cups of coffee every day.', 'My dog isn’t dangerous. He doesn’t bite.']
             },
             right: {
               word: 'PRESENT CONTINUOUS (be + -ing)',
-              meaningEn: 'Actions happening right now, around now (temporary), or in a photo.',
-              meaningPt: 'Ações acontecendo agora mesmo, temporariamente (ex: nas férias), ou numa foto.',
-              examples: ['Listen! Someone is playing the violin.', 'It’s the holidays, so I’m not studying – I’m working in a shop.', 'Are you learning any languages at the moment?']
+              meaningEn: 'Actions happening right now, temporary situations this week/month, or describing a photo/painting.',
+              meaningPt: 'Ações acontecendo agora mesmo, temporariamente (esta semana/mês), ou descrevendo uma foto/pintura.',
+              examples: ['Shhhh! The children are sleeping.', 'Marc lives in Paris, but he’s working in Nice at the moment.', 'In the painting, the woman is pouring milk into a bowl.']
             }
           },
           {
-            heading: '2. Exam Trap: Non-Action (Stative) Verbs!',
+            heading: '2. Adverbs & Expressions of Frequency (Grammar Bank 1B)',
+            type: 'table',
+            headers: ['Rule', 'Correct Sentence', 'Common Mistake'],
+            rows: [
+              ['BEFORE the main verb', 'We **often go** out on Friday night.', '❌ We go often out.'],
+              ['AFTER the verb BE', 'He **is always** late for work. / She **is never** ill.', '❌ He always is late.'],
+              ['NEVER uses a + verb', 'It **never rains** here in July.', '❌ It doesn’t never rain.'],
+              ['Time expressions at the END', 'I go to the dentist’s **twice a year**. / I visit my mum **once a month**.', '❌ I twice a year go...']
+            ],
+            notePt: 'Regra de ouro: advérbios de frequência (always, usually, often, sometimes, hardly ever, never) vão ANTES do verbo normal e DEPOIS de am/is/are!'
+          },
+          {
+            heading: '3. Exam Trap: Non-Action (Stative) Verbs!',
             type: 'callout',
             tone: 'amber',
             titleEn: 'NEVER use -ing with these verbs on the exam:',
-            bodyEn: '<strong>love, like, hate, prefer, want, need, know, understand, believe</strong>.<br>Even if the email talks about "now", use Present Simple: ✅ <em>I <strong>want</strong> some extra money</em> (❌ NOT <em>I am wanting</em>) · ✅ <em>Do you <strong>prefer</strong> the cinema?</em>',
-            titlePt: 'Regra de ouro do e-mail da Paloma / Stefan na prova:',
-            bodyPt: 'Os verbos <strong>love, prefer, want, need, know</strong> NÃO usam -ing! Mesmo no meio de um texto no contínuo, eles ficam no Present Simple.'
+            bodyEn: '<strong>love, like, hate, prefer, want, need, know, understand, believe</strong>.<br>Even if the sentence says "today" or "now", use Present Simple: ✅ <em>I usually drink tea, but I <strong>want</strong> a coffee today.</em> (❌ NOT <em>am wanting</em>) · ✅ <em>I <strong>need</strong> to find a cash machine.</em>',
+            titlePt: 'Regra de ouro do Grammar Bank 1C e dos e-mails na prova:',
+            bodyPt: 'Os verbos <strong>love, like, prefer, want, need, know</strong> NÃO usam -ing! Mesmo com "today" ou "now", ficam no Present Simple.'
           }
         ]
       },
       {
         id: 'u1_people_clothes',
         badge: 'Unit 1B & 1C',
-        title: 'Personality, Appearance & Clothes',
-        titlePt: 'Personalidade, Aparência e Roupas',
-        subtitle: 'Key vocabulary tested in File Tests 1A & 1B and the Test Booklet',
-        subtitlePt: 'Vocabulário que cai diretamente nas Provas 1A, 1B e no Booklet',
-        introEn: 'Learn the exact opposites for personality (generous ≠ mean, lazy ≠ hard-working, extrovert ≠ shy) and key clothes definitions!',
-        introPt: 'Decore os pares de opostos de personalidade e as definições exatas de roupas que caem na prova!',
+        title: 'Describing People & Things You Wear',
+        titlePt: 'Descrevendo Pessoas e Roupas (Vocabulary Bank)',
+        subtitle: 'Complete Student’s Book Vocabulary Bank (pp. 150–151) + Workbook 1B & 1C',
+        subtitlePt: 'Todo o vocabulário do Student’s Book e Workbook sobre aparência, personalidade e roupas',
+        introEn: 'Learn the difference between "What does she look like?" (appearance) and "What is she like?" (personality), adjective order for hair, wear vs carry vs dress, and all Unit 1 clothes!',
+        introPt: 'Domine a diferença entre aparência e personalidade, a ordem dos adjetivos de cabelo, wear vs carry vs dress e todas as peças de roupa da Unidade 1!',
         sections: [
           {
-            heading: '1. Personality & Appearance (Exam Words)',
+            heading: '1. Appearance vs Personality — Key Grammar & Politeness Tips (SB p. 150)',
+            type: 'callout',
+            tone: 'teal',
+            titleEn: '4 Student’s Book rules teachers love testing:',
+            bodyEn: '• <strong>What does she look like?</strong> = Appearance (<em>She has long straight blonde hair</em>).<br>• <strong>What is she like?</strong> = Personality (<em>She’s friendly, clever, and generous</em>).<br>• <strong>Hair adjective order:</strong> <em>size → style → colour</em> (✅ <strong>long straight blonde hair</strong> / <strong>short curly red hair</strong>).<br>• <strong>Politeness:</strong> <em>slim</em> = thin in an attractive way; <em>overweight</em> is more polite than <em>fat</em>; <em>handsome</em> is for men, <em>beautiful</em> for women, <em>attractive / good-looking</em> for both.',
+            titlePt: '4 regras do Student’s Book que sempre caem:',
+            bodyPt: '• <strong>What does she look like?</strong> = aparência física. <strong>What is she like?</strong> = jeito/personalidade.<br>• Ordem do cabelo: tamanho → estilo → cor (<em>long straight blonde hair</em>).<br>• Mais educado: use <em>overweight</em> em vez de <em>fat</em>; <em>slim</em> = magro(a) bonito/saudável.'
+          },
+          {
+            heading: '2. Personality & Appearance (Exam & Workbook Words)',
             type: 'cards',
             items: [
-              { en: 'extrovert / talkative', defEn: 'Loves meeting new people (extrovert) / talks a lot (talkative).', exEn: 'Tamsin is very **extrovert** – she loves meeting new people.', defPt: 'Extrovertido(a) / falante.', exPt: 'Tamsin é muito extrovertida – ela adora conhecer pessoas novas.', audio: 'Tamsin is very extrovert. She loves meeting new people.' },
-              { en: 'quiet / shy', defEn: 'Doesn’t say much (quiet) / nervous with new people (shy).', exEn: 'You were very **quiet**. Why didn’t you say anything?', defPt: 'Quieto(a) / tímido(a).', exPt: 'Você estava muito quieto. Por que não disse nada?', audio: 'You were very quiet. Why did you not say anything?' },
-              { en: 'generous ≠ mean', defEn: 'Generous = happy to give/pay. Mean = hates spending money.', exEn: 'She’s very **generous** – she pays for everything! Don’t be **mean**!', defPt: 'Generoso(a) ≠ pão-duro / mesquinho(a).', exPt: 'Ela é muito generosa – paga tudo! Não seja pão-duro!', audio: 'She is very generous. Do not be mean!' },
-              { en: 'hard-working ≠ lazy', defEn: 'Works a lot (hard-working) ≠ never does any work (lazy).', exEn: 'Lydia never does any work! She’s very **lazy**.', defPt: 'Trabalhador(a)/esforçado(a) ≠ preguiçoso(a).', exPt: 'Lydia nunca faz nada! Ela é muito preguiçosa.', audio: 'Lydia never does any work. She is very lazy.' },
-              { en: 'friendly / funny', defEn: 'Nice to everybody (friendly) / makes people laugh (funny).', exEn: 'My teacher’s really **friendly**. David makes me laugh – he’s **funny**.', defPt: 'Amigável/simpático(a) / engraçado(a).', exPt: 'Minha professora é muito simpática. David é muito engraçado.', audio: 'My teacher is really friendly. David is really funny.' },
-              { en: 'bald / medium height / overweight / slim', defEn: 'Bald = no hair. Medium height = not tall, not short. Slim = thin in a healthy way.', exEn: 'Jamie doesn’t have any hair – he’s **bald**. He’s **medium height** and a bit **overweight**.', defPt: 'Careca / altura média / acima do peso / magro(a).', exPt: 'Jamie não tem cabelo – ele é careca. Ele tem altura média.', audio: 'Jamie is bald. He is medium height and quite slim.' }
+              { en: 'extrovert ≠ shy', defEn: 'Loves meeting new people (extrovert) ≠ nervous with new people (shy).', exEn: 'Tamsin is very **extrovert**, but Paula is really **shy**.', defPt: 'Extrovertido(a) ≠ tímido(a).', exPt: 'Tamsin é muito extrovertida, mas Paula é bem tímida.', audio: 'Tamsin is very extrovert, but Paula is really shy.' },
+              { en: 'talkative ≠ quiet', defEn: 'Talks a lot (talkative) ≠ says very little (quiet).', exEn: 'My sister is very **talkative** – she never stops talking!', defPt: 'Falante ≠ quieto(a).', exPt: 'Minha irmã é muito falante – não para de falar!', audio: 'My sister is very talkative. She never stops talking.' },
+              { en: 'generous ≠ mean', defEn: 'Happy to give/pay (generous) ≠ hates spending money (mean).', exEn: 'Thanks for paying – that was very **generous**. Dan is **mean** – he never pays.', defPt: 'Generoso(a) ≠ pão-duro / mesquinho(a).', exPt: 'Obrigado por pagar – muito generoso. Dan é pão-duro.', audio: 'Thanks for paying, that was very generous. Dan is really mean.' },
+              { en: 'hard-working ≠ lazy', defEn: 'Works hard (hard-working) ≠ avoids work (lazy).', exEn: 'My dad is really **hard-working**. John never does homework – he’s **lazy**.', defPt: 'Esforçado(a) ≠ preguiçoso(a).', exPt: 'Meu pai é muito esforçado. John é preguiçoso.', audio: 'My dad is really hard-working. John is very lazy.' },
+              { en: 'clever ≠ stupid · kind ≠ unkind', defEn: 'Quick at learning (clever) / friendly and good to others (kind).', exEn: 'Imogen is a **clever** girl. That was an **unkind** thing to say.', defPt: 'Esperto(a)/inteligente ≠ bobo · gentil ≠ indelicado.', exPt: 'Imogen é uma garota esperta. Foi algo indelicado de se dizer.', audio: 'Imogen is a clever girl. That was an unkind thing to say.' },
+              { en: 'wear vs carry vs dress (SB p. 151)', defEn: 'WEAR clothes/jewellery/glasses · CARRY bags/cases · DRESS (no object) = how someone dresses.', exEn: 'She’s **wearing** sunglasses and **carrying** a bag. The Italians **dress** very well.', defPt: 'WEAR = vestir/usar no corpo · CARRY = carregar bolsa/mala · DRESS = vestir-se (sem objeto).', exPt: 'Ela está usando óculos e carregando uma bolsa. Os italianos se vestem muito bem.', audio: 'She is wearing sunglasses and carrying a bag. The Italians dress very well.' }
             ]
           },
           {
-            heading: '2. Clothes Definitions (Directly from the Exam!)',
+            heading: '3. Complete Clothes Vocabulary Bank (SB p. 151 & WB 1C)',
             type: 'table',
-            headers: ['Word', 'Exam Definition', 'Category'],
+            headers: ['Word', 'Definition / Clue', 'Category'],
             rows: [
-              ['a ring', 'Jewellery you wear on your finger', 'Accessories'],
-              ['a bracelet / a necklace', 'Jewellery for your wrist / around your neck', 'Accessories'],
-              ['a suit', 'A jacket and a pair of trousers or a skirt', 'Formal'],
-              ['a T-shirt', 'A casual top you wear in summer', 'Summer'],
-              ['gloves / a scarf', 'You wear them on your hands / neck when it’s cold', 'Winter'],
-              ['boots / sandals', 'Winter footwear / Summer footwear', 'Footwear'],
-              ['a coat / a cardigan', 'You wear a coat over clothes outside / knitted open jumper', 'Outerwear'],
-              ['a tracksuit / tights', 'Sportswear set / thin legwear worn under a skirt', 'Casual']
+              ['blouse / shirt / top / T-shirt', 'Blouse = like a shirt for women · T-shirt = casual summer top', 'Tops'],
+              ['cardigan / sweater (jumper) / coat', 'Cardigan = open knitted jumper · Coat = worn outside over clothes', 'Warm wear'],
+              ['suit / dress / skirt / tracksuit', 'Suit = formal jacket + trousers/skirt (job interviews) · Tracksuit = sports', 'Outfits'],
+              ['jeans / trousers / leggings / shorts / tights', 'Plural! Use "a pair of jeans / trousers / tights"', 'Bottoms'],
+              ['pyjamas / underwear / socks', 'Pyjamas = for bed · Underwear = under trousers/top · Socks = keep feet warm', 'Essentials'],
+              ['boots / shoes / trainers / sandals / flip-flops', 'Boots = winter · Trainers = sport · Flip-flops = beach', 'Footwear'],
+              ['belt / cap / hat / gloves / scarf / tie', 'Gloves = hands · Scarf = neck · Hat/cap = head · Tie = with a suit', 'Accessories'],
+              ['ring / bracelet / necklace / earrings', 'Finger / wrist / neck / ears (all are jewellery)', 'Jewellery']
             ],
-            notePt: 'Atenção: "jewellery" = joias/bijuterias; "footwear" = calçados (boots no inverno, sandals no verão).'
+            notePt: 'Dica: roupas com duas pernas ou dois pés são sempre PLURAL e aceitam "a pair of..." (a pair of jeans, trainers, boots, tights, shorts, pyjamas).'
           }
         ]
       },
@@ -155,31 +192,82 @@ window.UNIT1_DATA = {
         ]
       },
       {
-        id: 'u1_pron',
-        badge: 'Worth 10 pts!',
-        title: 'Pronunciation: Vowel & -s Sounds + Word Stress',
-        titlePt: 'Pronúncia: Sons de Vogais, -S final e Sílaba Forte',
-        subtitle: 'Exact sound pairs and word stress tested in File Tests 1A & 1B',
-        subtitlePt: 'Os pares exatos de sons e sílabas tônicas das Provas 1A e 1B',
-        introEn: 'Pay special attention to the -s ending sound (/s/ vs /z/) and the exact word stress of Unit 1 words like o-ver-WEIGHT, un-KIND, a-CCE-sso-ry, CAR-di-gan, and GE-ne-rous!',
-        introPt: 'Atenção especial ao som do -s no final (/s/ vs /z/) e à sílaba forte das palavras da Unidade 1!',
+        id: 'u1_practical',
+        badge: 'Practical English 1',
+        title: 'Hotel Problems, Calling Reception & Social English',
+        titlePt: 'Problemas no Hotel, Recepção e Inglês Social (Episódio 1)',
+        subtitle: 'Student’s Book pp. 13–14 & Workbook p. 10 — Real-life phrases for travel & Ireland',
+        subtitlePt: 'Frases reais do livro para ligar na recepção, oferecer ajuda com I’ll e conversar',
+        introEn: 'In Episode 1, Rob calls hotel reception about his air conditioning and wi-fi, and then meets Jenny in New York. Learn the exact polite phrases and offers with I’ll!',
+        introPt: 'No Episódio 1, Rob liga para a recepção sobre o ar-condicionado e o wi-fi e depois encontra Jenny. Aprenda essas frases super úteis para a vida real!',
         sections: [
           {
-            heading: '1. Official Exam Sound Pairs (1A & 1B)',
-            type: 'table',
-            headers: ['Sound', 'Exam Word A', 'Matching Exam Word B'],
-            rows: [
-              ['/iː/ (tree)', 'people', 'mean'],
-              ['/e/ (egg)', 'friend', 'belt'],
-              ['/ɜː/ (bird)', 'university', 'hard-working'],
-              ['/ə/ (computer)', 'necklace', 'occasion'],
-              ['/z/ (zebra)', 'trousers', 'wears'],
-              ['/s/ (snake)', 'boots', 'laughs']
-            ],
-            notePt: 'Dica: "boots" e "laughs" terminam com som seco de S (/s/). "trousers" e "wears" vibram como Z (/z/)!'
+            heading: '1. Calling Reception & Offers with I’ll (SB p. 14 & WB p. 10)',
+            type: 'cards',
+            items: [
+              { en: 'Hello. This is room 613.', defEn: 'How you identify yourself when calling hotel reception (NEVER "I am room 613").', exEn: 'Hello. **This is room 613**. There’s a problem with the air conditioning.', defPt: 'Olá, aqui é do quarto 613 (use "This is", não "I am").', exPt: 'Olá, aqui é do quarto 613. Há um problema com o ar-condicionado.', audio: 'Hello. This is room 613. There is a problem with the air conditioning.' },
+              { en: 'I’m sorry to bother you (again).', defEn: 'Polite way to apologize before asking for help.', exEn: 'Hello. **I’m sorry to bother you** again. I have a problem with the wi-fi.', defPt: 'Desculpe incomodar (novamente).', exPt: 'Olá. Desculpe incomodar de novo. Estou com um problema no wi-fi.', audio: 'Hello. I am sorry to bother you again. I have a problem with the wi-fi.' },
+              { en: 'I’ll send somebody up right now.', defEn: 'Use I’ll (= I will) + verb to offer help immediately.', exEn: 'I’m sorry, sir. **I’ll send somebody up** to look at it right now.', defPt: 'Vou mandar alguém subir agora mesmo ("I’ll" = oferta de ajuda na hora).', exPt: 'Sinto muito, senhor. Vou mandar alguém subir para olhar agora mesmo.', audio: 'I am sorry, sir. I will send somebody up to look at it right now.' },
+              { en: 'I’ll put you through to IT.', defEn: 'Put someone through = connect a phone call to another department.', exEn: 'I can’t get a signal. — I’m sorry, sir. **I’ll put you through to IT**.', defPt: 'Vou transferir você para o TI (put through = transferir ligação).', exPt: 'Não consigo sinal. — Sinto muito, vou transferir para o TI.', audio: 'I cannot get a signal. I will put you through to IT.' }
+            ]
           },
           {
-            heading: '2. Official Unit 1 Stress List (Click to listen!)',
+            heading: '2. Social English Phrases (Episode 1)',
+            type: 'table',
+            headers: ['Social English Phrase', 'When to use it', 'PT Meaning'],
+            rows: [
+              ['It’s **great to be** here.', 'When you arrive somewhere nice', 'É ótimo estar aqui.'],
+              ['Do you have a **good view**?', 'Asking what someone can see from their hotel window', 'Você tem uma boa vista?'],
+              ['You **must be** really tired.', 'Sympathising after someone’s long flight/day', 'Você deve estar muito cansado(a).'],
+              ['I **guess** you’re right.', 'Agreeing casually with someone', 'Acho que você tem razão.'],
+              ['**By the way**, ...', 'Changing topic or adding an extra detail', 'A propósito / aliás, ...'],
+              ['It’s great to see you, **too**.', 'Replying when a friend says "It’s great to see you"', 'É ótimo ver você também.']
+            ],
+            notePt: 'Atenção: "By the way" (aliás/a propósito) é diferente de "On the way" (a caminho). E "too" (também) se escreve com dois Os!'
+          }
+        ]
+      },
+      {
+        id: 'u1_pron',
+        badge: '1A · 1B · 1C + Exam',
+        title: 'Pronunciation: Alphabet, -s/-es, /ə/ vs /ɜː/ & Stress',
+        titlePt: 'Pronúncia: Alfabeto, -s/-es, /ə/ vs /ɜː/ e Sílaba Forte',
+        subtitle: 'All Student’s Book 1A/1B/1C sounds + exact File Test 1A & 1B pairs',
+        subtitlePt: 'Todos os sons do Student’s Book 1A/1B/1C + os pares exatos das Provas 1A e 1B',
+        introEn: 'Unit 1 teaches three essential pronunciation topics: the 7 vowel sounds of the Alphabet (1A), final -s/-es endings /s/, /z/, /ɪz/ (1B), and unstressed /ə/ vs stressed /ɜː/ (1C)!',
+        introPt: 'A Unidade 1 ensina 3 temas essenciais de pronúncia: os 7 sons do alfabeto (1A), o final -s/-es (1B) e a diferença entre /ə/ fraco e /ɜː/ forte (1C)!',
+        sections: [
+          {
+            heading: '1. The Alphabet Sound Groups (Student’s Book 1A p. 8)',
+            type: 'table',
+            headers: ['Sound Picture', 'Vowel Sound', 'Alphabet Letters'],
+            rows: [
+              ['train', '/eɪ/', 'A, H, J, K'],
+              ['tree', '/iː/', 'B, C, D, E, G, P, T, V'],
+              ['egg', '/e/', 'F, L, M, N, S, X, Z'],
+              ['bike', '/aɪ/', 'I, Y'],
+              ['phone', '/əʊ/', 'O'],
+              ['boot', '/uː/', 'Q, U, W'],
+              ['car', '/ɑː/', 'R']
+            ],
+            notePt: 'Super útil para soletrar seu nome, endereço e e-mail na Irlanda! Ex: A-H-J-K têm o mesmo som de "train" (/eɪ/).'
+          },
+          {
+            heading: '2. Final -s / -es (1B) & Official Exam Sound Pairs (1A/1B)',
+            type: 'table',
+            headers: ['Sound', 'Rule / Student’s Book Examples', 'Exam Word Pair (1A/1B)'],
+            rows: [
+              ['/s/ (snake)', 'likes, meets, cooks, stops, books, shops', 'boots ↔ laughs'],
+              ['/z/ (zebra)', 'pays, wears, goes, lives, boys, friends', 'trousers ↔ wears'],
+              ['/ɪz/ (extra syllable!)', 'After c, ch, g, s, sh, x, z: uses, watches, chooses, teaches, classes, languages', 'watches / uses'],
+              ['/ə/ (computer — unstressed)', 'trousers, trainers, sweater, cardigan, bracelet, fashion, sandals', 'necklace ↔ occasion'],
+              ['/ɜː/ (bird — stressed)', 'shirt, skirt, T-shirt, prefer, work, first, curly, third, world', 'university ↔ hard-working'],
+              ['/iː/ (tree) & /e/ (egg)', 'people, mean (/iː/) · friend, belt (/e/)', 'people ↔ mean · friend ↔ belt']
+            ],
+            notePt: 'Dica do Student’s Book 1B: só adiciona sílaba extra /ɪz/ depois de sons chiados (ch, sh, s, x, z, ge, ce), como wat-ches e u-ses!'
+          },
+          {
+            heading: '3. Official Unit 1 Stress List (Click to listen!)',
             type: 'stressList',
             words: [
               { syllables: ['cur', 'ly'], stress: 0 },
@@ -710,7 +798,526 @@ window.UNIT1_DATA = {
     { id: 'u1_st_bk2', category: 'pron_stress', categoryLabel: 'Pronunciation: Stress', exam: 'BOOKLET', type: 'stress', word: 'unfriendly', syllables: ['un', 'friend', 'ly'], stressIndex: 1, explainEn: 'Stress after the prefix <em>un-</em>: un-<strong>FRIEND</strong>-ly.', explainPt: '2ª sílaba forte: un-<strong>FRIEND</strong>-ly.' },
     { id: 'u1_st_bk3', category: 'pron_stress', categoryLabel: 'Pronunciation: Stress', exam: 'BOOKLET', type: 'stress', word: 'grandfather', syllables: ['grand', 'fa', 'ther'], stressIndex: 0, explainEn: '1st syllable stressed: <strong>GRAND</strong>-fa-ther.', explainPt: '1ª sílaba forte: <strong>GRAND</strong>-fa-ther.' },
     { id: 'u1_st_bk4', category: 'pron_stress', categoryLabel: 'Pronunciation: Stress', exam: 'BOOKLET', type: 'stress', word: 'intelligent', syllables: ['in', 'tel', 'li', 'gent'], stressIndex: 1, explainEn: '2nd syllable stressed: in-<strong>TEL</strong>-li-gent.', explainPt: '2ª sílaba forte: in-<strong>TEL</strong>-li-gent.' },
-    { id: 'u1_st_bk5', category: 'pron_stress', categoryLabel: 'Pronunciation: Stress', exam: 'BOOKLET', type: 'stress', word: 'abroad', syllables: ['a', 'broad'], stressIndex: 1, explainEn: '2nd syllable stressed: a-<strong>BROAD</strong>.', explainPt: '2ª sílaba forte: a-<strong>BROAD</strong>.' }
+    { id: 'u1_st_bk5', category: 'pron_stress', categoryLabel: 'Pronunciation: Stress', exam: 'BOOKLET', type: 'stress', word: 'abroad', syllables: ['a', 'broad'], stressIndex: 1, explainEn: '2nd syllable stressed: a-<strong>BROAD</strong>.', explainPt: '2ª sílaba forte: a-<strong>BROAD</strong>.' },
+
+    // =========================================================================
+    // STUDENT'S BOOK & WORKBOOK UNIT 1 PACK (60 Official Book Exercises)
+    // =========================================================================
+
+    // ---------- 1A: COMMON VERB PHRASES (SB p. 7 & WB p. 4 — 10 Qs) ----------
+    {
+      id: 'u1_sb_vp1', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: Where were you _____?  B: In Budapest, in 1998.',
+      options: ['born', 'live', 'study', 'have'],
+      answer: 'born',
+      explainEn: 'Fixed phrase for your birthplace/year: <strong>be born</strong> (<em>Where were you born?</em>).',
+      explainPt: 'Expressão fixa para nascimento: <strong>Where were you born?</strong> (Onde você nasceu?).'
+    },
+    {
+      id: 'u1_sb_vp2', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Do you _____ in a house or a flat?',
+      options: ['live', 'be', 'do', 'go'],
+      answer: 'live',
+      explainEn: 'Collocation: <strong>live</strong> in a house / a flat / with friends.',
+      explainPt: 'Morar em uma casa ou apartamento = <strong>live</strong> in a house or a flat.'
+    },
+    {
+      id: 'u1_sb_vp3', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: Do you _____ any pets?  B: Yes, we have two cats.',
+      options: ['have', 'do', 'live', 'make'],
+      answer: 'have',
+      explainEn: 'We say <strong>have</strong> brothers and sisters / <strong>have</strong> pets.',
+      explainPt: 'Ter irmãos ou animais de estimação = <strong>have</strong>.'
+    },
+    {
+      id: 'u1_sb_vp4', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'What time do you usually _____ up during the week?',
+      options: ['get', 'go', 'do', 'have'],
+      answer: 'get',
+      explainEn: '<strong>Get up</strong> = get out of bed in the morning.',
+      explainPt: '<strong>Get up</strong> = levantar-se da cama.'
+    },
+    {
+      id: 'u1_sb_vp5', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: What do you usually have for _____?  B: Just a sandwich and some crisps normally.',
+      options: ['lunch', 'bed', 'sport', 'music'],
+      answer: 'lunch',
+      explainEn: 'A sandwich and crisps in the middle of the day = <strong>have for lunch</strong>.',
+      explainPt: 'Sanduíche e batatinha = <strong>lunch</strong> (almoço).'
+    },
+    {
+      id: 'u1_sb_vp6', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'What kind of music do you _____ to?',
+      options: ['listen', 'watch', 'read', 'speak'],
+      answer: 'listen',
+      explainEn: 'Always <strong>listen to</strong> + music (<em>dance music, R&B, pop, rock</em>).',
+      explainPt: 'Ouvir música = <strong>listen to</strong> music.'
+    },
+    {
+      id: 'u1_sb_vp7', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Do you _____ any sport or exercise?',
+      options: ['do', 'make', 'go', 'have'],
+      answer: 'do',
+      explainEn: 'Collocation from 1A: <strong>do</strong> sport / <strong>do</strong> exercise.',
+      explainPt: 'Combinação fixa da 1A: <strong>do</strong> sport / <strong>do</strong> exercise.'
+    },
+    {
+      id: 'u1_sb_vp8', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'What TV programmes or series do you _____?',
+      options: ['watch', 'listen', 'read', 'do'],
+      answer: 'watch',
+      explainEn: 'Collocation: <strong>watch</strong> a film / a TV series / TV programmes.',
+      explainPt: 'Assistir filmes/séries = <strong>watch</strong>.'
+    },
+    {
+      id: 'u1_sb_vp9', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Can you _____ any foreign languages?',
+      options: ['speak', 'read', 'listen', 'do'],
+      answer: 'speak',
+      explainEn: 'Collocation: <strong>speak</strong> English / <strong>speak</strong> a foreign language.',
+      explainPt: 'Falar idiomas = <strong>speak</strong> a foreign language.'
+    },
+    {
+      id: 'u1_sb_vp10', category: 'verb_phrases', categoryLabel: 'Common Verb Phrases (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: Where did you _____ English before?  B: At school.',
+      options: ['study', 'speak', 'watch', 'live'],
+      answer: 'study',
+      explainEn: 'Learning a subject at school = <strong>study</strong> (or <em>learn</em>) English.',
+      explainPt: 'Estudar inglês na escola = <strong>study</strong> English.'
+    },
+
+    // ---------- 1A: WORD ORDER IN QUESTIONS (SB Grammar Bank 1A & WB p. 4 — 8 Qs) ----------
+    {
+      id: 'u1_sb_wo1', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT question (Workbook 1A):',
+      options: ['Where does your father work?', 'Where works your father?', 'Where your father works?', 'Where does work your father?'],
+      answer: 'Where does your father work?',
+      explainEn: 'QUASI order: <strong>Where</strong> (Q) + <strong>does</strong> (A) + <strong>your father</strong> (S) + <strong>work</strong> (I)?',
+      explainPt: 'Regra QUASI: Where + does + your father + work?'
+    },
+    {
+      id: 'u1_sb_wo2', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT question (Workbook 1A):',
+      options: ['What does your boyfriend do?', 'What does do your boyfriend?', 'What your boyfriend does?', 'What do your boyfriend does?'],
+      answer: 'What does your boyfriend do?',
+      explainEn: '<strong>does</strong> is the auxiliary, <strong>your boyfriend</strong> is the subject, and <strong>do</strong> is the main verb!',
+      explainPt: 'O primeiro "does" é auxiliar e o "do" no final é o verbo principal ("o que ele faz?").'
+    },
+    {
+      id: 'u1_sb_wo3', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT question (Workbook 1A):',
+      options: ['Where did she learn to speak English?', 'Where she learnt to speak English?', 'Where did she learnt to speak English?', 'Where learnt she to speak English?'],
+      answer: 'Where did she learn to speak English?',
+      explainEn: 'Past Simple question: <strong>Where + did + she + learn</strong> (base form after <em>did</em>!).',
+      explainPt: 'No passado com "did", o verbo principal volta para a forma normal (learn, sem -t/-ed)!'
+    },
+    {
+      id: 'u1_sb_wo4', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT question (SB p. 8):',
+      options: ['Do you have cereal for breakfast?', 'Have you cereal for breakfast?', 'Are you have cereal for breakfast?', 'Do have you cereal for breakfast?'],
+      answer: 'Do you have cereal for breakfast?',
+      explainEn: 'When <em>have</em> means "eat/drink/possess", make questions with <strong>Do you have...?</strong>',
+      explainPt: 'Pergunta com "have" (comer/ter) usa auxiliar <strong>Do</strong>: Do you have cereal...?'
+    },
+    {
+      id: 'u1_sb_wo5', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT question (SB Grammar Bank 1A):',
+      options: ['Who are you talking to?', 'Who you are talking to?', 'To who are talking you?', 'Who are talking you to?'],
+      answer: 'Who are you talking to?',
+      explainEn: 'Keep the preposition <strong>to</strong> at the end, and invert <strong>are you</strong>!',
+      explainPt: 'A preposição "to" fica no final e invertemos "are you": Who are you talking to?'
+    },
+    {
+      id: 'u1_sb_wo6', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'passive',
+      isReorder: true,
+      original: 'girlfriend / student / is / a / your ?',
+      starter: '',
+      answer: 'Is your girlfriend a student?',
+      accepted: ['is your girlfriend a student', 'is your girlfriend a student?'],
+      wordBank: ['Is', 'your', 'girlfriend', 'a', 'student?'],
+      explainEn: 'Workbook 1A: With verb <em>be</em>, invert <strong>Is</strong> + subject (<strong>your girlfriend</strong>) + a student?',
+      explainPt: 'Com o verbo BE basta inverter: Is + your girlfriend + a student?'
+    },
+    {
+      id: 'u1_sb_wo7', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'passive',
+      isReorder: true,
+      original: 'out / how / you / go / often / do ?',
+      starter: '',
+      answer: 'How often do you go out?',
+      accepted: ['how often do you go out', 'how often do you go out?'],
+      wordBank: ['How', 'often', 'do', 'you', 'go', 'out?'],
+      explainEn: 'Workbook 1A: Keep <strong>How often</strong> together, then <strong>do you go out?</strong>',
+      explainPt: 'Mantenha "How often" junto, seguido de "do you go out?".'
+    },
+    {
+      id: 'u1_sb_wo8', category: 'word_order', categoryLabel: 'Word Order (1A)', exam: 'SB_WB', type: 'passive',
+      isReorder: true,
+      original: 'did / go / last / where / you / Saturday ?',
+      starter: '',
+      answer: 'Where did you go last Saturday?',
+      accepted: ['where did you go last saturday', 'where did you go last saturday?'],
+      wordBank: ['Where', 'did', 'you', 'go', 'last', 'Saturday?'],
+      explainEn: 'Workbook 1A: QUASI order — <strong>Where did you go</strong> + time expression (<strong>last Saturday</strong>) at the end.',
+      explainPt: 'Ordem QUASI + expressão de tempo no final: Where did you go last Saturday?'
+    },
+
+    // ---------- 1B & 1C: PRESENT SIMPLE, FREQUENCY ADVERBS & CONTINUOUS (SB Grammar Bank & WB — 12 Qs) ----------
+    {
+      id: 'u1_sb_pr1', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT sentence with an adverb of frequency (SB p. 10):',
+      options: ['He’s always the one who pays.', 'He always is the one who pays.', 'He’s the one who pays always.', 'Always he is the one who pays.'],
+      answer: 'He’s always the one who pays.',
+      explainEn: 'Adverbs of frequency (<em>always, never, often</em>) go <strong>AFTER</strong> the verb <em>be</em>!',
+      explainPt: 'Advérbios de frequência (always, never, often) vêm SEMPRE DEPOIS do verbo BE (is/are/am)!'
+    },
+    {
+      id: 'u1_sb_pr2', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT sentence (SB Grammar Bank 1B):',
+      options: ['Kate hardly ever sees her family.', 'Kate sees hardly ever her family.', 'Kate doesn’t hardly ever see her family.', 'Hardly ever Kate sees her family.'],
+      answer: 'Kate hardly ever sees her family.',
+      explainEn: 'Adverbs of frequency go <strong>BEFORE</strong> the main verb (<em>hardly ever sees</em>) and take a positive verb!',
+      explainPt: '"Hardly ever" (quase nunca) vai ANTES do verbo principal e usa verbo afirmativo!'
+    },
+    {
+      id: 'u1_sb_pr3', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT sentence (SB Grammar Bank 1B):',
+      options: ['It never rains here in August.', 'It doesn’t never rain here in August.', 'It rains never here in August.', 'It isn’t never raining here in August.'],
+      answer: 'It never rains here in August.',
+      explainEn: 'Use a positive verb with <strong>never</strong> (no double negative in English!) and place <em>never</em> before the main verb.',
+      explainPt: 'Em inglês não existe dupla negativa: use "It never rains" (nunca "doesn’t never")!'
+    },
+    {
+      id: 'u1_sb_pr4', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT sentence with an expression of frequency (SB Grammar Bank 1B):',
+      options: ['I go to the dentist’s twice a year.', 'I twice a year go to the dentist’s.', 'I go twice a year to the dentist’s.', 'Twice a year go I to the dentist’s.'],
+      answer: 'I go to the dentist’s twice a year.',
+      explainEn: 'Expressions of frequency (<em>every day, once a month, twice a year</em>) go at the <strong>END</strong> of the sentence.',
+      explainPt: 'Expressões como "twice a year" e "every day" ficam no FINAL da frase.'
+    },
+    {
+      id: 'u1_sb_pr5', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: What does José do in the evenings?  B: He _____ a lot of TV. (WB 1B)',
+      options: ['watches', 'watchs', 'is watching', 'watch'],
+      answer: 'watches',
+      explainEn: 'After <em>-ch, -sh, -s, -x</em>, add <strong>-es</strong> for he/she/it: <strong>watches</strong>.',
+      explainPt: 'Verbos terminados em -ch ganham <strong>-es</strong> na 3ª pessoa: watches.'
+    },
+    {
+      id: 'u1_sb_pr6', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'My dog’s not dangerous. He _____. (SB Grammar Bank 1C)',
+      options: ['doesn’t bite', 'isn’t biting', 'don’t bite', 'not bites'],
+      answer: 'doesn’t bite',
+      explainEn: 'A general fact about the dog’s character → Present Simple: <strong>doesn’t bite</strong>.',
+      explainPt: 'Fato geral sobre o cachorro → Present Simple: doesn’t bite.'
+    },
+    {
+      id: 'u1_sb_pr7', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'You can turn off the radio. I _____ to it. (SB Grammar Bank 1C)',
+      options: ['’m not listening', 'don’t listen', 'not listening', 'am not listen'],
+      answer: '’m not listening',
+      explainEn: 'Happening right now → Present Continuous: <strong>I’m not listening</strong>.',
+      explainPt: 'Acontecendo agora mesmo → Present Continuous: I’m not listening.'
+    },
+    {
+      id: 'u1_sb_pr8', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'I _____ to find a cash machine right now. (SB Grammar Bank 1C)',
+      options: ['need', 'am needing', 'needs', 'needing'],
+      answer: 'need',
+      explainEn: '<strong>Need</strong> is a non-action (stative) verb — NEVER use <em>-ing</em> even with "right now"!',
+      explainPt: '<strong>Need</strong> é verbo de estado — nunca usa -ing, mesmo com "right now"!'
+    },
+    {
+      id: 'u1_sb_pr9', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Be careful! The baby _____ your pen in her mouth! (SB Grammar Bank 1C)',
+      options: ['is putting', 'puts', 'is puting', 'put'],
+      answer: 'is putting',
+      explainEn: 'Happening right now ("Be careful!") + double the <em>t</em> in CVC verb <em>put</em> → <strong>is putting</strong>!',
+      explainPt: 'Acontecendo agora ("Be careful!") + dobra o T em put → <strong>is putting</strong>!'
+    },
+    {
+      id: 'u1_sb_pr10', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Shhhh! The children _____. (WB 1C)',
+      options: ['are sleeping', 'sleep', 'is sleeping', 'sleeps'],
+      answer: 'are sleeping',
+      explainEn: 'Clue "Shhhh!" = happening right now! Plural <em>children</em> → <strong>are sleeping</strong>.',
+      explainPt: '"Shhhh!" indica agora mesmo + plural "children" → <strong>are sleeping</strong>.'
+    },
+    {
+      id: 'u1_sb_pr11', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'I usually drink tea, but I _____ a coffee today. (SB Grammar Bank 1C)',
+      options: ['want', 'am wanting', 'wants', 'wanted'],
+      answer: 'want',
+      explainEn: '<strong>Want</strong> is a non-action verb → always Present Simple (<strong>I want</strong>), NEVER <em>I’m wanting</em>!',
+      explainPt: '<strong>Want</strong> nunca usa -ing! Mesmo com "today", fica <strong>I want</strong>.'
+    },
+    {
+      id: 'u1_sb_pr12', category: 'present_tenses', categoryLabel: 'Present Simple & Continuous', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Marc lives in Paris, but he _____ in Nice at the moment. (SB Grammar Bank 1C)',
+      options: ['is working', 'works', 'work', 'working'],
+      answer: 'is working',
+      explainEn: 'Permanent home = Present Simple (<em>lives</em>); temporary situation "at the moment" = Present Continuous (<strong>is working</strong>).',
+      explainPt: 'Moradia fixa = Present Simple; trabalho temporário ("at the moment") = Present Continuous (<strong>is working</strong>).'
+    },
+
+    // ---------- 1B: DESCRIBING PEOPLE (SB Vocabulary Bank p. 150 & WB p. 6 — 6 Qs) ----------
+    {
+      id: 'u1_sb_dp1', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: What _____ your sister look like?  B: She’s tall and she has long blonde hair.',
+      options: ['does', 'is', 'has', 'do'],
+      answer: 'does',
+      explainEn: 'To ask about <strong>appearance</strong>: <strong>What does she look like?</strong> (with <em>does</em>!).',
+      explainPt: 'Para perguntar sobre aparência física: <strong>What does she look like?</strong>'
+    },
+    {
+      id: 'u1_sb_dp2', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'A: What _____ your new boss like?  B: She’s very friendly and hard-working.',
+      options: ['is', 'does', 'looks', 'has'],
+      answer: 'is',
+      explainEn: 'To ask about <strong>personality</strong>: <strong>What is she like?</strong> (NO "look"!).',
+      explainPt: 'Para perguntar sobre personalidade/jeito: <strong>What is she like?</strong> (sem "look"!).'
+    },
+    {
+      id: 'u1_sb_dp3', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Choose the CORRECT adjective order (SB Vocabulary Bank p. 150):',
+      options: ['She has long straight blonde hair.', 'She has blonde straight long hair.', 'She has straight long blonde hair.', 'She has blonde long straight hair.'],
+      answer: 'She has long straight blonde hair.',
+      explainEn: 'Order for hair adjectives: <strong>size → style → colour</strong> (<em>long straight blonde hair</em>).',
+      explainPt: 'Ordem certa: tamanho (long) → estilo (straight) → cor (blonde).'
+    },
+    {
+      id: 'u1_sb_dp4', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Which word CANNOT be used with the word <strong>hair</strong>? (WB 1B Ex.1a)',
+      options: ['tall', 'curly', 'straight', 'red'],
+      answer: 'tall',
+      explainEn: 'People are <em>tall</em>; hair is <em>long, short, curly, straight, red, blonde</em>.',
+      explainPt: 'Pessoas são "tall" (altas); cabelo é "long" (comprido), nunca "tall"!'
+    },
+    {
+      id: 'u1_sb_dp5', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'My dad never shaves. He has a _____ and a moustache. (WB 1B)',
+      options: ['beard', 'bald', 'scarf', 'chin'],
+      answer: 'beard',
+      explainEn: 'Hair growing on the chin and cheeks = a <strong>beard</strong>.',
+      explainPt: 'Barba = <strong>beard</strong> (e bigode = moustache).'
+    },
+    {
+      id: 'u1_sb_dp6', category: 'personality', categoryLabel: 'Personality & Appearance', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Imogen is a _____ girl — she is very quick at learning and understanding things. (WB 1B)',
+      options: ['clever', 'shy', 'lazy', 'unkind'],
+      answer: 'clever',
+      explainEn: 'Quick at learning and understanding = <strong>clever</strong> (opposite: <em>stupid</em>).',
+      explainPt: 'Rápida para aprender = <strong>clever</strong> (esperta / inteligente).'
+    },
+
+    // ---------- 1C: CLOTHES & WEAR / CARRY / DRESS (SB p. 151 & WB p. 8 — 8 Qs) ----------
+    {
+      id: 'u1_sb_cl1', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'She’s wearing a blue coat and _____ a big leather bag. (SB p. 151)',
+      options: ['carrying', 'wearing', 'dressing', 'putting'],
+      answer: 'carrying',
+      explainEn: 'Use <strong>wear</strong> for clothes/jewellery/glasses, and <strong>carry</strong> for bags and suitcases!',
+      explainPt: 'Para bolsas e malas usamos <strong>carry</strong> (carregar), não "wear"!'
+    },
+    {
+      id: 'u1_sb_cl2', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'The Italians _____ very well. Lucy always dresses in black. (SB p. 151)',
+      options: ['dress', 'wear', 'carry', 'put'],
+      answer: 'dress',
+      explainEn: 'Use <strong>dress</strong> (with NO object) to talk about the style/way people dress.',
+      explainPt: '<strong>Dress</strong> (sem objeto depois) = vestir-se bem / se vestir de tal jeito.'
+    },
+    {
+      id: 'u1_sb_cl3', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Workbook 1C: “This is like a shirt, but for women.”',
+      options: ['a blouse', 'a tie', 'a cardigan', 'a scarf'],
+      answer: 'a blouse',
+      explainEn: '<strong>A blouse</strong> is a light shirt-style top worn by women.',
+      explainPt: '<strong>A blouse</strong> = blusa social feminina.'
+    },
+    {
+      id: 'u1_sb_cl4', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Workbook 1C: “This keeps your neck warm in winter.”',
+      options: ['a scarf', 'gloves', 'socks', 'a belt'],
+      answer: 'a scarf',
+      explainEn: '<strong>A scarf</strong> goes around your neck to keep you warm.',
+      explainPt: '<strong>A scarf</strong> = cachecol.'
+    },
+    {
+      id: 'u1_sb_cl5', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Workbook 1C: “You wear these in your ears.”',
+      options: ['earrings', 'bracelets', 'necklaces', 'rings'],
+      answer: 'earrings',
+      explainEn: '<strong>Earrings</strong> are jewellery worn in your ears.',
+      explainPt: '<strong>Earrings</strong> = brincos.'
+    },
+    {
+      id: 'u1_sb_cl6', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Workbook 1C: “You wear these when you go to bed.”',
+      options: ['pyjamas', 'leggings', 'tights', 'tracksuits'],
+      answer: 'pyjamas',
+      explainEn: '<strong>Pyjamas</strong> are comfortable clothes worn for sleeping.',
+      explainPt: '<strong>Pyjamas</strong> = pijama.'
+    },
+    {
+      id: 'u1_sb_cl7', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Workbook 1C: “People wear these open shoes to the beach.”',
+      options: ['flip-flops', 'boots', 'trainers', 'socks'],
+      answer: 'flip-flops',
+      explainEn: '<strong>Flip-flops</strong> are simple rubber beach sandals.',
+      explainPt: '<strong>Flip-flops</strong> = chinelos de dedo.'
+    },
+    {
+      id: 'u1_sb_cl8', category: 'clothes', categoryLabel: 'Clothes Vocabulary', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Workbook 1C: “They keep your feet warm inside your shoes.”',
+      options: ['socks', 'gloves', 'flip-flops', 'underwear'],
+      answer: 'socks',
+      explainEn: '<strong>Socks</strong> keep your feet warm inside shoes or boots.',
+      explainPt: '<strong>Socks</strong> = meias.'
+    },
+
+    // ---------- PRACTICAL ENGLISH EPISODE 1: HOTEL PROBLEMS & SOCIAL ENGLISH (SB p. 14 & WB p. 10 — 10 Qs) ----------
+    {
+      id: 'u1_pe1', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Calling hotel reception: “Hello. _____ is room 613.”',
+      options: ['This', 'Here', 'It', 'I'],
+      answer: 'This',
+      explainEn: 'On the phone in English, always introduce yourself or your room with <strong>This is...</strong>',
+      explainPt: 'Ao telefone em inglês, sempre diga <strong>This is room 613</strong> (nunca "I am room 613").'
+    },
+    {
+      id: 'u1_pe2', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Calling reception: “Hello. I’m sorry to _____ you again, but I have a problem with the wi-fi.”',
+      options: ['bother', 'ask', 'call', 'tell'],
+      answer: 'bother',
+      explainEn: 'Polite phrase: <strong>I’m sorry to bother you</strong> (= sorry to disturb/trouble you).',
+      explainPt: '<strong>I’m sorry to bother you</strong> = desculpe incomodar você.'
+    },
+    {
+      id: 'u1_pe3', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Receptionist: “I’m sorry, sir. I’ll _____ somebody up to look at the air conditioning right now.”',
+      options: ['send', 'put', 'give', 'make'],
+      answer: 'send',
+      explainEn: '<strong>I’ll send somebody up</strong> = I will send a staff member up to your room.',
+      explainPt: '<strong>I’ll send somebody up</strong> = vou mandar alguém subir agora.'
+    },
+    {
+      id: 'u1_pe4', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Guest: “I can’t get a wi-fi signal.”  Receptionist: “I’m sorry, sir. I’ll _____ you through to IT.”',
+      options: ['put', 'send', 'take', 'pass'],
+      answer: 'put',
+      explainEn: 'Phrasal verb for transferring a phone call: <strong>put you through to</strong> IT.',
+      explainPt: '<strong>Put you through to...</strong> = transferir a ligação para...'
+    },
+    {
+      id: 'u1_pe5', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Guest: “This room is very noisy.” Choose the receptionist’s best offer with <em>I’ll</em> (WB p. 10):',
+      options: ['I’ll see if we have a quieter one.', 'I’ll put you through to IT.', 'I’ll send two bottles of water.', 'I’ll ask the chef to call you.'],
+      answer: 'I’ll see if we have a quieter one.',
+      explainEn: 'For a noisy room, the receptionist offers: <strong>I’ll see if we have a quieter one.</strong>',
+      explainPt: 'Para quarto barulhento: "Vou ver se temos um mais silencioso."'
+    },
+    {
+      id: 'u1_pe6', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Social English: “What’s your room like? Do you have a good _____?”',
+      options: ['view', 'look', 'sight', 'window'],
+      answer: 'view',
+      explainEn: 'Collocation: <strong>have a good view</strong> (what you can see outside your window).',
+      explainPt: 'Ter uma boa vista da janela = <strong>have a good view</strong>.'
+    },
+    {
+      id: 'u1_pe7', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Social English: “You had a very long flight. You _____ be really tired.”',
+      options: ['must', 'can', 'need', 'have'],
+      answer: 'must',
+      explainEn: 'We say <strong>You must be really tired</strong> when it’s obvious someone is tired.',
+      explainPt: '<strong>You must be really tired</strong> = você deve estar muito cansado(a).'
+    },
+    {
+      id: 'u1_pe8', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Social English: “We need to get up early tomorrow.” — “Yes, I _____ you’re right.”',
+      options: ['guess', 'want', 'tell', 'know'],
+      answer: 'guess',
+      explainEn: 'Natural conversational agreement: <strong>I guess you’re right.</strong>',
+      explainPt: '<strong>I guess you’re right</strong> = acho que você tem razão.'
+    },
+    {
+      id: 'u1_pe9', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Social English: “_____, what time’s the meeting tomorrow?”',
+      options: ['By the way', 'On the way', 'In the way', 'At the way'],
+      answer: 'By the way',
+      explainEn: '<strong>By the way</strong> introduces a new topic or quick reminder ("aliás / a propósito").',
+      explainPt: '<strong>By the way</strong> = a propósito / aliás.'
+    },
+    {
+      id: 'u1_pe10', category: 'practical_english', categoryLabel: 'Practical English 1 (Hotel)', exam: 'SB_WB', type: 'mcq',
+      prompt: 'Social English: “It’s so good to see you again.” — “It’s great to see you, _____.”',
+      options: ['too', 'two', 'to', 'also'],
+      answer: 'too',
+      explainEn: 'At the end of a sentence meaning "also", spell it <strong>too</strong>!',
+      explainPt: 'No final da frase significando "também", escreve-se <strong>too</strong>.'
+    },
+
+    // ---------- 1A/1B/1C PRONUNCIATION: ALPHABET, FINAL -S/-ES & /ə/ vs /ɜː/ (SB pp. 8, 10, 11 — 6 Qs) ----------
+    {
+      id: 'u1_sb_sn1', category: 'pron_sound', categoryLabel: 'Pronunciation: Sounds', exam: 'SB_WB', type: 'sound',
+      prompt: 'Alphabet (SB 1A): Which letter has the SAME /eɪ/ vowel sound as <strong>A</strong> (train)?',
+      referenceWord: 'train',
+      phoneme: '/eɪ/ (train)',
+      options: ['K', 'E', 'F', 'I'],
+      answer: 'K',
+      explainEn: 'The /eɪ/ (train) letters are <strong>A, H, J, K</strong>!',
+      explainPt: 'As letras com som de "train" (/eɪ/) são <strong>A, H, J, K</strong>.'
+    },
+    {
+      id: 'u1_sb_sn2', category: 'pron_sound', categoryLabel: 'Pronunciation: Sounds', exam: 'SB_WB', type: 'sound',
+      prompt: 'Alphabet (SB 1A): Which letter has the SAME /e/ vowel sound as <strong>F</strong> (egg)?',
+      referenceWord: 'egg',
+      phoneme: '/e/ (egg)',
+      options: ['S', 'C', 'J', 'U'],
+      answer: 'S',
+      explainEn: 'The /e/ (egg) letters are <strong>F, L, M, N, S, X, Z</strong> (<em>S = /es/</em>, while <em>C = /siː/</em>!).',
+      explainPt: 'As letras com som de "egg" (/e/) são <strong>F, L, M, N, S, X, Z</strong>.'
+    },
+    {
+      id: 'u1_sb_sn3', category: 'pron_sound', categoryLabel: 'Pronunciation: Sounds', exam: 'SB_WB', type: 'sound',
+      prompt: 'Alphabet (SB 1A): Which letter has the SAME /uː/ vowel sound as <strong>U</strong> (boot)?',
+      referenceWord: 'boot',
+      phoneme: '/uː/ (boot)',
+      options: ['Q', 'O', 'Y', 'R'],
+      answer: 'Q',
+      explainEn: 'The /uː/ (boot) letters are <strong>Q, U, W</strong>!',
+      explainPt: 'As letras com som de "boot" (/uː/) são <strong>Q, U, W</strong>.'
+    },
+    {
+      id: 'u1_sb_sn4', category: 'pron_sound', categoryLabel: 'Pronunciation: Sounds', exam: 'SB_WB', type: 'sound',
+      prompt: 'Final -s/-es (SB 1B): Which verb adds an extra syllable <strong>/ɪz/</strong> (like <em>watches</em>)?',
+      referenceWord: 'watches',
+      phoneme: '/ɪz/ (extra syllable)',
+      options: ['teaches', 'cooks', 'lives', 'goes'],
+      answer: 'teaches',
+      explainEn: 'After <em>-ch</em>, <strong>teaches</strong> is pronounced with an extra syllable: /ˈtiːtʃɪz/!',
+      explainPt: 'Depois de -ch, <strong>teaches</strong> ganha sílaba extra /ɪz/ (como watches).'
+    },
+    {
+      id: 'u1_sb_sn5', category: 'pron_sound', categoryLabel: 'Pronunciation: Sounds', exam: 'SB_WB', type: 'sound',
+      prompt: 'Final -s/-es (SB 1B): Which plural noun is pronounced with <strong>/ɪz/</strong> (like <em>glasses</em>)?',
+      referenceWord: 'glasses',
+      phoneme: '/ɪz/ (extra syllable)',
+      options: ['languages', 'books', 'boys', 'friends'],
+      answer: 'languages',
+      explainEn: 'After <em>-ge</em>, <strong>languages</strong> adds the /ɪz/ syllable!',
+      explainPt: 'Depois de -ge, <strong>languages</strong> tem final /ɪz/ (lan-gua-ges).'
+    },
+    {
+      id: 'u1_sb_sn6', category: 'pron_sound', categoryLabel: 'Pronunciation: Sounds', exam: 'SB_WB', type: 'sound',
+      prompt: 'Vowel sounds (WB 1C): Which word has the stressed <strong>/ɜː/</strong> sound like <strong>bird</strong>?',
+      referenceWord: 'bird',
+      phoneme: '/ɜː/ (bird)',
+      options: ['prefer', 'cardigan', 'sandals', 'fashion'],
+      answer: 'prefer',
+      explainEn: '<strong>Pre-FER</strong> has the stressed <strong>/ɜː/</strong> (bird) sound; cardigan, sandals, and fashion have unstressed /ə/.',
+      explainPt: '<strong>Prefer</strong> tem o som forte /ɜː/ (bird), igual a shirt, skirt e third!'
+    }
   ],
 
   // ==================== READING LAB (File Test 1A/1B + NEF Booklet!) ====================
@@ -844,6 +1451,58 @@ window.UNIT1_DATA = {
           ]
         }
       }
+    },
+    {
+      id: 'charlotte_clint',
+      title: 'So, how was the date? (Charlotte & Clint)',
+      badge: 'Student’s Book 1B Reading (p. 9)',
+      subtitle: 'Many children are now helping their single parents find love. Read about Charlotte and her dad, Clint.',
+      glossary: {
+        'divorced': { en: 'no longer married to your husband or wife', pt: 'divorciado(a)' },
+        'end up alone': { en: 'finally be alone in the future', pt: 'acabar sozinho(a)' },
+        'remarried': { en: 'married again to a new partner', pt: 'casou-se novamente' },
+        'look after': { en: 'take care of someone', pt: 'cuidar de' },
+        'treat': { en: 'behave towards someone in a particular way', pt: 'tratar (alguém)' },
+        'gentleman': { en: 'a polite, kind, and respectful man', pt: 'cavalheiro' },
+        'spark': { en: 'a sudden special romantic connection between two people', pt: 'faísca / química' },
+        'destiny': { en: 'what happens to you in the future as if planned by fate', pt: 'destino' },
+        'hopeful': { en: 'believing that something good will happen', pt: 'esperançoso(a)' }
+      },
+      paragraphs: [
+        {
+          speaker: 'A Daughter Helping Her Dad',
+          text: '“So, how was the date?” You probably think this is a parent asking the question to their child. But many children are now helping their single parents find love, too. Clint Bouchez, a 52-year-old businessman from Reigate, Surrey, got [[divorced]] ten years ago. His daughter, 26-year-old Charlotte, doesn’t want her dad to [[end up alone]] – her mum [[remarried]] five years ago, and Charlotte has a boyfriend.'
+        },
+        {
+          speaker: 'Very Close Together',
+          text: 'Charlotte and Clint are very close. They often go out together in the evening, they’re planning a trip to India for later in the year, and they’re both Bruce Springsteen fans. But Charlotte thinks that Clint needs a new partner, and he agrees. “My dad is the perfect man,” she says. “He’s warm, he’s generous, he knows how to [[look after]] a woman, how to [[treat]] a woman. He’s a [[gentleman]]. He’s always the one who pays on dates. He’s romantic and he’s fun. I don’t mind spending Friday and Saturday nights with my dad and that says a lot – I’m only 26.”'
+        },
+        {
+          speaker: 'Dating in the 21st Century',
+          text: 'Dating in the 21st century is very different from when Clint was young. Internet dating has changed everything. “It’s difficult now just to walk over to a woman and ask her ‘Can I buy you a drink?’” he says. “Before, when you met people face to face, there was sometimes a [[spark]], a feeling of romantic [[destiny]] – you don’t get that from someone’s profile picture.”'
+        },
+        {
+          speaker: 'Still Looking for “The One”',
+          text: 'Charlotte wrote Clint’s dating profile for an online dating website. Clint would like to meet a woman who works, preferably a businesswoman — someone who’s independent, but funny and clever. He has had several dates, but none of the women were right for him. He and Charlotte are still looking. “I’m always [[hopeful]],” he says. “I really believe that sooner or later I’m going to find ‘the one’.”'
+        }
+      ],
+      sets: {
+        'SB1B': {
+          label: 'Student’s Book 1B (8 Qs)',
+          mcq: [
+            { id: 'u1sb_r1', prompt: '1. Why does Charlotte want to find a partner for Clint?', options: ['A: Because she is moving to India without him', 'B: Because she doesn’t want him to end up alone', 'C: Because he doesn’t like going out with her', 'D: Because he just got divorced last year'], answer: 'B: Because she doesn’t want him to end up alone', quote: 'His daughter, 26-year-old Charlotte, doesn’t want her dad to end up alone', explainEn: 'Her mum remarried and Charlotte has a boyfriend, so she doesn’t want Clint to <strong>end up alone</strong>.', explainPt: 'A mãe casou de novo e Charlotte namora, então ela não quer que o pai acabe sozinho.' },
+            { id: 'u1sb_r2', prompt: '2. According to Clint, how was dating different when he was young?', options: ['A: People only met through newspapers', 'B: People met face to face and could feel an instant spark', 'C: Men never paid for dinner on dates', 'D: Women always chose partners for their fathers'], answer: 'B: People met face to face and could feel an instant spark', quote: 'Before, when you met people face to face, there was sometimes a "spark"', explainEn: 'He says meeting <strong>face to face</strong> gave a romantic spark you don’t get from a profile picture.', explainPt: 'Antes as pessoas se conheciam pessoalmente e sentiam aquela "faísca" (spark).' },
+            { id: 'u1sb_r3', prompt: '3. How did Charlotte help Clint find dates?', options: ['A: She took him to a Bruce Springsteen concert', 'B: She wrote his profile for an online dating website', 'C: She introduced him to her friends from work', 'D: She paid for his trip to India'], answer: 'B: She wrote his profile for an online dating website', quote: 'Charlotte wrote Clint’s dating profile for an online dating website', explainEn: 'Charlotte wrote Clint’s <strong>online dating profile</strong>.', explainPt: 'Charlotte escreveu o perfil dele em um site de namoro.' },
+            { id: 'u1sb_r4', prompt: '4. What kind of partner is Clint looking for?', options: ['A: Someone quiet who prefers staying at home', 'B: An independent businesswoman who is funny and clever', 'C: A younger woman who loves travelling to India', 'D: A musician who loves rock concerts'], answer: 'B: An independent businesswoman who is funny and clever', quote: 'preferably a businesswoman. Someone who’s independent, but funny and clever', explainEn: 'He’d like an <strong>independent businesswoman</strong> who is <strong>funny and clever</strong>.', explainPt: 'Ele busca uma mulher independente (preferencialmente empresária), engraçada e inteligente.' }
+          ],
+          tf: [
+            { id: 'u1sb_rt1', prompt: '1. Clint and Charlotte are planning to travel to India together.', answer: 'True', explainEn: '<strong>True!</strong> "They’re planning a trip to India for later in the year."', explainPt: 'Verdadeiro!' },
+            { id: 'u1sb_rt2', prompt: '2. Charlotte says her dad hates paying on dates.', answer: 'False', explainEn: '<strong>False!</strong> "He’s generous... He’s always the one who pays on dates."', explainPt: 'Falso! Ele é generoso e sempre paga nos encontros.' },
+            { id: 'u1sb_rt3', prompt: '3. Clint hasn’t been on any dates from the website yet.', answer: 'False', explainEn: '<strong>False!</strong> "He has had several dates, but none of the women were right for him."', explainPt: 'Falso! Ele já teve vários encontros, mas ainda não achou a pessoa certa.' },
+            { id: 'u1sb_rt4', prompt: '4. Clint is optimistic about finding the right partner one day.', answer: 'True', explainEn: '<strong>True!</strong> "I’m always hopeful... sooner or later I’m going to find ‘the one’."', explainPt: 'Verdadeiro! Ele diz que está sempre esperançoso.' }
+          ]
+        }
+      }
     }
   ],
 
@@ -897,7 +1556,23 @@ window.UNIT1_DATA = {
     { id: 'u1fc21', deck: 'prepositions', front: 'between / next to / near', backEn: 'Between 2 things / right beside / close to', backPt: 'Entre / ao lado de / perto de', example: 'A table between my desk and the window.', tag: 'Prepositions 1C' },
     { id: 'u1fc22', deck: 'grammar', front: 'who / which / where', backEn: 'People (who) / Things & animals (which) / Places (where)', backPt: 'Quem (pessoas) / que (coisas) / onde (lugares)', example: 'A pharmacy is a shop where you buy medicines.', tag: 'Booklet Grammar' },
     { id: 'u1fc23', deck: 'grammar', front: 'Stative verbs (NO -ing!)', backEn: 'love, like, prefer, want, need, know', backPt: 'Verbos que não usam -ing', example: 'Do you prefer the cinema or the theatre?', tag: 'Grammar 1B' },
-    { id: 'u1fc24', deck: 'grammar', front: 'QUASI Question Order', backEn: 'Question word + Auxiliary + Subject + Infinitive', backPt: 'Palavra de pergunta + Auxiliar + Sujeito + Verbo', example: 'What are you studying at university?', tag: 'Grammar 1A' }
+    { id: 'u1fc24', deck: 'grammar', front: 'QUASI Question Order', backEn: 'Question word + Auxiliary + Subject + Infinitive', backPt: 'Palavra de pergunta + Auxiliar + Sujeito + Verbo', example: 'What are you studying at university?', tag: 'Grammar 1A' },
+    { id: 'u1fc25', deck: 'grammar', front: 'Adverbs of Frequency position', backEn: 'BEFORE main verb / AFTER verb BE', backPt: 'ANTES do verbo normal / DEPOIS de am, is, are', example: 'He’s always late. Kate hardly ever sees them.', tag: 'Grammar 1B' },
+    { id: 'u1fc26', deck: 'grammar', front: 'What does she look like? ≠ What is she like?', backEn: 'Appearance (look like) ≠ Personality (be like)', backPt: 'Aparência física ≠ Personalidade/jeito', example: 'What does she look like? She has curly hair.', tag: 'SB 1B' },
+    { id: 'u1fc27', deck: 'verbs', front: 'wear ≠ carry ≠ dress', backEn: 'Wear clothes/glasses · Carry bags · Dress well (no object)', backPt: 'Vestir/usar · Carregar bolsa · Vestir-se bem', example: 'She’s wearing a coat and carrying a bag.', tag: 'SB 1C' },
+    { id: 'u1fc28', deck: 'verbs', front: 'be born / live in a flat', backEn: 'Where were you born? / Do you live in a house or a flat?', backPt: 'Nascer / morar em um apartamento', example: 'I was born in Brazil. I live in a flat.', tag: 'Verbs 1A' },
+    { id: 'u1fc29', deck: 'verbs', front: 'do sport / listen to music', backEn: 'Collocations: do exercise/sport · listen to + music', backPt: 'Fazer esporte · ouvir música', example: 'Do you do any sport? What music do you listen to?', tag: 'Verbs 1A' },
+    { id: 'u1fc30', deck: 'clothes', front: 'a blouse / a scarf / earrings', backEn: 'Woman’s shirt / neck warmer / jewellery for ears', backPt: 'Blusa social / cachecol / brincos', example: 'She wore a white blouse and silver earrings.', tag: 'WB 1C' },
+    { id: 'u1fc31', deck: 'clothes', front: 'pyjamas / flip-flops / socks', backEn: 'Sleepwear / beach sandals / foot warmers', backPt: 'Pijama / chinelos / meias', example: 'People wear flip-flops to the beach.', tag: 'WB 1C' },
+    { id: 'u1fc32', deck: 'appearance', front: 'Hair adjective order', backEn: 'Size → Style → Colour + hair', backPt: 'Tamanho → Estilo → Cor + hair', example: 'She has long straight blonde hair.', tag: 'SB 1B' },
+    { id: 'u1fc33', deck: 'practical', front: 'Hello. This is room 613.', backEn: 'Polite way to identify your room on the hotel phone', backPt: 'Olá, aqui é do quarto 613.', example: 'Hello. This is room 613. There’s a problem with the wi-fi.', tag: 'Practical English 1' },
+    { id: 'u1fc34', deck: 'practical', front: 'I’m sorry to bother you.', backEn: 'Polite apology before asking for help', backPt: 'Desculpe incomodar você.', example: 'I’m sorry to bother you again, sir.', tag: 'Practical English 1' },
+    { id: 'u1fc35', deck: 'practical', front: 'I’ll send somebody up.', backEn: 'Offer to send hotel staff to your room right now', backPt: 'Vou mandar alguém subir agora.', example: 'I’m sorry, sir. I’ll send somebody up right now.', tag: 'Practical English 1' },
+    { id: 'u1fc36', deck: 'practical', front: 'I’ll put you through to IT.', backEn: 'Connect your phone call to another department', backPt: 'Vou transferir você para o TI.', example: 'I can’t get a signal. — I’ll put you through to IT.', tag: 'Practical English 1' },
+    { id: 'u1fc37', deck: 'practical', front: 'Do you have a good view?', backEn: 'Ask if someone can see something nice from their window', backPt: 'Você tem uma boa vista?', example: 'Do you have a good view? Yes, I can see the mountains.', tag: 'Social English 1' },
+    { id: 'u1fc38', deck: 'practical', front: 'You must be really tired.', backEn: 'Sympathetic comment after a long journey/day', backPt: 'Você deve estar muito cansado(a).', example: 'You had a long flight. You must be really tired.', tag: 'Social English 1' },
+    { id: 'u1fc39', deck: 'practical', front: 'I guess you’re right.', backEn: 'Casual way to agree with someone', backPt: 'Acho que você tem razão.', example: 'We need to get up early. — Yes, I guess you’re right.', tag: 'Social English 1' },
+    { id: 'u1fc40', deck: 'practical', front: 'By the way, ...', backEn: 'Expression used to introduce a new topic or reminder', backPt: 'A propósito / aliás, ...', example: 'By the way, what time is the meeting tomorrow?', tag: 'Social English 1' }
   ],
 
   // ==================== EXTRA DICTIONARY WORDS (auto-merged into dotted dictionary!) ====================
@@ -915,9 +1590,20 @@ window.UNIT1_DATA = {
     'gloves': { en: 'clothing worn on your hands to keep them warm', pt: 'luvas' },
     'sandals': { en: 'light open shoes worn in warm weather', pt: 'sandálias' },
     'suit': { en: 'a formal jacket with matching trousers or a skirt', pt: 'terno / tailleur' },
+    'blouse': { en: 'a light shirt-style top worn by women', pt: 'blusa social feminina' },
+    'pyjamas': { en: 'soft loose clothes you wear in bed', pt: 'pijama' },
+    'flip-flops': { en: 'simple open rubber sandals worn at the beach', pt: 'chinelos de dedo' },
+    'scarf': { en: 'a strip of warm cloth worn around your neck', pt: 'cachecol' },
+    'earrings': { en: 'jewellery worn in your ears', pt: 'brincos' },
+    'underwear': { en: 'clothes worn directly under your trousers and top', pt: 'roupa íntima / roupa de baixo' },
+    'socks': { en: 'soft coverings worn on your feet inside shoes', pt: 'meias' },
+    'leggings': { en: 'tight stretchy trousers worn for casual wear or sport', pt: 'calça legging' },
+    'apron': { en: 'a cloth worn over your front to keep clothes clean while cooking', pt: 'avental' },
     'posters': { en: 'large printed pictures put on a wall', pt: 'pôsteres / cartazes' },
     'overweight': { en: 'heavier than what is healthy', pt: 'acima do peso' },
     'slim': { en: 'thin in an attractive and healthy way', pt: 'magro(a) / esbelto(a)' },
+    'handsome': { en: 'good-looking (usually used for men)', pt: 'bonito / charmoso (para homens)' },
+    'attractive': { en: 'pleasant to look at (for both men and women)', pt: 'atraente / bonito(a)' },
     'curly': { en: 'shaped like curls or tight waves (hair)', pt: 'cacheado / encaracolado' },
     'straight': { en: 'not curly or wavy (hair)', pt: 'liso (cabelo)' },
     'fair': { en: 'light-coloured (hair or skin)', pt: 'claro / loiro claro' },
@@ -951,6 +1637,30 @@ window.UNIT1_DATA = {
     'brain': { en: 'the organ inside your head that controls thinking', pt: 'cérebro' },
     'abroad': { en: 'in or to another country', pt: 'no exterior / fora do país' },
     'rhythm': { en: 'a regular repeated pattern of sounds or beats', pt: 'ritmo' },
-    'pairs': { en: 'groups of two people working together', pt: 'duplas / pares' }
+    'pairs': { en: 'groups of two people working together', pt: 'duplas / pares' },
+    'bother': { en: 'to disturb or cause trouble for someone', pt: 'incomodar' },
+    'signal': { en: 'radio or wi-fi connection strength on your phone/laptop', pt: 'sinal (de wi-fi/celular)' },
+    'air conditioning': { en: 'a machine that keeps a room cool', pt: 'ar-condicionado' },
+    'view': { en: 'what you can see from a window or high place', pt: 'vista' },
+    'by the way': { en: 'phrase used to add an extra point or change the topic', pt: 'a propósito / aliás' },
+    'reception': { en: 'the front desk of a hotel where guests check in and ask for help', pt: 'recepção (de hotel)' },
+    'cash machine': { en: 'a machine outside a bank where you take out money (ATM)', pt: 'caixa eletrônico' },
+    'hardly ever': { en: 'almost never', pt: 'quase nunca' },
+    'twice a year': { en: 'two times every year', pt: 'duas vezes por ano' },
+    'crisps': { en: 'thin crunchy slices of fried potato in a packet (British/Irish English)', pt: 'batatinha chips' },
+    'flat': { en: 'a set of rooms to live in inside a building (apartment)', pt: 'apartamento' },
+    'divorced': { en: 'no longer married to a former husband or wife', pt: 'divorciado(a)' },
+    'remarried': { en: 'married again to another person', pt: 'casou-se novamente' },
+    'gentleman': { en: 'a polite, kind, and respectful man', pt: 'cavalheiro' },
+    'spark': { en: 'a special feeling of romantic attraction between two people', pt: 'química / faísca' },
+    'destiny': { en: 'things that happen as if planned by fate', pt: 'destino' },
+    'hopeful': { en: 'feeling optimistic that something good will happen', pt: 'esperançoso(a)' },
+    'dangerous': { en: 'able to hurt or harm you', pt: 'perigoso(a)' },
+    'bite': { en: 'to cut or hold something using teeth', pt: 'morder' },
+    'shaves': { en: 'removes hair from the face with a razor', pt: 'faz a barba' },
+    'noisy': { en: 'making a lot of loud sound', pt: 'barulhento(a)' },
+    'quieter': { en: 'making less noise', pt: 'mais silencioso(a)' },
+    'flight': { en: 'a journey by plane', pt: 'voo' },
+    'leather': { en: 'strong material made from animal skin', pt: 'couro' }
   }
 };
