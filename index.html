@@ -77,7 +77,12 @@
       <!-- TOP UTILITY BAR -->
       <header class="topbar">
         <div class="topbar-left">
-          <span class="topbar-crumb" id="topbar-crumb">Home</span>
+          <button type="button" class="mobile-unit-trigger show-sm-only" id="mobile-unit-switcher-btn" aria-label="Switch active unit">
+            <span class="mobile-unit-dot" aria-hidden="true"></span>
+            <span id="mobile-unit-btn-label">Unit 1</span>
+            <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <span class="topbar-crumb hide-sm" id="topbar-crumb">Home</span>
         </div>
 
         <div class="topbar-actions">
@@ -181,7 +186,10 @@
 
         <!-- ==================== VIEW 2: STUDY UNIT ==================== -->
         <section id="view-unit" role="tabpanel" aria-labelledby="nav-unit" hidden>
-          <div class="page-header" style="margin-bottom:16px;">
+          <!-- MOBILE QUICK UNIT STRIP -->
+          <div class="mobile-unit-strip show-sm-only" id="mobile-unit-strip" aria-label="Quick unit switcher"></div>
+
+          <div class="page-header unit-page-header" style="margin-bottom:16px;">
             <div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
                 <span class="badge badge-primary" id="unit-view-badge">Unit 10</span>
@@ -564,6 +572,17 @@
       Files
     </button>
   </nav>
+
+  <!-- NATIVE MODAL: QUICK UNIT PICKER (MOBILE SHEET) -->
+  <dialog id="unit-picker-dialog" closedby="any" aria-labelledby="up-title">
+    <div class="dialog-header">
+      <h1 id="up-title">Choose Unit</h1>
+      <form method="dialog">
+        <button type="submit" class="btn-outline btn-icon" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="unit-picker-body"></div>
+  </dialog>
 
   <!-- NATIVE MODAL: QUICK NOTES -->
   <dialog id="cheatsheet-dialog" closedby="any" aria-labelledby="cs-title">

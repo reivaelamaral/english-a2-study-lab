@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-study-lab-v7';
+const CACHE_NAME = 'english-study-lab-v8';
 const ASSETS = [
   './',
   './index.html',

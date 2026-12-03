@@ -407,11 +407,93 @@
   function renderChapterSwitcher() {
     if (!CM) return;
     const all = CM.getAllChapters();
-    const activeId = CM.getActiveChapter().id;
+    const activeCh = CM.getActiveChapter();
+    const activeId = activeCh.id;
     const sel = document.getElementById('chapter-switcher');
     sel.innerHTML = all.map(c =>
       `<option value="${escapeHtml(c.id)}" ${c.id === activeId ? 'selected' : ''}>${escapeHtml(c.badge)} — ${escapeHtml(c.title.replace(/^Unit \d+\s*[—-]\s*/i, ''))}</option>`
     ).join('');
+
+    const mobLabel = document.getElementById('mobile-unit-btn-label');
+    if (mobLabel) mobLabel.textContent = activeCh.badge;
+
+    const strip = document.getElementById('mobile-unit-strip');
+    if (strip) {
+      strip.innerHTML = all.map(c => {
+        const qCount = c.getQuestions ? c.getQuestions().length : (c.questions || []).length;
+        const isAct = c.id === activeId;
+        return `<button type="button" class="unit-strip-pill ${isAct ? 'active' : ''}" data-strip-unit="${escapeHtml(c.id)}">
+          <span>${escapeHtml(c.badge)}</span>
+          <span class="pill-count">${qCount}</span>
+        </button>`;
+      }).join('') + `<button type="button" class="unit-strip-pill add-pill" id="strip-add-unit-btn">+ New</button>`;
+
+      strip.querySelectorAll('[data-strip-unit]').forEach(btn => {
+        btn.addEventListener('click', () => switchActiveChapter(btn.dataset.stripUnit));
+      });
+      const addBtn = strip.querySelector('#strip-add-unit-btn');
+      if (addBtn) addBtn.addEventListener('click', () => switchView('view-library'));
+    }
+  }
+
+  function renderUnitPickerContent() {
+    if (!CM) return;
+    const body = document.getElementById('unit-picker-body');
+    if (!body) return;
+    const all = CM.getAllChapters();
+    const activeId = CM.getActiveChapter().id;
+
+    body.innerHTML = `
+      <div class="unit-picker-list">
+        ${all.map(u => {
+          const qs = u.getQuestions ? u.getQuestions() : (u.questions || []);
+          const fcCount = u.getFlashcards ? u.getFlashcards().length : (u.flashcards || []).length;
+          const uIds = new Set(qs.map(q => q.id));
+          const mastered = state.masteredIds.filter(id => uIds.has(id)).length;
+          const isAct = u.id === activeId;
+          return `
+            <button type="button" class="unit-picker-item ${isAct ? 'active' : ''}" data-pick-unit="${escapeHtml(u.id)}">
+              <div class="unit-picker-head">
+                <span class="badge ${isAct ? 'badge-primary' : ''}">${escapeHtml(u.badge)}</span>
+                <span class="badge ${isAct ? 'badge-ok' : ''}">${isAct ? 'Active ✓' : (qs.length > 0 ? 'Ready' : 'Empty')}</span>
+              </div>
+              <div class="unit-picker-title">${escapeHtml(u.title)}</div>
+              <div class="unit-picker-meta">
+                <span>${qs.length} Qs</span>
+                <span>·</span>
+                <span>${fcCount} cards</span>
+                <span>·</span>
+                <span>${mastered}/${qs.length} done</span>
+              </div>
+              <progress value="${mastered}" max="${qs.length || 1}"></progress>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <button type="button" class="btn-outline" id="up-new-unit-btn" style="width:100%">+ Add New Unit / Upload PDFs</button>
+    `;
+
+    const dialog = document.getElementById('unit-picker-dialog');
+    body.querySelectorAll('[data-pick-unit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pickedId = btn.dataset.pickUnit;
+        switchActiveChapter(pickedId);
+        if (dialog && dialog.open) dialog.close();
+        if (activeView === 'view-home' || activeView === 'view-infinite') {
+          switchView('view-unit');
+        } else if (activeView === 'view-library') {
+          renderLibraryView();
+        }
+      });
+    });
+
+    const newBtn = body.querySelector('#up-new-unit-btn');
+    if (newBtn) {
+      newBtn.addEventListener('click', () => {
+        if (dialog && dialog.open) dialog.close();
+        switchView('view-library');
+      });
+    }
   }
 
   function switchActiveChapter(id) {
@@ -478,7 +560,11 @@
     const all = CM ? CM.getAllChapters() : [ch];
     const grid = document.getElementById('home-units-grid');
     grid.innerHTML = all.map(u => {
-      const qCount = u.getQuestions ? u.getQuestions().length : (u.questions || []).length;
+      const uQs = u.getQuestions ? u.getQuestions() : (u.questions || []);
+      const qCount = uQs.length;
+      const uIds = new Set(uQs.map(q => q.id));
+      const uMastered = state.masteredIds.filter(id => uIds.has(id)).length;
+      const uPct = qCount > 0 ? Math.round((uMastered / qCount) * 100) : 0;
       const fcCount = u.getFlashcards ? u.getFlashcards().length : (u.flashcards || []).length;
       const fCount = cachedFilesMeta.filter(f => f.unitId === u.id).length;
       const isAct = u.id === ch.id;
@@ -486,7 +572,7 @@
         <div class="unit-card ${isAct ? 'active-unit' : ''}">
           <div class="unit-card-top">
             <span class="badge ${isAct ? 'badge-primary' : ''}">${escapeHtml(u.badge)}</span>
-            <span class="badge ${qCount > 0 ? 'badge-ok' : ''}">${qCount > 0 ? 'Ready' : 'Empty'}</span>
+            <span class="badge ${qCount > 0 ? 'badge-ok' : ''}">${isAct ? 'Active' : (qCount > 0 ? 'Ready' : 'Empty')}</span>
           </div>
           <div>
             <h3>${escapeHtml(u.title)}</h3>
@@ -497,8 +583,16 @@
             <span>${fcCount} flashcards</span>
             <span>${fCount} files</span>
           </div>
+          <div class="unit-card-progress">
+            <div class="unit-card-progress-row">
+              <span>Mastery</span>
+              <span>${uMastered}/${qCount} (${uPct}%)</span>
+            </div>
+            <progress value="${uMastered}" max="${qCount || 1}"></progress>
+          </div>
           <div class="unit-card-footer">
             <button type="button" class="btn-primary btn-sm" style="flex:1" data-home-study="${escapeHtml(u.id)}">Study</button>
+            <button type="button" class="btn-outline btn-sm" data-home-exam="${escapeHtml(u.id)}">Exam</button>
             <button type="button" class="btn-outline btn-sm" data-home-files="${escapeHtml(u.id)}">Files (${fCount})</button>
           </div>
         </div>
@@ -510,6 +604,14 @@
         switchActiveChapter(btn.dataset.homeStudy);
         switchView('view-unit');
         switchUnitSubTab('sub-guide');
+      });
+    });
+
+    grid.querySelectorAll('[data-home-exam]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchActiveChapter(btn.dataset.homeExam);
+        switchView('view-unit');
+        switchUnitSubTab('sub-exam');
       });
     });
 
@@ -656,6 +758,15 @@
     document.getElementById('open-cheatsheet-btn').addEventListener('click', openCs);
     const mobileCsBtn = document.getElementById('mobile-cheatsheet-btn');
     if (mobileCsBtn) mobileCsBtn.addEventListener('click', openCs);
+
+    const upDialog = document.getElementById('unit-picker-dialog');
+    const mobileUnitBtn = document.getElementById('mobile-unit-switcher-btn');
+    if (mobileUnitBtn && upDialog) {
+      mobileUnitBtn.addEventListener('click', () => {
+        renderUnitPickerContent();
+        upDialog.showModal();
+      });
+    }
 
     // Light dismiss fallback for Safari
     if (!('closedBy' in HTMLDialogElement.prototype)) {
