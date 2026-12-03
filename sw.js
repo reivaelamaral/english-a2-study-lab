@@ -1,10 +1,11 @@
-const CACHE_NAME = 'english-study-lab-v6';
+const CACHE_NAME = 'english-study-lab-v7';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './data-guide.js',
   './data-questions.js',
+  './data-unit1.js',
   './dictionary.js',
   './chapters.js',
   './vault.js',

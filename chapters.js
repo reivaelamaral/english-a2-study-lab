@@ -6,6 +6,20 @@ window.CHAPTER_MANAGER = (function () {
   const CUSTOM_CHAPTERS_KEY = 'study_lab_custom_chapters_v1';
   const ACTIVE_CHAPTER_KEY = 'study_lab_active_chapter_v1';
 
+  const BUILTIN_UNIT1 = window.UNIT1_DATA ? {
+    id: 'unit1',
+    builtin: true,
+    badge: window.UNIT1_DATA.badge,
+    title: window.UNIT1_DATA.title,
+    subtitle: window.UNIT1_DATA.subtitle,
+    createdAt: '2026-01-01',
+    getGuide: () => window.UNIT1_DATA.guide,
+    getQuestions: () => window.UNIT1_DATA.questions || [],
+    getReadings: () => window.UNIT1_DATA.readings || [],
+    getFlashcards: () => window.UNIT1_DATA.flashcards || [],
+    getWriting: () => window.UNIT1_DATA.writing || null
+  } : null;
+
   const BUILTIN_UNIT10 = {
     id: 'unit10',
     builtin: true,
@@ -16,8 +30,11 @@ window.CHAPTER_MANAGER = (function () {
     getGuide: () => window.UNIT10_GUIDE,
     getQuestions: () => window.UNIT10_QUESTIONS || [],
     getReadings: () => window.UNIT10_READINGS || [],
-    getFlashcards: () => (window.UNIT10_GUIDE && window.UNIT10_GUIDE.flashcards) || []
+    getFlashcards: () => (window.UNIT10_GUIDE && window.UNIT10_GUIDE.flashcards) || [],
+    getWriting: () => null
   };
+
+  const BUILTIN_UNITS = [BUILTIN_UNIT1, BUILTIN_UNIT10].filter(Boolean);
 
   function loadCustomChapters() {
     try {
@@ -147,6 +164,9 @@ window.CHAPTER_MANAGER = (function () {
 
   function syncAllCustomDictionaryWords(customList) {
     if (!window.UNIT10_DICTIONARY || !window.UNIT10_DICTIONARY.addEntries) return;
+    if (window.UNIT1_DATA && window.UNIT1_DATA.dictionary) {
+      window.UNIT10_DICTIONARY.addEntries(window.UNIT1_DATA.dictionary);
+    }
     const list = customList || loadCustomChapters();
     for (const ch of list) {
       if (ch.dictionary) window.UNIT10_DICTIONARY.addEntries(ch.dictionary);
@@ -155,13 +175,13 @@ window.CHAPTER_MANAGER = (function () {
 
   function getAllChapters() {
     const customs = loadCustomChapters();
-    return [BUILTIN_UNIT10, ...customs];
+    return [...BUILTIN_UNITS, ...customs];
   }
 
   function getActiveChapter() {
     const id = getActiveChapterId();
     const all = getAllChapters();
-    return all.find(c => c.id === id) || BUILTIN_UNIT10;
+    return all.find(c => c.id === id) || BUILTIN_UNIT1 || BUILTIN_UNIT10;
   }
 
   function upsertCustomChapter(chapterObj) {

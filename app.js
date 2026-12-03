@@ -12,7 +12,7 @@
   const VAULT = window.STUDY_VAULT;
 
   const BOOK_ROADMAP = [
-    { num: 1, badge: 'Unit 1', title: 'Word order, Present Simple & Continuous' },
+    { num: 1, badge: 'Unit 1', title: 'Word order, Present Tenses & Describing People', builtinId: 'unit1' },
     { num: 2, badge: 'Unit 2', title: 'Past Simple, Past Continuous & Connectors' },
     { num: 3, badge: 'Unit 3', title: 'Future Plans (going to, Present Continuous)' },
     { num: 4, badge: 'Unit 4', title: 'Present Perfect (yet, just, already)' },
@@ -81,10 +81,11 @@
         streak: Number(saved.streak || 0),
         showPt: Boolean(saved.showPt),
         seenGenKeys: Array.isArray(saved.seenGenKeys) ? saved.seenGenKeys : [],
-        writingDraft: typeof saved.writingDraft === 'string' ? saved.writingDraft : ''
+        writingDraft: typeof saved.writingDraft === 'string' ? saved.writingDraft : '',
+        writingDrafts: (saved.writingDrafts && typeof saved.writingDrafts === 'object') ? saved.writingDrafts : {}
       };
     } catch {
-      return { masteredIds: [], mistakeIds: [], knownCards: [], streak: 0, showPt: false, seenGenKeys: [], writingDraft: '' };
+      return { masteredIds: [], mistakeIds: [], knownCards: [], streak: 0, showPt: false, seenGenKeys: [], writingDraft: '', writingDrafts: {} };
     }
   }
 
@@ -99,21 +100,34 @@
   }
 
   function isUnit10Active() {
-    return Boolean(getActiveChapter().builtin);
+    return getActiveChapter().id === 'unit10';
+  }
+
+  function isUnit1Active() {
+    return getActiveChapter().id === 'unit1';
+  }
+
+  function getActiveGuide() {
+    const ch = getActiveChapter();
+    if (ch.getGuide) return ch.getGuide();
+    return ch.id === 'unit10' ? GUIDE : null;
   }
 
   function getActiveQuestions() {
     const ch = getActiveChapter();
+    if (ch.getQuestions) return ch.getQuestions();
     return ch.builtin ? ALL_QUESTIONS : (ch.questions || []);
   }
 
   function getActiveFlashcards() {
     const ch = getActiveChapter();
+    if (ch.getFlashcards) return ch.getFlashcards();
     return ch.builtin ? GUIDE.flashcards : (ch.flashcards || []);
   }
 
   function getActiveReadings() {
     const ch = getActiveChapter();
+    if (ch.getReadings) return ch.getReadings();
     return ch.builtin ? READINGS : (ch.readings || []);
   }
 
@@ -417,6 +431,8 @@
     fcIndex = 0;
     activeDeck = 'all';
     renderFlashcards();
+    renderWritingLab();
+    renderCheatSheetContent();
     updateStatsUi();
 
     document.getElementById('practice-active').hidden = true;
@@ -451,16 +467,19 @@
 
     document.getElementById('home-active-badge').textContent = `${ch.badge.toUpperCase()} • ACTIVE`;
     document.getElementById('home-continue-title').textContent = ch.title;
-    document.getElementById('home-continue-desc').textContent = ch.builtin
-      ? 'Complete study guide, 185 interactive questions, File Test 10A/10B mock exams, Reading Lab, and 48 flashcards.'
-      : `${(ch.questions || []).length} quiz questions, ${(ch.flashcards || []).length} flashcards, and ${(ch.rules || []).length} study rules.`;
+    const activeCards = getActiveFlashcards();
+    document.getElementById('home-continue-desc').textContent = ch.id === 'unit1'
+      ? `Complete Unit 1 study guide, ${activeQs.length} exam questions (File Tests 1A & 1B + Booklet), 2 Reading articles, and ${activeCards.length} flashcards.`
+      : ch.id === 'unit10'
+        ? `Complete Unit 10 study guide, ${activeQs.length} exam questions (File Tests 10A & 10B), Reading Lab, and ${activeCards.length} flashcards.`
+        : `${activeQs.length} quiz questions, ${activeCards.length} flashcards, and ${(ch.rules || []).length} study rules.`;
 
     // Units Grid
     const all = CM ? CM.getAllChapters() : [ch];
     const grid = document.getElementById('home-units-grid');
     grid.innerHTML = all.map(u => {
-      const qCount = u.builtin ? ALL_QUESTIONS.length : (u.questions || []).length;
-      const fcCount = u.builtin ? GUIDE.flashcards.length : (u.flashcards || []).length;
+      const qCount = u.getQuestions ? u.getQuestions().length : (u.questions || []).length;
+      const fcCount = u.getFlashcards ? u.getFlashcards().length : (u.flashcards || []).length;
       const fCount = cachedFilesMeta.filter(f => f.unitId === u.id).length;
       const isAct = u.id === ch.id;
       return `
@@ -544,6 +563,47 @@
   // ==================== QUICK NOTES MODAL ====================
   function renderCheatSheetContent() {
     const body = document.getElementById('cheatsheet-body');
+    if (isUnit1Active()) {
+      body.innerHTML = `
+        <div class="cs-block">
+          <h2>Word Order in Questions (QUASI)</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>Formula:</strong> <code>Question word + Auxiliary + Subject + Infinitive</code><br>
+            • Examples: <em>Where <strong>do you work</strong>?</em> · <em>What <strong>did you do</strong> last weekend?</em> · <em>Who <strong>is she talking</strong> to?</em><br>
+            • With <strong>be</strong>, no <em>do/did</em>: <em>Where <strong>were you</strong> born?</em> · <em>Why <strong>are you</strong> late?</em>
+          </p>
+          ${renderPtToggleBlock('Fórmula QUASI: Palavra de pergunta + Auxiliar (do/does/did/is/are) + Sujeito + Verbo. Com o verbo BE não usa do/did!', 'cs-u1-q', true)}
+        </div>
+        <div class="cs-block">
+          <h2>Present Simple vs Present Continuous</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>Present Simple (routines/facts):</strong> <em>usually, always, never, every day, at weekends</em>. Don’t forget <strong>-s/-es</strong> for he/she/it!<br>
+            • <strong>Present Continuous (right now / temporary):</strong> <em>at the moment, now, look!, this week</em> (<code>am/is/are + -ing</code>).<br>
+            • <strong>Stative verbs (NEVER -ing):</strong> <code>love, like, prefer, want, need, know</code> → <em>Do you prefer…?</em>
+          </p>
+          ${renderPtToggleBlock('Rotina = Present Simple. Agora/temporário = Present Continuous. Verbos de sentimento/preferência (prefer, love, know, want) nunca usam -ing!', 'cs-u1-p', true)}
+        </div>
+        <div class="cs-block">
+          <h2>Prepositions of Place & Relative Clauses</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>Needs “of”:</strong> <code>in front of</code>, <code>on the left of</code>, <code>on the right of</code>.<br>
+            • <strong>No “of”:</strong> <code>behind</code>, <code>near</code>, <code>under</code>, <code>between A and B</code> · Fixed: <code>in the middle</code>, <code>on the walls</code>.<br>
+            • <strong>who</strong> (people) · <strong>which</strong> (things/animals) · <strong>where</strong> (places).
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Key Unit 1 Opposites</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>generous ≠ mean</strong> · <strong>hard-working ≠ lazy</strong> · <strong>talkative ≠ quiet</strong><br>
+            • <strong>funny ≠ serious</strong> · <strong>friendly ≠ unfriendly/unkind</strong> · <strong>extrovert ≠ shy</strong><br>
+            • <strong>slim ≠ overweight</strong> · <strong>curly ≠ straight</strong> · <strong>bald</strong> (no hair) · <strong>medium height</strong>
+          </p>
+        </div>
+      `;
+      bindPtToggles(body);
+      return;
+    }
+
     const irrRows = GUIDE.irregularVerbs.map(v =>
       `<tr><td><strong>${v.base}</strong></td><td>${v.past}</td><td><strong>${v.pp}</strong></td>${state.showPt ? `<td>${v.pt}</td>` : ''}</tr>`
     ).join('');
@@ -617,7 +677,8 @@
     const nav = document.getElementById('guide-nav');
     const body = document.getElementById('guide-body');
 
-    if (!ch.builtin) {
+    const activeGuide = getActiveGuide();
+    if (!activeGuide || !Array.isArray(activeGuide.modules)) {
       nav.innerHTML = `
         <button type="button" class="guide-nav-btn active">
           <span class="guide-nav-badge">${escapeHtml(ch.badge)}</span>
@@ -672,7 +733,10 @@
       return;
     }
 
-    nav.innerHTML = GUIDE.modules.map(m => `
+    const modules = activeGuide.modules;
+    if (!modules.some(m => m.id === activeGuideId)) activeGuideId = modules[0].id;
+
+    nav.innerHTML = modules.map(m => `
       <button type="button" class="guide-nav-btn ${m.id === activeGuideId ? 'active' : ''}" data-guide-id="${m.id}">
         <span class="guide-nav-badge">${m.badge}</span>
         <span class="guide-nav-title">${m.title}</span>
@@ -683,7 +747,7 @@
       btn.addEventListener('click', () => { activeGuideId = btn.dataset.guideId; renderGuide(); });
     });
 
-    const mod = GUIDE.modules.find(m => m.id === activeGuideId) || GUIDE.modules[0];
+    const mod = modules.find(m => m.id === activeGuideId) || modules[0];
     const sectionsHtml = mod.sections.map((sec, sIdx) => {
       let content = '';
       if (sec.type === 'cards') {
@@ -754,7 +818,10 @@
       return `<div class="guide-section"><h4>${sec.heading}</h4>${content}</div>`;
     }).join('');
 
-    const topicMap = { movement: 'movement', phrasal: 'phrasal_order', passive: 'passive', countries: 'countries', pronunciation: 'pron_sound' };
+    const topicMap = {
+      movement: 'movement', phrasal: 'phrasal_order', passive: 'passive', countries: 'countries', pronunciation: 'pron_sound',
+      u1_word_order: 'word_order', u1_present: 'present_tenses', u1_people_clothes: 'personality', u1_preps_rel: 'prepositions', u1_pron: 'pron_sound'
+    };
     body.innerHTML = `
       <div class="guide-header">
         <span class="badge">${mod.badge}</span>
@@ -783,7 +850,8 @@
   }
 
   // ==================== SHARED QUESTION RENDERER ====================
-  function categoryLabel(cat) {
+  function categoryLabel(cat, q) {
+    if (q && q.categoryLabel) return q.categoryLabel;
     const found = UNIT10_TOPICS.find(t => t.id === cat);
     return found ? found.title : cat;
   }
@@ -792,7 +860,13 @@
     const { hardMode, instantFeedback, onAnswered, nextLabel, extraAction } = opts;
     let answered = false;
 
-    const examBadge = q.exam === '10A' ? 'File Test 10A' : q.exam === '10B' ? 'File Test 10B' : q.exam === 'GENERATED' ? 'Auto-Generated' : (q.exam || 'Practice');
+    const examBadge = q.exam === '10A' ? 'File Test 10A'
+      : q.exam === '10B' ? 'File Test 10B'
+      : q.exam === '1A' ? 'File Test 1A'
+      : q.exam === '1B' ? 'File Test 1B'
+      : q.exam === 'BOOKLET' ? 'Test Booklet'
+      : q.exam === 'GENERATED' ? 'Auto-Generated'
+      : (q.exam || 'Practice');
     const excludeVocab = [q.answer, q.word, q.referenceWord, ...(q.options || []), ...(q.accepted || []), ...(q.choices || [])];
 
     if (q.type === 'mcq' || q.type === 'sound') {
@@ -933,27 +1007,28 @@
       const hasPassiveTips = activeAnnotated.includes('class="vocab-tip"');
 
       function renderPassiveInner() {
+        const isRe = Boolean(q.isReorder);
         container.innerHTML = `
           <div class="q-instruction">
-            <span>Passive Voice · Present or Past</span>
+            <span>${isRe ? 'Word Order · Put the words in the correct order' : 'Passive Voice · Present or Past'}</span>
             <button type="button" class="btn-outline btn-sm" id="toggle-passive-mode">
               ${useTyping ? 'Use Word Blocks' : 'Switch to Typing'}
             </button>
           </div>
           <div class="q-original-box">
-            <div style="font-size:11px;font-family:var(--font-mono);color:var(--fg-muted);margin-bottom:4px;">ACTIVE SENTENCE</div>
+            <div style="font-size:11px;font-family:var(--font-mono);color:var(--fg-muted);margin-bottom:4px;">${isRe ? 'SCRAMBLED WORDS' : 'ACTIVE SENTENCE'}</div>
             <strong>${activeAnnotated}</strong>
             ${hasPassiveTips ? `<div style="font-size:12px;color:var(--fg-muted);margin-top:6px;">Click any dotted word to view its meaning</div>` : ''}
           </div>
           ${useTyping ? `
             <form class="text-answer-row" id="passive-type-form">
-              <span class="starter-fixed" style="align-self:center;">${escapeHtml(q.starter)}</span>
-              <input type="text" class="text-answer-input" id="passive-input" placeholder="was / were / is / are + past participle + by..." autocomplete="off" />
+              ${q.starter ? `<span class="starter-fixed" style="align-self:center;">${escapeHtml(q.starter)}</span>` : ''}
+              <input type="text" class="text-answer-input" id="passive-input" placeholder="${isRe ? 'Type the full question in order...' : 'was / were / is / are + past participle + by...'}" autocomplete="off" />
               <button type="submit" class="btn-primary btn-lg">Check</button>
             </form>
           ` : `
             <div class="q-starter-row">
-              <span class="starter-fixed">${escapeHtml(q.starter)}</span>
+              ${q.starter ? `<span class="starter-fixed">${escapeHtml(q.starter)}</span>` : ''}
               ${placedWords.map((w, i) => `<button type="button" class="word-chip placed" data-remove-idx="${i}">${escapeHtml(w.text)} ×</button>`).join('')}
               ${placedWords.length === 0 ? `<span style="color:var(--fg-muted);font-size:13px;">Click the blocks below in order...</span>` : ''}
             </div>
@@ -985,11 +1060,12 @@
           answered = true;
           const isCorrect = (q.accepted || [q.answer]).some(a => normalizeText(a) === clean);
           container.querySelectorAll('button, input').forEach(el => { el.disabled = true; });
-          const fullRight = `${q.starter} ${q.answer}.`;
+          const fullRight = q.starter ? `${q.starter} ${q.answer}.` : q.answer;
+          const userDisplay = q.starter ? `${q.starter} ${userStr}` : userStr;
           if (instantFeedback) {
-            showFeedback(container.querySelector('#q-feedback-slot'), isCorrect, fullRight, q.explainEn, q.explainPt, nextLabel, () => onAnswered(isCorrect, `${q.starter} ${userStr}`), extraAction ? { label: extraAction.label, onClick: () => extraAction.onClick(isCorrect) } : null);
+            showFeedback(container.querySelector('#q-feedback-slot'), isCorrect, fullRight, q.explainEn, q.explainPt, nextLabel, () => onAnswered(isCorrect, userDisplay), extraAction ? { label: extraAction.label, onClick: () => extraAction.onClick(isCorrect) } : null);
           } else {
-            onAnswered(isCorrect, `${q.starter} ${userStr}`);
+            onAnswered(isCorrect, userDisplay);
           }
         }
 
@@ -1105,7 +1181,7 @@
   function renderPracticeQuestion() {
     const s = pqSession;
     const q = s.questions[s.index];
-    document.getElementById('pq-category-badge').textContent = categoryLabel(q.category);
+    document.getElementById('pq-category-badge').textContent = categoryLabel(q.category, q);
     document.getElementById('pq-counter').textContent = `${s.index + 1} / ${s.questions.length}`;
     document.getElementById('pq-correct-count').textContent = s.correct;
     document.getElementById('pq-wrong-count').textContent = s.wrong;
@@ -1158,7 +1234,7 @@
           ${s.history.map((h, i) => `
             <div class="review-item ${h.isCorrect ? 'ok' : 'err'}">
               <div><strong>#${i + 1}</strong> ${h.q.prompt || h.q.original || h.q.word}</div>
-              ${!h.isCorrect ? `<div style="margin-top:4px;font-size:12px;">Your answer: <em>${escapeHtml(h.userAns)}</em> · <strong>Correct:</strong> ${escapeHtml(h.q.type === 'passive' ? `${h.q.starter} ${h.q.answer}` : h.q.type === 'stress' ? h.q.syllables.map((sy, idx) => idx === h.q.stressIndex ? sy.toUpperCase() : sy).join('-') : h.q.answer)}</div>` : ''}
+              ${!h.isCorrect ? `<div style="margin-top:4px;font-size:12px;">Your answer: <em>${escapeHtml(h.userAns)}</em> · <strong>Correct:</strong> ${escapeHtml(h.q.type === 'passive' ? (h.q.starter ? `${h.q.starter} ${h.q.answer}` : h.q.answer) : h.q.type === 'stress' ? h.q.syllables.map((sy, idx) => idx === h.q.stressIndex ? sy.toUpperCase() : sy).join('-') : h.q.answer)}</div>` : ''}
               <div style="margin-top:4px;color:var(--fg-muted);font-size:12px;">${h.q.explainEn}</div>
               ${h.q.explainPt ? renderPtToggleBlock(h.q.explainPt, `pqrev-${i}`, true) : ''}
             </div>
@@ -1191,7 +1267,43 @@
     const grid = document.getElementById('exam-cards-grid');
     const ch = getActiveChapter();
 
-    if (ch.builtin) {
+    if (ch.id === 'unit1') {
+      grid.innerHTML = `
+        <div class="exam-choice-card">
+          <span class="badge badge-primary" style="align-self:flex-start;">FILE TEST 1A</span>
+          <h3>Official Test Version A</h3>
+          <p>All 50 questions from File Test 1A covering Grammar, Vocabulary, and Pronunciation.</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar: 20 pts (Word Order, Paloma’s email, Present tenses)</li>
+            <li>Vocabulary: 20 pts (Clothes, Prepositions, Personality/Appearance)</li>
+            <li>Pronunciation: 10 pts (Matching Sounds & Word Stress)</li>
+          </ul>
+          <button type="button" class="btn-primary" data-start-exam="1A">Start Test 1A</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge" style="align-self:flex-start;">FILE TEST 1B</span>
+          <h3>Official Test Version B</h3>
+          <p>Complete Version B (50 questions) with Stefan’s email and fresh sentences to test real mastery.</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar: 20 pts (Stefan’s email, Present tenses, Word Order)</li>
+            <li>Vocabulary: 20 pts (Personality/Appearance, Clothes, Prepositions)</li>
+            <li>Pronunciation: 10 pts (Word Stress & Matching Sounds)</li>
+          </ul>
+          <button type="button" class="btn-primary" data-start-exam="1B">Start Test 1B</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge badge-ok" style="align-self:flex-start;">NEF TEST BOOKLET</span>
+          <h3>Booklet Extra Pack</h3>
+          <p>25 extra exam questions from the New English File Test Booklet (File 1A & 1B).</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar: 10 pts (Word Order & who / which / where)</li>
+            <li>Vocabulary: 10 pts (Personality, Body Odd-One-Out, Classroom)</li>
+            <li>Pronunciation: 5 pts (Extra Word Stress)</li>
+          </ul>
+          <button type="button" class="btn-outline" data-start-exam="BOOKLET">Start Booklet Exam</button>
+        </div>
+      `;
+    } else if (ch.id === 'unit10') {
       grid.innerHTML = `
         <div class="exam-choice-card">
           <span class="badge badge-primary" style="align-self:flex-start;">FILE TEST 10A</span>
@@ -1247,6 +1359,41 @@
   function buildExamQuestions(version) {
     if (version === 'CUSTOM') {
       return shuffle(getActiveQuestions()).map(q => ({ ...q, examSection: q.categoryLabel || q.category || 'Unit Test' }));
+    }
+    if (version === '1A' || version === '1B' || version === 'BOOKLET') {
+      const u1Qs = (window.UNIT1_DATA && window.UNIT1_DATA.questions) ? window.UNIT1_DATA.questions : [];
+      const u1Cat = (cat) => u1Qs.filter(q => q.category === cat && q.exam === version);
+      if (version === '1A') {
+        return [
+          ...u1Cat('word_order').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u1Cat('present_tenses').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u1Cat('grammar_mix').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u1Cat('clothes').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u1Cat('prepositions').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u1Cat('personality').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u1Cat('pron_sound').map(q => ({ ...q, examSection: 'Pronunciation' })),
+          ...u1Cat('pron_stress').map(q => ({ ...q, examSection: 'Pronunciation' }))
+        ];
+      }
+      if (version === '1B') {
+        return [
+          ...u1Cat('present_tenses').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u1Cat('grammar_mix').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u1Cat('word_order').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u1Cat('personality').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u1Cat('clothes').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u1Cat('prepositions').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u1Cat('pron_stress').map(q => ({ ...q, examSection: 'Pronunciation' })),
+          ...u1Cat('pron_sound').map(q => ({ ...q, examSection: 'Pronunciation' }))
+        ];
+      }
+      return [
+        ...u1Cat('word_order').map(q => ({ ...q, examSection: 'Grammar' })),
+        ...u1Cat('relative_clauses').map(q => ({ ...q, examSection: 'Grammar' })),
+        ...u1Cat('personality').map(q => ({ ...q, examSection: 'Vocabulary' })),
+        ...u1Cat('body_class').map(q => ({ ...q, examSection: 'Vocabulary' })),
+        ...u1Cat('pron_stress').map(q => ({ ...q, examSection: 'Pronunciation' }))
+      ];
     }
     const byCat = (cat, ex) => ALL_QUESTIONS.filter(q => q.category === cat && q.exam === ex);
     if (version === '10A' || version === '10B') {
@@ -1370,7 +1517,7 @@
           ${s.history.map((h, i) => `
             <div class="review-item ${h.isCorrect ? 'ok' : 'err'}">
               <div><strong>#${i + 1} [${h.q.examSection}]</strong> ${h.q.prompt || h.q.original || h.q.word}</div>
-              ${!h.isCorrect ? `<div style="margin-top:4px;font-size:12px;">Your answer: <em>${escapeHtml(h.userAns)}</em> · <strong>Correct:</strong> ${escapeHtml(h.q.type === 'passive' ? `${h.q.starter} ${h.q.answer}` : h.q.type === 'stress' ? h.q.syllables.map((sy, idx) => idx === h.q.stressIndex ? sy.toUpperCase() : sy).join('-') : h.q.answer)}</div>` : ''}
+              ${!h.isCorrect ? `<div style="margin-top:4px;font-size:12px;">Your answer: <em>${escapeHtml(h.userAns)}</em> · <strong>Correct:</strong> ${escapeHtml(h.q.type === 'passive' ? (h.q.starter ? `${h.q.starter} ${h.q.answer}` : h.q.answer) : h.q.type === 'stress' ? h.q.syllables.map((sy, idx) => idx === h.q.stressIndex ? sy.toUpperCase() : sy).join('-') : h.q.answer)}</div>` : ''}
               <div style="margin-top:4px;color:var(--fg-muted);font-size:12px;">${h.q.explainEn}</div>
               ${h.q.explainPt ? renderPtToggleBlock(h.q.explainPt, `exrev-${i}`, true) : ''}
             </div>
@@ -1412,6 +1559,16 @@
       const b = artEl.querySelector('#rd-back-u10');
       if (b) b.addEventListener('click', () => switchActiveChapter('unit10'));
       return;
+    }
+
+    if (!activeReadings.some(r => r.id === activeReadingId)) {
+      activeReadingId = activeReadings[0].id;
+      activeReadingSetKey = Object.keys(activeReadings[0].sets || {})[0] || '';
+    } else {
+      const currentR = activeReadings.find(r => r.id === activeReadingId);
+      if (currentR && currentR.sets && !currentR.sets[activeReadingSetKey]) {
+        activeReadingSetKey = Object.keys(currentR.sets)[0] || '';
+      }
     }
 
     const buttons = [];
@@ -1552,19 +1709,29 @@
 
   function renderFlashcards() {
     const allCards = getActiveFlashcards();
-    const decks = isUnit10Active()
+    const decks = isUnit1Active()
       ? [
           { id: 'all', label: `All (${allCards.length})` },
           { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` },
-          { id: 'phrasal', label: 'Phrasal Verbs' },
-          { id: 'movement', label: 'Movement' },
-          { id: 'countries', label: 'Countries' },
-          { id: 'passive', label: 'Passive' }
+          { id: 'personality', label: 'Personality' },
+          { id: 'appearance', label: 'Appearance' },
+          { id: 'clothes', label: 'Clothes' },
+          { id: 'prepositions', label: 'Prepositions' },
+          { id: 'grammar', label: 'Grammar' }
         ]
-      : [
-          { id: 'all', label: `All (${allCards.length})` },
-          { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` }
-        ];
+      : isUnit10Active()
+        ? [
+            { id: 'all', label: `All (${allCards.length})` },
+            { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` },
+            { id: 'phrasal', label: 'Phrasal Verbs' },
+            { id: 'movement', label: 'Movement' },
+            { id: 'countries', label: 'Countries' },
+            { id: 'passive', label: 'Passive' }
+          ]
+        : [
+            { id: 'all', label: `All (${allCards.length})` },
+            { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` }
+          ];
     if (!decks.some(d => d.id === activeDeck)) activeDeck = 'all';
 
     const bar = document.getElementById('deck-filter-bar');
@@ -1635,18 +1802,95 @@
     // Writing
     const textarea = document.getElementById('writing-textarea');
     const badge = document.getElementById('word-counter-badge');
-    textarea.value = state.writingDraft || '';
     function updateWordCount() {
+      const ch = getActiveChapter();
       const words = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
       badge.textContent = `${words} words (goal: 100–150)`;
       badge.classList.toggle('in-range', words >= 100 && words <= 150);
       badge.classList.toggle('over-range', words > 150);
-      state.writingDraft = textarea.value;
+      if (!state.writingDrafts) state.writingDrafts = {};
+      state.writingDrafts[ch.id] = textarea.value;
+      if (ch.id === 'unit10') state.writingDraft = textarea.value;
       saveState();
     }
     textarea.addEventListener('input', updateWordCount);
-    updateWordCount();
-    document.querySelectorAll('.chip-insert').forEach(btn => {
+    document.getElementById('writing-clear-btn').addEventListener('click', () => { textarea.value = ''; updateWordCount(); });
+    document.getElementById('writing-read-btn').addEventListener('click', () => { if (textarea.value.trim()) speakEnglish(textarea.value); });
+    window._updateWritingWordCount = updateWordCount;
+    renderWritingLab();
+    renderFlashcards();
+  }
+
+  function renderWritingLab() {
+    const promptCard = document.querySelector('#sub-writing .writing-prompt-card');
+    const textarea = document.getElementById('writing-textarea');
+    if (!promptCard || !textarea) return;
+    const ch = getActiveChapter();
+
+    const defaultUnit10Writing = {
+      badge: 'WRITING TASK • 100–150 WORDS',
+      title: 'Write about an invention that has changed your life',
+      checklist: [
+        '1. <strong>What is the invention?</strong>',
+        '2. <strong>Why has it changed your life? Give your reasons.</strong>',
+        '3. <strong>What did people use before it was invented?</strong>',
+        '4. <strong>How often do you use it?</strong>',
+        '5. <strong>Do you think there might be a better invention in the future?</strong>'
+      ],
+      starters: [
+        'The invention that has changed my life is ',
+        'It was invented by ',
+        'Before it was invented, people used ',
+        'Nowadays, it is used by millions of people every day. ',
+        'I use it every day because ',
+        'In the future, I think there might be '
+      ],
+      modelTitle: 'View model answer (126 words)',
+      modelParagraphs: [
+        'The invention that has changed my life is the smartphone. The first smartphone was invented by IBM, and today smartphones are used by billions of people all over the world.',
+        'It has changed my life because I am living in Ireland to study English, and it helps me stay in touch with my family and friends in Brazil every day. I also use it to look up new English words, find out bus times, and navigate around the city.',
+        'Before it was invented, people used paper maps, dictionaries, and public telephones to call home. I use my smartphone many times a day, from when my alarm goes off until I go to bed.',
+        'In the future, I think there might be smart glasses that do everything without holding a phone!'
+      ],
+      placeholder: 'The invention that has changed my life is...'
+    };
+
+    const w = (isUnit1Active() && window.UNIT1_DATA && window.UNIT1_DATA.writing)
+      ? { ...window.UNIT1_DATA.writing, placeholder: 'My name is ... At the moment, I am living in Ireland and...' }
+      : defaultUnit10Writing;
+
+    promptCard.innerHTML = `
+      <span class="badge" style="margin-bottom:8px;">${escapeHtml(w.badge)}</span>
+      <h3>${escapeHtml(w.title)}</h3>
+      <p style="font-size:13px;color:var(--fg-muted);margin-top:4px;">Check off all exam prompts as you write:</p>
+      <ul class="writing-checklist" id="writing-checklist">
+        ${w.checklist.map(item => `<li><label><input type="checkbox" /> ${item}</label></li>`).join('')}
+      </ul>
+      <h4 style="font-size:12px;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.05em;">Sentence Starters (click to insert)</h4>
+      <div class="phrase-chips">
+        ${w.starters.map(st => `<button type="button" class="chip-insert">${escapeHtml(st)}</button>`).join('')}
+      </div>
+      <details class="model-answer-box">
+        <summary>${escapeHtml(w.modelTitle)}</summary>
+        <div class="model-answer-text">
+          ${w.modelParagraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+      </details>
+    `;
+
+    textarea.placeholder = w.placeholder || 'Write your text here...';
+    const savedDraft = (state.writingDrafts && typeof state.writingDrafts[ch.id] === 'string')
+      ? state.writingDrafts[ch.id]
+      : (ch.id === 'unit10' ? (state.writingDraft || '') : '');
+    textarea.value = savedDraft;
+
+    const badge = document.getElementById('word-counter-badge');
+    const words = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
+    badge.textContent = `${words} words (goal: 100–150)`;
+    badge.classList.toggle('in-range', words >= 100 && words <= 150);
+    badge.classList.toggle('over-range', words > 150);
+
+    promptCard.querySelectorAll('.chip-insert').forEach(btn => {
       btn.addEventListener('click', () => {
         const text = btn.textContent;
         const s = textarea.selectionStart; const e = textarea.selectionEnd;
@@ -1655,12 +1899,9 @@
         textarea.value = val.slice(0, s) + pre + text + val.slice(e);
         textarea.focus();
         textarea.setSelectionRange(s + pre.length + text.length, s + pre.length + text.length);
-        updateWordCount();
+        if (window._updateWritingWordCount) window._updateWritingWordCount();
       });
     });
-    document.getElementById('writing-clear-btn').addEventListener('click', () => { textarea.value = ''; updateWordCount(); });
-    document.getElementById('writing-read-btn').addEventListener('click', () => { if (textarea.value.trim()) speakEnglish(textarea.value); });
-    renderFlashcards();
   }
 
   // ==================== INFINITE MIX ====================

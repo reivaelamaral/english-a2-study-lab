@@ -963,9 +963,59 @@ window.UNIT10_GENERATOR = (function () {
   }
 
   // =========================================================================
+  // 7. UNIT 1 PROCEDURAL GENERATORS (Present Simple/Cont, Place Preps, Relatives, Personality/Clothes)
+  // =========================================================================
+  const U1_PRESENT_SCENES = [
+    { prompt: 'Look! My flatmate _____ dinner in the kitchen right now.', answer: 'is cooking', wrong: ['cooks', 'cooking', 'are cooking'], explainEn: '"Look!" + "right now" → Present Continuous (singular): <strong>is cooking</strong>.', explainPt: '"Look!" e "right now" = acontecendo agora → <strong>is cooking</strong>.' },
+    { prompt: 'I usually _____ to English class by bus every morning.', answer: 'go', wrong: ['am going', 'goes', 'going'], explainEn: '"Usually" + "every morning" = routine → Present Simple: <strong>go</strong>.', explainPt: 'Rotina ("usually / every morning") → Present Simple: <strong>go</strong>.' },
+    { prompt: 'Sorry, I can’t talk now — I _____ for my Unit 1 exam.', answer: "'m studying", wrong: ['study', 'studying', 'studies'], explainEn: 'Happening right now → Present Continuous: <strong>’m studying</strong>.', explainPt: 'Acontecendo agora → <strong>’m studying</strong>.' },
+    { prompt: 'She _____ coffee much more than tea.', answer: 'prefers', wrong: ['is preferring', 'prefer', 'preferring'], explainEn: '<em>Prefer</em> is a stative verb (never -ing) + <em>she</em> → <strong>prefers</strong>.', explainPt: '<em>Prefer</em> não usa -ing + ela → <strong>prefers</strong>.' },
+    { prompt: 'What _____ your flatmates _____ at the moment?', answer: 'are ... doing', wrong: ['do ... do', 'is ... doing', 'are ... do'], explainEn: '"At the moment" + plural (<em>flatmates</em>) → <strong>are ... doing</strong>.', explainPt: '"At the moment" + plural → <strong>are ... doing</strong>.' },
+    { prompt: 'We _____ many people in Galway yet.', answer: "don't know", wrong: ["aren't knowing", "doesn't know", 'not know'], explainEn: '<em>Know</em> is a stative verb (never -ing) + <em>we</em> → <strong>don’t know</strong>.', explainPt: '<em>Know</em> nunca usa -ing → <strong>don’t know</strong>.' },
+    { prompt: 'Where _____ your sister _____?', answer: 'does ... work', wrong: ['do ... work', 'does ... works', 'is ... work'], explainEn: 'QUASI rule with <em>she</em> (<em>your sister</em>): <strong>does ... work</strong> (no -s on work!).', explainPt: 'Pergunta com "she" → <strong>does ... work</strong>.' },
+    { prompt: 'I _____ some extra money because I’m travelling to London next month.', answer: 'want', wrong: ["'m wanting", 'wants', 'wanting'], explainEn: '<em>Want</em> is a stative verb — never use -ing! → <strong>want</strong>.', explainPt: '<em>Want</em> não usa -ing → <strong>want</strong>.' }
+  ];
+
+  const U1_RELATIVE_SCENES = [
+    { prompt: 'A chef is a person _____ cooks food in a restaurant.', answer: 'who', wrong: ['which', 'where', 'what'], explainEn: 'Use <strong>who</strong> for people.', explainPt: 'Pessoas → <strong>who</strong>.' },
+    { prompt: 'A library is a quiet place _____ students go to study.', answer: 'where', wrong: ['who', 'which', 'what'], explainEn: 'Use <strong>where</strong> for places where an action happens.', explainPt: 'Lugares onde algo acontece → <strong>where</strong>.' },
+    { prompt: 'A cardigan is a knitted top _____ opens at the front.', answer: 'which', wrong: ['who', 'where', 'what'], explainEn: 'Use <strong>which</strong> for things.', explainPt: 'Objetos/coisas → <strong>which</strong>.' },
+    { prompt: 'A dentist is someone _____ looks after your teeth.', answer: 'who', wrong: ['which', 'where', 'whose'], explainEn: '<em>Someone</em> is a person → <strong>who</strong>.', explainPt: 'Alguém (pessoa) → <strong>who</strong>.' },
+    { prompt: 'A café is a place _____ you can meet friends for coffee.', answer: 'where', wrong: ['which', 'who', 'what'], explainEn: 'Place where an activity happens → <strong>where</strong>.', explainPt: 'Lugar → <strong>where</strong>.' },
+    { prompt: 'Gloves are things _____ keep your hands warm in winter.', answer: 'which', wrong: ['who', 'where', 'what'], explainEn: '<em>Things</em> → use <strong>which</strong>.', explainPt: 'Coisas → <strong>which</strong>.' }
+  ];
+
+  const U1_VOCAB_SCENES = [
+    { prompt: 'My host dad always pays for dinner when we go out — he’s really _____.', answer: 'generous', wrong: ['mean', 'lazy', 'shy'], explainEn: 'Happy to give and pay for others = <strong>generous</strong>.', explainPt: 'Generoso = <strong>generous</strong>.' },
+    { prompt: 'He never buys anyone a birthday present! He’s so _____.', answer: 'mean', wrong: ['generous', 'funny', 'extrovert'], explainEn: 'Hating to spend money = <strong>mean</strong>.', explainPt: 'Pão-duro / mesquinho = <strong>mean</strong>.' },
+    { prompt: 'My cousin loves talking to strangers at parties — she’s very _____.', answer: 'extrovert', wrong: ['shy', 'lazy', 'quiet'], explainEn: 'Outgoing and sociable = <strong>extrovert</strong>.', explainPt: 'Extrovertida = <strong>extrovert</strong>.' },
+    { prompt: 'She studies three hours every evening after work — she’s super _____.', answer: 'hard-working', wrong: ['lazy', 'mean', 'bald'], explainEn: 'Putting in lots of effort = <strong>hard-working</strong>.', explainPt: 'Esforçada / trabalhadora = <strong>hard-working</strong>.' },
+    { prompt: 'There’s a small coffee table _____ the sofa and the TV.', answer: 'between', wrong: ['on', 'in front', 'behind'], explainEn: 'Between TWO things joined by <em>and</em> → <strong>between</strong>.', explainPt: 'Entre duas coisas → <strong>between</strong>.' },
+    { prompt: 'Look at that photo — that’s my brother standing _____ the middle.', answer: 'in', wrong: ['on', 'at', 'to'], explainEn: 'Fixed phrase: <strong>in the middle</strong>.', explainPt: 'No meio = <strong>in the middle</strong>.' },
+    { prompt: 'There is a bus stop right _____ of our language school.', answer: 'in front', wrong: ['behind', 'next', 'near'], explainEn: 'Followed by <em>of</em> → <strong>in front of</strong>!', explainPt: 'Seguido de "of" → <strong>in front of</strong>!' },
+    { prompt: 'You wear _____ on your feet when it’s warm and sunny in summer.', answer: 'sandals', wrong: ['boots', 'gloves', 'tights'], explainEn: 'Open summer footwear = <strong>sandals</strong>.', explainPt: 'Calçado de verão = <strong>sandals</strong>.' },
+    { prompt: 'A _____ is jewellery that you wear around your neck.', answer: 'necklace', wrong: ['bracelet', 'ring', 'scarf'], explainEn: 'Jewellery for your neck = <strong>necklace</strong>.', explainPt: 'Colar = <strong>necklace</strong>.' }
+  ];
+
+  function generateUnit1() {
+    const r = Math.random();
+    if (r < 0.36) {
+      const s = pick(U1_PRESENT_SCENES);
+      return { key: `u1g_pr_${s.prompt.slice(0, 22)}`, ruleTag: 'u1_present', category: 'present_tenses', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    } else if (r < 0.62) {
+      const s = pick(U1_RELATIVE_SCENES);
+      return { key: `u1g_rel_${s.prompt.slice(0, 22)}`, ruleTag: 'u1_relative', category: 'relative_clauses', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    } else {
+      const s = pick(U1_VOCAB_SCENES);
+      return { key: `u1g_voc_${s.answer}_${s.prompt.slice(0, 14)}`, ruleTag: 'u1_vocab', category: 'personality', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    }
+  }
+
+  // =========================================================================
   // PUBLIC API: generateNext(enabledTopics, options)
   // =========================================================================
   const GENERATOR_MAP = {
+    unit1: () => generateUnit1(),
     movement: () => generateMovement(),
     phrasal: () => generatePhrasal(),
     passive: (mcqOnly) => generatePassive(mcqOnly),
@@ -1005,11 +1055,12 @@ window.UNIT10_GENERATOR = (function () {
   return {
     generateNext,
     TOPICS: [
-      { id: 'movement', icon: '🏃', label: 'Movement' },
-      { id: 'phrasal', icon: '🧩', label: 'Phrasal Verbs' },
-      { id: 'passive', icon: '🔦', label: 'Passive Voice' },
-      { id: 'countries', icon: '🌍', label: 'Countries' },
-      { id: 'sports', icon: '🏀', label: 'Sports' },
+      { id: 'unit1', icon: '📘', label: 'Unit 1 (Present, Relatives & Vocab)' },
+      { id: 'movement', icon: '🏃', label: 'Movement (U10)' },
+      { id: 'phrasal', icon: '🧩', label: 'Phrasal Verbs (U10)' },
+      { id: 'passive', icon: '🔦', label: 'Passive Voice (U10)' },
+      { id: 'countries', icon: '🌍', label: 'Countries (U10)' },
+      { id: 'sports', icon: '🏀', label: 'Sports (U10)' },
       { id: 'pronunciation', icon: '🔊', label: 'Pronunciation' }
     ]
   };
