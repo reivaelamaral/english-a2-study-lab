@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>English Study Lab — Pre-Intermediate</title>
+  <title>English A2 — Study Lab</title>
   <meta name="theme-color" content="#fafafa" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Study Lab" />
+  <meta name="apple-mobile-web-app-title" content="English A2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -22,10 +22,10 @@
     <!-- ==================== DESKTOP SIDEBAR ==================== -->
     <aside class="sidebar" aria-label="Main navigation">
       <div class="sidebar-brand">
-        <div class="brand-mark" id="brand-stamp" aria-hidden="true">U10</div>
+        <div class="brand-mark" id="brand-stamp" aria-hidden="true">A2</div>
         <div class="brand-meta">
-          <strong>Study Lab</strong>
-          <span>English File Pre-Int</span>
+          <strong>English A2</strong>
+          <span>CEFR A2 · Units 1–12</span>
         </div>
       </div>
 
@@ -112,8 +112,8 @@
         <section id="view-home" role="tabpanel" aria-labelledby="nav-home">
           <div class="page-header">
             <div>
-              <h1>Study Workspace</h1>
-              <p>Choose a unit to study, jump into a general mixed quiz, or attach PDFs and class photos to your units.</p>
+              <h1>English A2 Workspace</h1>
+              <p>Pre-Intermediate (CEFR A2) complete study course — Units 1 to 12, daily mixed drills, and offline PDF/photo storage.</p>
             </div>
             <button type="button" class="btn-primary" id="home-upload-btn">
               <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -124,13 +124,13 @@
           <div class="home-stats-grid">
             <div class="kpi-card">
               <div class="kpi-label">Active Unit</div>
-              <div class="kpi-value" id="kpi-active-unit">Unit 10</div>
-              <div class="kpi-sub" id="kpi-active-sub">Pre-Intermediate</div>
+              <div class="kpi-value" id="kpi-active-unit">Unit 1</div>
+              <div class="kpi-sub" id="kpi-active-sub">CEFR A2</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Questions Mastered</div>
               <div class="kpi-value" id="kpi-mastered">0</div>
-              <div class="kpi-sub" id="kpi-total-qs">of 185 in unit</div>
+              <div class="kpi-sub" id="kpi-total-qs">of 0 in unit</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Current Streak</div>
@@ -147,9 +147,9 @@
           <div class="home-actions-grid">
             <div class="action-hero-card dark">
               <div>
-                <span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;border-color:transparent;margin-bottom:8px;">RECOMMENDED DAILY</span>
+                <span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;border-color:transparent;margin-bottom:8px;">DAILY A2 DRILL</span>
                 <h3>General Practice — Infinite Mix</h3>
-                <p style="margin-top:6px;">Auto-generated 4-option questions with new sentences, never repeating, and no fixed order. Great for daily 10-minute drills.</p>
+                <p style="margin-top:6px;">Auto-generated 4-option A2 questions across multiple units, never repeating, and no fixed order.</p>
               </div>
               <div>
                 <button type="button" class="btn-outline" id="home-start-mix" style="background:#fff;color:#09090b;border-color:#fff;">
@@ -161,8 +161,8 @@
             <div class="action-hero-card">
               <div>
                 <span class="badge badge-ok" style="margin-bottom:8px;" id="home-active-badge">ACTIVE UNIT</span>
-                <h3 id="home-continue-title">Unit 10 — Movement, Phrasal Verbs & Passive</h3>
-                <p style="margin-top:6px;color:var(--fg-muted);" id="home-continue-desc">Review the Study Guide, take File Test 10A/10B mock exams, practise Reading Lab, and flip flashcards.</p>
+                <h3 id="home-continue-title">Unit 1 — Word Order, Present Tenses & Describing People</h3>
+                <p style="margin-top:6px;color:var(--fg-muted);" id="home-continue-desc">Review the Study Guide, take official mock exams, practise Reading Lab, and flip flashcards.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn-primary" id="home-open-unit">Open Unit</button>
@@ -172,16 +172,16 @@
           </div>
 
           <div class="section-bar">
-            <h2>Your Chapters & Units</h2>
-            <button type="button" class="btn-outline btn-sm" id="home-new-chapter-btn">+ New Chapter</button>
+            <div>
+              <h2>English A2 Units (1–12)</h2>
+              <p style="font-size:13px;color:var(--fg-muted);margin-top:2px;">All 12 Pre-Intermediate units in order. Open ready units or attach PDFs & notes to upcoming ones.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="home-new-chapter-btn">+ Custom Pack</button>
           </div>
 
-          <div class="units-grid" id="home-units-grid"></div>
+          <div class="units-filter-bar" id="home-units-filter" role="tablist" aria-label="Filter units"></div>
 
-          <details class="roadmap-box">
-            <summary>English File Pre-Intermediate Roadmap (Units 1–12) — Add a unit when you start studying it</summary>
-            <div class="roadmap-grid" id="roadmap-grid"></div>
-          </details>
+          <div class="units-grid" id="home-units-grid"></div>
         </section>
 
         <!-- ==================== VIEW 2: STUDY UNIT ==================== -->
@@ -192,10 +192,10 @@
           <div class="page-header unit-page-header" style="margin-bottom:16px;">
             <div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                <span class="badge badge-primary" id="unit-view-badge">Unit 10</span>
-                <span style="font-size:12px;color:var(--fg-muted);" id="unit-view-sub">English File Pre-Intermediate</span>
+                <span class="badge badge-primary" id="unit-view-badge">Unit 1</span>
+                <span style="font-size:12px;color:var(--fg-muted);" id="unit-view-sub">CEFR A2 · Pre-Intermediate</span>
               </div>
-              <h1 id="unit-view-title">Unit 10 — Movement, Phrasal Verbs & Passive</h1>
+              <h1 id="unit-view-title">Unit 1 — Word Order, Present Tenses & Describing People</h1>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-outline btn-sm" id="unit-open-files-btn">

@@ -1,7 +1,7 @@
 {
-  "name": "Unit 10 Study Lab",
-  "short_name": "Unit 10",
-  "description": "English File Pre-Intermediate — Interactive Study Lab & Exam Practice",
+  "name": "English A2 Study Lab",
+  "short_name": "English A2",
+  "description": "CEFR A2 Pre-Intermediate English — Units 1 to 12 Interactive Study Lab & Exam Practice",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

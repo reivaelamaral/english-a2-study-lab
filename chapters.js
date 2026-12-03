@@ -1,40 +1,112 @@
-// Multi-Chapter Manager: lets the student switch chapters, upload .json packs,
-// paste AI-generated chapters, create daily questions/flashcards/words, and export backups!
+// English A2 Multi-Unit Manager (Units 1–12 + Custom Packs)
+// Manages all 12 Pre-Intermediate (CEFR A2) course units, custom user additions,
+// JSON import/export, and automatic dotted-dictionary syncing.
 window.CHAPTER_MANAGER = (function () {
   'use strict';
 
   const CUSTOM_CHAPTERS_KEY = 'study_lab_custom_chapters_v1';
   const ACTIVE_CHAPTER_KEY = 'study_lab_active_chapter_v1';
 
-  const BUILTIN_UNIT1 = window.UNIT1_DATA ? {
-    id: 'unit1',
-    builtin: true,
-    badge: window.UNIT1_DATA.badge,
-    title: window.UNIT1_DATA.title,
-    subtitle: window.UNIT1_DATA.subtitle,
-    createdAt: '2026-01-01',
-    getGuide: () => window.UNIT1_DATA.guide,
-    getQuestions: () => window.UNIT1_DATA.questions || [],
-    getReadings: () => window.UNIT1_DATA.readings || [],
-    getFlashcards: () => window.UNIT1_DATA.flashcards || [],
-    getWriting: () => window.UNIT1_DATA.writing || null
-  } : null;
+  const COURSE_CATALOG = [
+    {
+      id: 'unit1',
+      num: 1,
+      badge: 'Unit 1',
+      title: 'Unit 1 — Word Order, Present Tenses & Describing People',
+      subtitle: 'CEFR A2 · Present Simple/Continuous, Personality, Appearance & Clothes',
+      hasBuiltinContent: () => Boolean(window.UNIT1_DATA),
+      getGuide: () => (window.UNIT1_DATA ? window.UNIT1_DATA.guide : null),
+      getQuestions: () => (window.UNIT1_DATA ? window.UNIT1_DATA.questions || [] : []),
+      getReadings: () => (window.UNIT1_DATA ? window.UNIT1_DATA.readings || [] : []),
+      getFlashcards: () => (window.UNIT1_DATA ? window.UNIT1_DATA.flashcards || [] : []),
+      getWriting: () => (window.UNIT1_DATA ? window.UNIT1_DATA.writing || null : null)
+    },
+    {
+      id: 'unit2',
+      num: 2,
+      badge: 'Unit 2',
+      title: 'Unit 2 — Past Simple, Past Continuous & Connectors',
+      subtitle: 'CEFR A2 · Holidays, Prepositions of Time/Place & Verb Phrases'
+    },
+    {
+      id: 'unit3',
+      num: 3,
+      badge: 'Unit 3',
+      title: 'Unit 3 — Future Plans & Defining Relative Clauses',
+      subtitle: 'CEFR A2 · Going to, Present Continuous for Future, Airports & Paraphrasing'
+    },
+    {
+      id: 'unit4',
+      num: 4,
+      badge: 'Unit 4',
+      title: 'Unit 4 — Present Perfect & Indefinite Pronouns',
+      subtitle: 'CEFR A2 · Yet, Just, Already, Housework, Shopping & -ed/-ing Adjectives'
+    },
+    {
+      id: 'unit5',
+      num: 5,
+      badge: 'Unit 5',
+      title: 'Unit 5 — Comparatives, Superlatives & Quantifiers',
+      subtitle: 'CEFR A2 · Too, Enough, Time Expressions, Cities & Health'
+    },
+    {
+      id: 'unit6',
+      num: 6,
+      badge: 'Unit 6',
+      title: 'Unit 6 — Predictions (will / won’t) & Verb Review',
+      subtitle: 'CEFR A2 · Decisions, Offers, Promises, Opposite Verbs & Dreams'
+    },
+    {
+      id: 'unit7',
+      num: 7,
+      badge: 'Unit 7',
+      title: 'Unit 7 — Infinitives, Gerunds, have to & must',
+      subtitle: 'CEFR A2 · Verb + to / -ing, Modals of Obligation & Modifiers'
+    },
+    {
+      id: 'unit8',
+      num: 8,
+      badge: 'Unit 8',
+      title: 'Unit 8 — Should, First Conditional & Possessives',
+      subtitle: 'CEFR A2 · Advice, Get Phrases, Confusing Verbs & Adverbs of Manner'
+    },
+    {
+      id: 'unit9',
+      num: 9,
+      badge: 'Unit 9',
+      title: 'Unit 9 — Second Conditional & Present Perfect (for / since)',
+      subtitle: 'CEFR A2 · Animals, Phobias, Biographies & Word Building'
+    },
+    {
+      id: 'unit10',
+      num: 10,
+      badge: 'Unit 10',
+      title: 'Unit 10 — Movement, Phrasal Verbs & The Passive',
+      subtitle: 'CEFR A2 · Prepositions of Movement, Sports, Countries & Inventions',
+      hasBuiltinContent: () => Boolean(window.UNIT10_QUESTIONS),
+      getGuide: () => window.UNIT10_GUIDE || null,
+      getQuestions: () => window.UNIT10_QUESTIONS || [],
+      getReadings: () => window.UNIT10_READINGS || [],
+      getFlashcards: () => (window.UNIT10_GUIDE && window.UNIT10_GUIDE.flashcards) || [],
+      getWriting: () => null
+    },
+    {
+      id: 'unit11',
+      num: 11,
+      badge: 'Unit 11',
+      title: 'Unit 11 — Used to, Might & So / Neither',
+      subtitle: 'CEFR A2 · School Subjects, Word Building & Expressing Similarity'
+    },
+    {
+      id: 'unit12',
+      num: 12,
+      badge: 'Unit 12',
+      title: 'Unit 12 — Past Perfect & Reported Speech',
+      subtitle: 'CEFR A2 · Questions Without Auxiliaries, Say vs Tell & Revision'
+    }
+  ];
 
-  const BUILTIN_UNIT10 = {
-    id: 'unit10',
-    builtin: true,
-    badge: 'Unit 10',
-    title: 'Unit 10 — Movement, Phrasal Verbs & Passive',
-    subtitle: 'English File Pre-Intermediate (4th Edition)',
-    createdAt: '2026-01-01',
-    getGuide: () => window.UNIT10_GUIDE,
-    getQuestions: () => window.UNIT10_QUESTIONS || [],
-    getReadings: () => window.UNIT10_READINGS || [],
-    getFlashcards: () => (window.UNIT10_GUIDE && window.UNIT10_GUIDE.flashcards) || [],
-    getWriting: () => null
-  };
-
-  const BUILTIN_UNITS = [BUILTIN_UNIT1, BUILTIN_UNIT10].filter(Boolean);
+  const COURSE_IDS = new Set(COURSE_CATALOG.map(u => u.id));
 
   function loadCustomChapters() {
     try {
@@ -56,9 +128,9 @@ window.CHAPTER_MANAGER = (function () {
 
   function getActiveChapterId() {
     try {
-      return localStorage.getItem(ACTIVE_CHAPTER_KEY) || 'unit10';
+      return localStorage.getItem(ACTIVE_CHAPTER_KEY) || 'unit1';
     } catch {
-      return 'unit10';
+      return 'unit1';
     }
   }
 
@@ -78,14 +150,26 @@ window.CHAPTER_MANAGER = (function () {
       .replace(/^_+|_+$/g, '') || 'chapter';
   }
 
+  function matchCourseId(raw) {
+    const rawId = String(raw.id || '').trim().toLowerCase();
+    if (COURSE_IDS.has(rawId)) return rawId;
+    const badgeMatch = String(raw.badge || '').trim().match(/^unit\s*(\d{1,2})$/i);
+    if (badgeMatch) {
+      const candidate = `unit${Number(badgeMatch[1])}`;
+      if (COURSE_IDS.has(candidate)) return candidate;
+    }
+    return null;
+  }
+
   // Ensures any imported or created chapter matches the exact internal structure
   function normalizeChapter(raw) {
-    const id = raw.id && raw.id !== 'unit10'
-      ? String(raw.id)
-      : `ch_${slugify(raw.title || raw.badge)}_${Date.now().toString(36)}`;
+    const matchedCourse = matchCourseId(raw);
+    const id = matchedCourse
+      ? matchedCourse
+      : (raw.id ? String(raw.id) : `ch_${slugify(raw.title || raw.badge)}_${Date.now().toString(36)}`);
     const badge = String(raw.badge || 'Custom').trim();
     const title = String(raw.title || 'New Study Chapter').trim();
-    const subtitle = String(raw.subtitle || 'Custom Study Pack').trim();
+    const subtitle = String(raw.subtitle || 'CEFR A2 Custom Study Pack').trim();
 
     const rawQuestions = Array.isArray(raw.questions) ? raw.questions : [];
     const questions = rawQuestions.map((q, idx) => {
@@ -173,23 +257,73 @@ window.CHAPTER_MANAGER = (function () {
     }
   }
 
+  // Returns all 12 A2 course units in order (merging any custom items added to unit2–unit12),
+  // followed by any extra standalone custom/daily chapters.
   function getAllChapters() {
     const customs = loadCustomChapters();
-    return [...BUILTIN_UNITS, ...customs];
+    const customById = new Map(customs.map(c => [c.id, c]));
+
+    const courseChapters = COURSE_CATALOG.map(spec => {
+      const userOverlay = customById.get(spec.id);
+      const isBuiltinFull = Boolean(spec.hasBuiltinContent && spec.hasBuiltinContent());
+      return {
+        id: spec.id,
+        num: spec.num,
+        courseUnit: true,
+        builtin: isBuiltinFull,
+        badge: spec.badge,
+        title: spec.title,
+        subtitle: spec.subtitle,
+        createdAt: '2026-01-01',
+        rules: userOverlay ? userOverlay.rules : [],
+        getGuide: () => (spec.getGuide ? spec.getGuide() : null),
+        getQuestions: () => {
+          const base = spec.getQuestions ? spec.getQuestions() : [];
+          const extra = userOverlay ? userOverlay.questions : [];
+          return extra.length ? [...base, ...extra] : base;
+        },
+        getReadings: () => {
+          const base = spec.getReadings ? spec.getReadings() : [];
+          const extra = userOverlay ? userOverlay.readings : [];
+          return extra.length ? [...base, ...extra] : base;
+        },
+        getFlashcards: () => {
+          const base = spec.getFlashcards ? spec.getFlashcards() : [];
+          const extra = userOverlay ? userOverlay.flashcards : [];
+          return extra.length ? [...base, ...extra] : base;
+        },
+        getWriting: () => (spec.getWriting ? spec.getWriting() : null)
+      };
+    });
+
+    const extraCustoms = customs.filter(c => !COURSE_IDS.has(c.id));
+    return [...courseChapters, ...extraCustoms];
   }
 
   function getActiveChapter() {
     const id = getActiveChapterId();
     const all = getAllChapters();
-    return all.find(c => c.id === id) || BUILTIN_UNIT1 || BUILTIN_UNIT10;
+    return all.find(c => c.id === id) || all[0];
   }
 
   function upsertCustomChapter(chapterObj) {
     const normalized = normalizeChapter(chapterObj);
     const list = loadCustomChapters();
     const idx = list.findIndex(c => c.id === normalized.id);
-    if (idx >= 0) list[idx] = normalized;
-    else list.push(normalized);
+    if (idx >= 0) {
+      // If importing into an existing course unit, merge nicely
+      const prev = list[idx];
+      list[idx] = {
+        ...normalized,
+        rules: normalized.rules.length ? normalized.rules : prev.rules,
+        questions: normalized.questions.length ? normalized.questions : prev.questions,
+        flashcards: normalized.flashcards.length ? normalized.flashcards : prev.flashcards,
+        readings: normalized.readings.length ? normalized.readings : prev.readings,
+        dictionary: { ...prev.dictionary, ...normalized.dictionary }
+      };
+    } else {
+      list.push(normalized);
+    }
     saveCustomChapters(list);
     return normalized;
   }
@@ -197,14 +331,14 @@ window.CHAPTER_MANAGER = (function () {
   function deleteCustomChapter(id) {
     const list = loadCustomChapters().filter(c => c.id !== id);
     saveCustomChapters(list);
-    if (getActiveChapterId() === id) setActiveChapterId('unit10');
+    if (getActiveChapterId() === id) setActiveChapterId('unit1');
   }
 
   function createEmptyChapter(badge, title, subtitle) {
     return upsertCustomChapter({
       badge: badge || 'Daily',
       title: title || 'New Chapter',
-      subtitle: subtitle || 'My study notes & exercises',
+      subtitle: subtitle || 'CEFR A2 study notes & exercises',
       rules: [],
       questions: [],
       flashcards: [],
@@ -215,7 +349,22 @@ window.CHAPTER_MANAGER = (function () {
 
   function addItemToChapter(chapterId, itemType, payload) {
     const list = loadCustomChapters();
-    const ch = list.find(c => c.id === chapterId);
+    let ch = list.find(c => c.id === chapterId);
+    if (!ch && COURSE_IDS.has(chapterId)) {
+      const spec = COURSE_CATALOG.find(u => u.id === chapterId);
+      ch = normalizeChapter({
+        id: spec.id,
+        badge: spec.badge,
+        title: spec.title,
+        subtitle: spec.subtitle,
+        rules: [],
+        questions: [],
+        flashcards: [],
+        readings: [],
+        dictionary: {}
+      });
+      list.push(ch);
+    }
     if (!ch) throw new Error('Chapter not found');
 
     if (itemType === 'question') {
@@ -266,14 +415,12 @@ window.CHAPTER_MANAGER = (function () {
 
   function importJsonString(jsonStr) {
     const parsed = JSON.parse(jsonStr);
-    // Accept either a single chapter object or an array of chapters
     const arr = Array.isArray(parsed) ? parsed : [parsed];
     const imported = [];
     for (const item of arr) {
       if (!item || typeof item !== 'object' || !item.title) {
         throw new Error('Each chapter must have at least a "title" field.');
       }
-      // Validate all MCQ questions have 4 options
       if (Array.isArray(item.questions)) {
         for (const q of item.questions) {
           if ((q.type || 'mcq') === 'mcq' && (!Array.isArray(q.options) || q.options.length < 2)) {
@@ -286,59 +433,57 @@ window.CHAPTER_MANAGER = (function () {
     return imported;
   }
 
-  // Ready-to-copy prompt so the user can generate a compatible JSON chapter from ANY PDF/photo/topic!
-  const AI_PROMPT_TEMPLATE = `Create a valid JSON study pack for my English Study Lab app based on the topic/PDF I am sending.
+  const AI_PROMPT_TEMPLATE = `Create a valid JSON study pack for my English A2 Study Lab app based on the topic/PDF I am sending.
 Rules:
-- All prompts, rules, examples, and definitions must be in clear Pre-Intermediate English (NO mixing Portuguese inside English sentences).
+- All prompts, rules, examples, and definitions must be in clear CEFR A2 Pre-Intermediate English (NO mixing Portuguese inside English sentences).
 - Include Portuguese translations separately in "explainPt", "defPt", "exPt", "backPt", and "dictionary[word].pt".
 - EVERY multiple-choice question ("type": "mcq") MUST have EXACTLY 4 unique options in "options", and "answer" must match one of them.
 - Include at least 15 varied questions, 6-10 grammar/vocab rules, 10 flashcards, and 10 useful dictionary words.
 
 Return ONLY valid JSON following this exact format:
 {
-  "badge": "Unit 11",
-  "title": "Unit 11 — Used to, Might & So/Neither",
-  "subtitle": "English File Pre-Intermediate",
+  "badge": "Unit 2",
+  "title": "Unit 2 — Past Simple, Past Continuous & Connectors",
+  "subtitle": "CEFR A2 Pre-Intermediate",
   "rules": [
     {
-      "en": "used to + infinitive",
-      "defEn": "Used for past habits or states that are no longer true now.",
-      "exEn": "I **used to** live in Brazil, but now I live in Ireland.",
-      "defPt": "Usado para hábitos ou situações do passado que não acontecem mais.",
-      "exPt": "Eu costumava morar no Brasil, mas agora moro na Irlanda."
+      "en": "Past Continuous (was/were + -ing)",
+      "defEn": "Used for an action in progress at a specific moment in the past.",
+      "exEn": "It **was raining** when we arrived in Dublin.",
+      "defPt": "Usado para uma ação que estava acontecendo em um momento do passado.",
+      "exPt": "Estava chovendo quando chegamos em Dublin."
     }
   ],
   "questions": [
     {
-      "category": "used_to",
-      "categoryLabel": "Used to",
+      "category": "past_tenses",
+      "categoryLabel": "Past Simple & Continuous",
       "type": "mcq",
-      "prompt": "Did you _____ play football when you were at school?",
-      "options": ["used to", "use to", "using to", "use"],
-      "answer": "use to",
-      "explainEn": "In questions with <em>Did</em>, drop the -d: <strong>Did you use to...?</strong>",
-      "explainPt": "Em perguntas com Did, o verbo perde o -d: <strong>Did you use to...?</strong>"
+      "prompt": "What _____ when I called you last night?",
+      "options": ["were you doing", "did you doing", "are you doing", "was you doing"],
+      "answer": "were you doing",
+      "explainEn": "Use Past Continuous (<strong>were you doing</strong>) for an action in progress at that moment.",
+      "explainPt": "Use Past Continuous (<strong>were you doing</strong>) para algo que estava acontecendo naquela hora."
     }
   ],
   "flashcards": [
     {
-      "front": "used to",
-      "backEn": "Past habit or state that is finished now",
-      "backPt": "Costumava (hábito no passado)",
-      "example": "She used to hate coffee, but now she loves it.",
-      "tag": "Grammar 11A"
+      "front": "go sightseeing",
+      "backEn": "Visit famous places as a tourist",
+      "backPt": "Fazer passeio turístico",
+      "example": "We went sightseeing in Galway.",
+      "tag": "Unit 2A"
     }
   ],
   "dictionary": {
-    "uniform": { "en": "special clothes worn by students at school", "pt": "uniforme" }
+    "sightseeing": { "en": "visiting interesting places as a tourist", "pt": "turismo / passeio turístico" }
   }
 }`;
 
-  // Sync saved custom dictionary words immediately on load
   syncAllCustomDictionaryWords();
 
   return {
-    BUILTIN_UNIT10,
+    COURSE_CATALOG,
     AI_PROMPT_TEMPLATE,
     getAllChapters,
     getActiveChapter,

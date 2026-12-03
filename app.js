@@ -53,7 +53,8 @@
   let activeSubTab = 'sub-guide';
   let activeGuideId = GUIDE.modules[0].id;
   let selectedTopic = 'all';
-  let selectedLibraryUnitId = CM ? CM.getActiveChapter().id : 'unit10';
+  let homeUnitFilter = 'all';
+  let selectedLibraryUnitId = CM ? CM.getActiveChapter().id : 'unit1';
   let qaMode = 'question';
 
   let pqSession = null;
@@ -366,11 +367,11 @@
     prog.value = mastered;
 
     const stamp = document.getElementById('brand-stamp');
-    if (stamp) stamp.textContent = String(ch.badge || 'U10').replace(/^Unit\s*/i, 'U').slice(0, 4).toUpperCase();
+    if (stamp) stamp.textContent = 'A2';
 
     // Unit header
     document.getElementById('unit-view-badge').textContent = ch.badge;
-    document.getElementById('unit-view-sub').textContent = ch.subtitle || 'English File Pre-Intermediate';
+    document.getElementById('unit-view-sub').textContent = ch.subtitle || 'CEFR A2 · Pre-Intermediate';
     document.getElementById('unit-view-title').textContent = ch.title;
 
     const unitFiles = cachedFilesMeta.filter(f => f.unitId === ch.id).length;
@@ -410,9 +411,11 @@
     const activeCh = CM.getActiveChapter();
     const activeId = activeCh.id;
     const sel = document.getElementById('chapter-switcher');
-    sel.innerHTML = all.map(c =>
-      `<option value="${escapeHtml(c.id)}" ${c.id === activeId ? 'selected' : ''}>${escapeHtml(c.badge)} — ${escapeHtml(c.title.replace(/^Unit \d+\s*[—-]\s*/i, ''))}</option>`
-    ).join('');
+    sel.innerHTML = all.map(c => {
+      const qCount = c.getQuestions ? c.getQuestions().length : (c.questions || []).length;
+      const statusTag = qCount > 0 ? `(${qCount} Qs)` : '(Soon)';
+      return `<option value="${escapeHtml(c.id)}" ${c.id === activeId ? 'selected' : ''}>${escapeHtml(c.badge)} ${statusTag} — ${escapeHtml(c.title.replace(/^Unit \d+\s*[—-]\s*/i, ''))}</option>`;
+    }).join('');
 
     const mobLabel = document.getElementById('mobile-unit-btn-label');
     if (mobLabel) mobLabel.textContent = activeCh.badge;
@@ -422,11 +425,12 @@
       strip.innerHTML = all.map(c => {
         const qCount = c.getQuestions ? c.getQuestions().length : (c.questions || []).length;
         const isAct = c.id === activeId;
-        return `<button type="button" class="unit-strip-pill ${isAct ? 'active' : ''}" data-strip-unit="${escapeHtml(c.id)}">
-          <span>${escapeHtml(c.badge)}</span>
-          <span class="pill-count">${qCount}</span>
+        const shortLabel = c.badge.replace(/^Unit\s+/i, 'U');
+        return `<button type="button" class="unit-strip-pill ${isAct ? 'active' : ''} ${qCount === 0 ? 'soon-pill' : ''}" data-strip-unit="${escapeHtml(c.id)}">
+          ${qCount > 0 ? '<span class="ready-dot" aria-hidden="true"></span>' : ''}
+          <span>${escapeHtml(shortLabel)}</span>
         </button>`;
-      }).join('') + `<button type="button" class="unit-strip-pill add-pill" id="strip-add-unit-btn">+ New</button>`;
+      }).join('') + `<button type="button" class="unit-strip-pill add-pill" id="strip-add-unit-btn">+ Pack</button>`;
 
       strip.querySelectorAll('[data-strip-unit]').forEach(btn => {
         btn.addEventListener('click', () => switchActiveChapter(btn.dataset.stripUnit));
@@ -451,26 +455,31 @@
           const uIds = new Set(qs.map(q => q.id));
           const mastered = state.masteredIds.filter(id => uIds.has(id)).length;
           const isAct = u.id === activeId;
+          const isReady = qs.length > 0;
           return `
             <button type="button" class="unit-picker-item ${isAct ? 'active' : ''}" data-pick-unit="${escapeHtml(u.id)}">
               <div class="unit-picker-head">
                 <span class="badge ${isAct ? 'badge-primary' : ''}">${escapeHtml(u.badge)}</span>
-                <span class="badge ${isAct ? 'badge-ok' : ''}">${isAct ? 'Active ✓' : (qs.length > 0 ? 'Ready' : 'Empty')}</span>
+                <span class="badge ${isAct || isReady ? 'badge-ok' : ''}">${isAct ? 'Active ✓' : (isReady ? `Ready · ${qs.length} Qs` : 'Coming soon')}</span>
               </div>
-              <div class="unit-picker-title">${escapeHtml(u.title)}</div>
-              <div class="unit-picker-meta">
-                <span>${qs.length} Qs</span>
-                <span>·</span>
-                <span>${fcCount} cards</span>
-                <span>·</span>
-                <span>${mastered}/${qs.length} done</span>
-              </div>
-              <progress value="${mastered}" max="${qs.length || 1}"></progress>
+              <div class="unit-picker-title">${escapeHtml(u.title.replace(/^Unit \d+\s*[—-]\s*/i, ''))}</div>
+              ${isReady ? `
+                <div class="unit-picker-meta">
+                  <span>${qs.length} Qs</span>
+                  <span>·</span>
+                  <span>${fcCount} cards</span>
+                  <span>·</span>
+                  <span>${mastered}/${qs.length} done</span>
+                </div>
+                <progress value="${mastered}" max="${qs.length || 1}"></progress>
+              ` : `
+                <div class="unit-picker-meta"><span>Attach PDFs/photos or add questions anytime</span></div>
+              `}
             </button>
           `;
         }).join('')}
       </div>
-      <button type="button" class="btn-outline" id="up-new-unit-btn" style="width:100%">+ Add New Unit / Upload PDFs</button>
+      <button type="button" class="btn-outline" id="up-new-unit-btn" style="width:100%">+ Upload PDFs / Add Custom Pack</button>
     `;
 
     const dialog = document.getElementById('unit-picker-dialog');
@@ -556,12 +565,41 @@
         ? `Complete Unit 10 study guide, ${activeQs.length} exam questions (File Tests 10A & 10B), Reading Lab, and ${activeCards.length} flashcards.`
         : `${activeQs.length} quiz questions, ${activeCards.length} flashcards, and ${(ch.rules || []).length} study rules.`;
 
-    // Units Grid
+    // Units Filter & Grid (All 12 A2 Course Units + Custom Packs)
     const all = CM ? CM.getAllChapters() : [ch];
+    const readyCount = all.filter(u => (u.getQuestions ? u.getQuestions().length : (u.questions || []).length) > 0).length;
+    const soonCount = all.length - readyCount;
+
+    const filterBar = document.getElementById('home-units-filter');
+    if (filterBar) {
+      const filters = [
+        { id: 'all', label: `All (${all.length})` },
+        { id: 'ready', label: `Ready (${readyCount})` },
+        { id: 'soon', label: `Coming soon (${soonCount})` }
+      ];
+      filterBar.innerHTML = filters.map(f =>
+        `<button type="button" class="unit-filter-pill ${homeUnitFilter === f.id ? 'active' : ''}" data-unit-filter="${f.id}">${f.label}</button>`
+      ).join('');
+      filterBar.querySelectorAll('[data-unit-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          homeUnitFilter = btn.dataset.unitFilter;
+          renderHomeDashboard();
+        });
+      });
+    }
+
+    const filteredUnits = all.filter(u => {
+      const qLen = u.getQuestions ? u.getQuestions().length : (u.questions || []).length;
+      if (homeUnitFilter === 'ready') return qLen > 0;
+      if (homeUnitFilter === 'soon') return qLen === 0;
+      return true;
+    });
+
     const grid = document.getElementById('home-units-grid');
-    grid.innerHTML = all.map(u => {
+    grid.innerHTML = filteredUnits.map(u => {
       const uQs = u.getQuestions ? u.getQuestions() : (u.questions || []);
       const qCount = uQs.length;
+      const isReady = qCount > 0;
       const uIds = new Set(uQs.map(q => q.id));
       const uMastered = state.masteredIds.filter(id => uIds.has(id)).length;
       const uPct = qCount > 0 ? Math.round((uMastered / qCount) * 100) : 0;
@@ -569,32 +607,44 @@
       const fCount = cachedFilesMeta.filter(f => f.unitId === u.id).length;
       const isAct = u.id === ch.id;
       return `
-        <div class="unit-card ${isAct ? 'active-unit' : ''}">
+        <div class="unit-card ${isAct ? 'active-unit' : ''} ${!isReady ? 'coming-soon' : ''}">
           <div class="unit-card-top">
             <span class="badge ${isAct ? 'badge-primary' : ''}">${escapeHtml(u.badge)}</span>
-            <span class="badge ${qCount > 0 ? 'badge-ok' : ''}">${isAct ? 'Active' : (qCount > 0 ? 'Ready' : 'Empty')}</span>
+            <span class="badge ${isReady ? 'badge-ok' : ''}">${isAct ? 'Active' : (isReady ? 'Ready' : 'Coming soon')}</span>
           </div>
           <div>
-            <h3>${escapeHtml(u.title)}</h3>
+            <h3>${escapeHtml(u.title.replace(/^Unit \d+\s*[—-]\s*/i, ''))}</h3>
             <p style="font-size:12px;color:var(--fg-muted);margin-top:4px;">${escapeHtml(u.subtitle || '')}</p>
           </div>
-          <div class="unit-card-meta">
-            <span>${qCount} questions</span>
-            <span>${fcCount} flashcards</span>
-            <span>${fCount} files</span>
-          </div>
-          <div class="unit-card-progress">
-            <div class="unit-card-progress-row">
-              <span>Mastery</span>
-              <span>${uMastered}/${qCount} (${uPct}%)</span>
+          ${isReady ? `
+            <div class="unit-card-meta">
+              <span>${qCount} questions</span>
+              <span>${fcCount} flashcards</span>
+              <span>${fCount} files</span>
             </div>
-            <progress value="${uMastered}" max="${qCount || 1}"></progress>
-          </div>
-          <div class="unit-card-footer">
-            <button type="button" class="btn-primary btn-sm" style="flex:1" data-home-study="${escapeHtml(u.id)}">Study</button>
-            <button type="button" class="btn-outline btn-sm" data-home-exam="${escapeHtml(u.id)}">Exam</button>
-            <button type="button" class="btn-outline btn-sm" data-home-files="${escapeHtml(u.id)}">Files (${fCount})</button>
-          </div>
+            <div class="unit-card-progress">
+              <div class="unit-card-progress-row">
+                <span>Mastery</span>
+                <span>${uMastered}/${qCount} (${uPct}%)</span>
+              </div>
+              <progress value="${uMastered}" max="${qCount || 1}"></progress>
+            </div>
+            <div class="unit-card-footer">
+              <button type="button" class="btn-primary btn-sm" style="flex:1" data-home-study="${escapeHtml(u.id)}">Study</button>
+              <button type="button" class="btn-outline btn-sm" data-home-exam="${escapeHtml(u.id)}">Exam</button>
+              <button type="button" class="btn-outline btn-sm" data-home-files="${escapeHtml(u.id)}">Files (${fCount})</button>
+            </div>
+          ` : `
+            <div class="unit-card-meta">
+              <span>${fCount} saved ${fCount === 1 ? 'file' : 'files'}</span>
+              <span>·</span>
+              <span>Ready for PDFs & quiz pack</span>
+            </div>
+            <div class="unit-card-footer" style="grid-template-columns:1fr auto;">
+              <button type="button" class="btn-outline btn-sm" style="flex:1" data-home-files="${escapeHtml(u.id)}">+ Upload PDF / Add</button>
+              <button type="button" class="btn-ghost btn-sm" data-home-study="${escapeHtml(u.id)}">Open</button>
+            </div>
+          `}
         </div>
       `;
     }).join('');
@@ -618,45 +668,6 @@
     grid.querySelectorAll('[data-home-files]').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedLibraryUnitId = btn.dataset.homeFiles;
-        switchView('view-library');
-      });
-    });
-
-    // Book Roadmap (Units 1–12)
-    const rmGrid = document.getElementById('roadmap-grid');
-    rmGrid.innerHTML = BOOK_ROADMAP.map(item => {
-      const existing = all.find(u =>
-        (item.builtinId && u.id === item.builtinId) ||
-        u.badge.toLowerCase() === item.badge.toLowerCase()
-      );
-      return `
-        <div class="roadmap-item">
-          <div>
-            <strong>${item.badge}</strong>
-            <div style="font-size:11px;color:var(--fg-muted);">${item.title}</div>
-          </div>
-          ${existing
-            ? `<button type="button" class="btn-outline btn-sm" data-rm-open="${escapeHtml(existing.id)}">Open</button>`
-            : `<button type="button" class="btn-secondary btn-sm" data-rm-create="${item.num}">+ Add</button>`
-          }
-        </div>
-      `;
-    }).join('');
-
-    rmGrid.querySelectorAll('[data-rm-open]').forEach(b => {
-      b.addEventListener('click', () => {
-        switchActiveChapter(b.dataset.rmOpen);
-        switchView('view-unit');
-      });
-    });
-
-    rmGrid.querySelectorAll('[data-rm-create]').forEach(b => {
-      b.addEventListener('click', () => {
-        const item = BOOK_ROADMAP.find(r => r.num === Number(b.dataset.rmCreate));
-        if (!item || !CM) return;
-        const created = CM.createEmptyChapter(item.badge, `${item.badge} — ${item.title}`, 'English File Pre-Intermediate');
-        switchActiveChapter(created.id);
-        selectedLibraryUnitId = created.id;
         switchView('view-library');
       });
     });
@@ -1663,12 +1674,16 @@
       artEl.innerHTML = `
         <span class="badge" style="margin-bottom:8px;">${escapeHtml(getActiveChapter().badge)}</span>
         <h3>No reading articles in this unit yet</h3>
-        <p style="font-size:13px;color:var(--fg-muted);margin:8px 0 16px;">Attach reading articles via a JSON pack, or open Unit 10 to practise the official File Test 10A/10B reading.</p>
-        <button type="button" class="btn-outline btn-sm" id="rd-back-u10">Switch to Unit 10 Reading</button>
+        <p style="font-size:13px;color:var(--fg-muted);margin:8px 0 16px;">Attach reading articles via a JSON pack in Materials & Uploads, or jump straight to a ready A2 Reading Lab:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-outline btn-sm" data-rd-jump="unit1">Unit 1 Reading</button>
+          <button type="button" class="btn-outline btn-sm" data-rd-jump="unit10">Unit 10 Reading</button>
+        </div>
       `;
       qCol.innerHTML = '';
-      const b = artEl.querySelector('#rd-back-u10');
-      if (b) b.addEventListener('click', () => switchActiveChapter('unit10'));
+      artEl.querySelectorAll('[data-rd-jump]').forEach(b => {
+        b.addEventListener('click', () => switchActiveChapter(b.dataset.rdJump));
+      });
       return;
     }
 
@@ -1966,9 +1981,36 @@
       placeholder: 'The invention that has changed my life is...'
     };
 
+    const genericA2Writing = {
+      badge: `${ch.badge.toUpperCase()} WRITING · 100–150 WORDS`,
+      title: `Free A2 Writing Practice — ${ch.badge}`,
+      checklist: [
+        '1. <strong>Introduction:</strong> Say clearly what you are writing about.',
+        '2. <strong>Main details:</strong> Use grammar and vocabulary from this A2 unit.',
+        '3. <strong>Connectors:</strong> Join ideas with <em>because, so, but, although, however</em>.',
+        '4. <strong>Ending:</strong> Finish with a short conclusion or opinion.'
+      ],
+      starters: [
+        'I am writing about ',
+        'At the moment, ',
+        'In my opinion, ',
+        'For example, ',
+        'However, ',
+        'Finally, I think '
+      ],
+      modelTitle: 'Tips for a great CEFR A2 text',
+      modelParagraphs: [
+        'Aim for 100 to 150 words organised into 3 short paragraphs (introduction, main body, conclusion).',
+        'Check verb tenses, word order in questions, and spelling before you finish. Click “Listen to my text” to hear how natural your sentences sound!'
+      ],
+      placeholder: `Write your ${ch.badge} practice text here (100–150 words)...`
+    };
+
     const w = (isUnit1Active() && window.UNIT1_DATA && window.UNIT1_DATA.writing)
       ? { ...window.UNIT1_DATA.writing, placeholder: 'My name is ... At the moment, I am living in Ireland and...' }
-      : defaultUnit10Writing;
+      : isUnit10Active()
+        ? defaultUnit10Writing
+        : genericA2Writing;
 
     promptCard.innerHTML = `
       <span class="badge" style="margin-bottom:8px;">${escapeHtml(w.badge)}</span>
@@ -2176,16 +2218,16 @@
     ).join('');
 
     const current = all.find(c => c.id === selectedLibraryUnitId);
-    const isCustom = current && !current.builtin;
-    document.getElementById('lib-export-json-btn').hidden = !isCustom;
-    document.getElementById('lib-delete-unit-btn').hidden = !isCustom;
+    const isExtraCustom = current && !current.courseUnit;
+    const hasCustomOverlay = current && CM.loadCustomChapters().some(c => c.id === current.id);
+    document.getElementById('lib-export-json-btn').hidden = !(isExtraCustom || hasCustomOverlay);
+    document.getElementById('lib-delete-unit-btn').hidden = !isExtraCustom;
 
-    // Quick add target dropdown
+    // Quick add target dropdown: all 12 A2 units + extra custom packs + new daily pack
     const targetSel = document.getElementById('quick-add-target');
-    const customs = CM.loadCustomChapters();
     const todayStr = new Date().toISOString().slice(0, 10);
-    targetSel.innerHTML = customs.map(c =>
-      `<option value="${escapeHtml(c.id)}" ${c.id === selectedLibraryUnitId ? 'selected' : ''}>${escapeHtml(c.badge)} — ${escapeHtml(c.title)}</option>`
+    targetSel.innerHTML = all.map(c =>
+      `<option value="${escapeHtml(c.id)}" ${c.id === selectedLibraryUnitId ? 'selected' : ''}>${escapeHtml(c.badge)} — ${escapeHtml(c.title.replace(/^Unit \d+\s*[—-]\s*/i, ''))}</option>`
     ).join('') + `<option value="__new_today__">+ New Daily Pack (${todayStr})</option>`;
 
     renderVaultFilesForSelectedUnit();
@@ -2281,7 +2323,7 @@
     document.getElementById('lib-delete-unit-btn').addEventListener('click', () => {
       if (confirm('Delete this custom unit?')) {
         CM.deleteCustomChapter(selectedLibraryUnitId);
-        selectedLibraryUnitId = 'unit10';
+        selectedLibraryUnitId = 'unit1';
         refreshAllForChapter();
         renderLibraryView();
       }
