@@ -1,16 +1,16 @@
-const CACHE_NAME = 'english-a2-study-lab-v9';
+const CACHE_NAME = 'english-a2-study-lab-v10';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './data-guide.js',
-  './data-questions.js',
-  './data-unit1.js',
-  './dictionary.js',
-  './chapters.js',
-  './vault.js',
-  './generator.js',
-  './app.js',
+  './styles.css?v=10',
+  './data-guide.js?v=10',
+  './data-questions.js?v=10',
+  './data-unit1.js?v=10',
+  './dictionary.js?v=10',
+  './chapters.js?v=10',
+  './vault.js?v=10',
+  './generator.js?v=10',
+  './app.js?v=10',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then((response) => {
         if (response && response.status === 200) {
           const copy = response.clone();
