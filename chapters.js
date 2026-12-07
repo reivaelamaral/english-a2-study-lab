@@ -9,6 +9,19 @@ window.CHAPTER_MANAGER = (function () {
 
   const COURSE_CATALOG = [
     {
+      id: 'work_hotel',
+      num: 0,
+      badge: 'Work & Jobs',
+      title: 'Work & Interviews — Kitchen Porter, Cleaner & Housekeeping',
+      subtitle: 'Ireland Hotel & Hospitality · Interviews, Kitchen Calls, Colour Coding & Staff Survival',
+      hasBuiltinContent: () => Boolean(window.WORK_HOTEL_DATA),
+      getGuide: () => (window.WORK_HOTEL_DATA ? window.WORK_HOTEL_DATA.guide : null),
+      getQuestions: () => (window.WORK_HOTEL_DATA ? window.WORK_HOTEL_DATA.questions || [] : []),
+      getReadings: () => (window.WORK_HOTEL_DATA ? window.WORK_HOTEL_DATA.readings || [] : []),
+      getFlashcards: () => (window.WORK_HOTEL_DATA ? window.WORK_HOTEL_DATA.flashcards || [] : []),
+      getWriting: () => (window.WORK_HOTEL_DATA ? window.WORK_HOTEL_DATA.writing || null : null)
+    },
+    {
       id: 'unit1',
       num: 1,
       badge: 'Unit 1',
@@ -250,6 +263,9 @@ window.CHAPTER_MANAGER = (function () {
     if (!window.UNIT10_DICTIONARY || !window.UNIT10_DICTIONARY.addEntries) return;
     if (window.UNIT1_DATA && window.UNIT1_DATA.dictionary) {
       window.UNIT10_DICTIONARY.addEntries(window.UNIT1_DATA.dictionary);
+    }
+    if (window.WORK_HOTEL_DATA && window.WORK_HOTEL_DATA.dictionary) {
+      window.UNIT10_DICTIONARY.addEntries(window.WORK_HOTEL_DATA.dictionary);
     }
     const list = customList || loadCustomChapters();
     for (const ch of list) {

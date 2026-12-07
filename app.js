@@ -108,6 +108,10 @@
     return getActiveChapter().id === 'unit1';
   }
 
+  function isWorkHotelActive() {
+    return getActiveChapter().id === 'work_hotel';
+  }
+
   function getActiveGuide() {
     const ch = getActiveChapter();
     if (ch.getGuide) return ch.getGuide();
@@ -425,7 +429,7 @@
       strip.innerHTML = all.map(c => {
         const qCount = c.getQuestions ? c.getQuestions().length : (c.questions || []).length;
         const isAct = c.id === activeId;
-        const shortLabel = c.badge.replace(/^Unit\s+/i, 'U');
+        const shortLabel = c.id === 'work_hotel' ? 'Jobs' : c.badge.replace(/^Unit\s+/i, 'U');
         return `<button type="button" class="unit-strip-pill ${isAct ? 'active' : ''} ${qCount === 0 ? 'soon-pill' : ''}" data-strip-unit="${escapeHtml(c.id)}">
           ${qCount > 0 ? '<span class="ready-dot" aria-hidden="true"></span>' : ''}
           <span>${escapeHtml(shortLabel)}</span>
@@ -559,7 +563,9 @@
     document.getElementById('home-active-badge').textContent = `${ch.badge.toUpperCase()} • ACTIVE`;
     document.getElementById('home-continue-title').textContent = ch.title;
     const activeCards = getActiveFlashcards();
-    document.getElementById('home-continue-desc').textContent = ch.id === 'unit1'
+    document.getElementById('home-continue-desc').textContent = ch.id === 'work_hotel'
+      ? `7 complete guides (Interview Masterclass, Kitchen Porter, Housekeeping, Cleaner & Ireland Work), ${activeQs.length} practice questions, 3 interview scripts, 2 hotel handbooks, and ${activeCards.length} flashcards.`
+      : ch.id === 'unit1'
       ? `Complete Unit 1 study guide (1A–1C + Practical English), ${activeQs.length} questions (Student’s Book, Workbook & File Tests 1A/1B), 3 Reading articles, and ${activeCards.length} flashcards.`
       : ch.id === 'unit10'
         ? `Complete Unit 10 study guide, ${activeQs.length} exam questions (File Tests 10A & 10B), Reading Lab, and ${activeCards.length} flashcards.`
@@ -676,6 +682,45 @@
   // ==================== QUICK NOTES MODAL ====================
   function renderCheatSheetContent() {
     const body = document.getElementById('cheatsheet-body');
+    if (isWorkHotelActive()) {
+      body.innerHTML = `
+        <div class="cs-block">
+          <h2>Urgent Kitchen Calls (Kitchen Porter)</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>“Behind!” / “Behind you!”</strong> — Walking behind a colleague<br>
+            • <strong>“Hot! Coming through!”</strong> — Carrying hot pans/food<br>
+            • <strong>“Sharp!”</strong> — Carrying knives · <strong>“Corner!”</strong> — Turning a blind corner<br>
+            • <strong>“Where does this go?”</strong> · <strong>“We’re running low on...”</strong> · <strong>FIFO</strong> (older stock in front)
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Ireland/UK 4-Colour Cleaning System</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>RED:</strong> Toilets & bathroom floors · <strong>YELLOW:</strong> Bathroom sinks & mirrors<br>
+            • <strong>BLUE:</strong> Bedrooms, desks, corridors, general · <strong>GREEN:</strong> Kitchens & food areas<br>
+            • Always put out a <strong>Wet Floor sign</strong> & <strong>NEVER mix bleach</strong> with other chemicals!
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Hotel Housekeeping Golden Rules</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • Knock firmly & say <strong>“Housekeeping!”</strong> twice before opening.<br>
+            • <strong>DND (Do Not Disturb):</strong> NEVER knock or enter — log room & time.<br>
+            • <strong>Checkout</strong> = full clean · <strong>Stayover</strong> = refresh clean · Always hand in <strong>Lost Property</strong>.
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Interview Lifesaver Phrases</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <em>“Sorry, could you repeat that slowly, please?”</em><br>
+            • <em>“I’m reliable, punctual, a fast learner, and available to start immediately.”</em><br>
+            • <em>“Could you tell me the usual shift times and if I need black non-slip shoes?”</em>
+          </p>
+        </div>
+      `;
+      bindPtToggles(body);
+      return;
+    }
     if (isUnit1Active()) {
       body.innerHTML = `
         <div class="cs-block">
@@ -983,7 +1028,9 @@
     const topicMap = {
       movement: 'movement', phrasal: 'phrasal_order', passive: 'passive', countries: 'countries', pronunciation: 'pron_sound',
       u1_word_order: 'word_order', u1_present_simple: 'present_tenses', u1_present_cont: 'present_tenses',
-      u1_people: 'personality', u1_clothes_preps: 'clothes', u1_practical: 'practical_english', u1_pron: 'pron_sound'
+      u1_people: 'personality', u1_clothes_preps: 'clothes', u1_practical: 'practical_english', u1_pron: 'pron_sound',
+      wh_interview: 'interview', wh_kitchen: 'kitchen', wh_housekeeping: 'housekeeping',
+      wh_cleaning: 'cleaning', wh_ireland: 'cleaning', wh_scripts: 'interview', wh_pron: 'all'
     };
     body.innerHTML = `
       <div class="guide-header">
@@ -1029,6 +1076,7 @@
       : q.exam === '1B' ? 'File Test 1B'
       : q.exam === 'BOOKLET' ? 'Test Booklet'
       : q.exam === 'SB_WB' ? 'Student’s Book & WB'
+      : q.exam === 'WORK' ? 'Work & Hotel'
       : q.exam === 'GENERATED' ? 'Auto-Generated'
       : (q.exam || 'Practice');
     const excludeVocab = [q.answer, q.word, q.referenceWord, ...(q.options || []), ...(q.accepted || []), ...(q.choices || [])];
@@ -1431,7 +1479,32 @@
     const grid = document.getElementById('exam-cards-grid');
     const ch = getActiveChapter();
 
-    if (ch.id === 'unit1') {
+    if (ch.id === 'work_hotel') {
+      grid.innerHTML = `
+        <div class="exam-choice-card">
+          <span class="badge badge-primary" style="align-self:flex-start;">FULL WORK & INTERVIEW TEST</span>
+          <h3>Complete Hospitality & Interview Pack</h3>
+          <p>All 60 real-life questions covering Job Interviews, Kitchen Porter, Housekeeping, Cleaner & Working in Ireland.</p>
+          <ul class="exam-breakdown-list">
+            <li>Job Interviews: 15 Qs (Answers, Visa, Smart Questions)</li>
+            <li>Kitchen Porter: 15 Qs (Safety Calls, Utensils, FIFO)</li>
+            <li>Housekeeping: 15 Qs (DND, Checkout/Stayover, Guests)</li>
+            <li>Cleaner & Work in Ireland: 15 Qs (4 Colours, Safety, Rota)</li>
+          </ul>
+          <button type="button" class="btn-primary" data-start-exam="WORK_ALL">Start Full Test (60 Qs)</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge badge-ok" style="align-self:flex-start;">QUICK INTERVIEW DRILL</span>
+          <h3>Pre-Interview Warm-Up (30 Qs)</h3>
+          <p>Fast 30-question mixed simulation: all 15 Interview questions + 15 mixed Kitchen, Housekeeping & Safety questions.</p>
+          <ul class="exam-breakdown-list">
+            <li>Job Interviews: 15 Qs</li>
+            <li>Mixed Hotel / KP / Cleaning: 15 Qs</li>
+          </ul>
+          <button type="button" class="btn-outline" data-start-exam="WORK_QUICK">Start Quick Drill (30 Qs)</button>
+        </div>
+      `;
+    } else if (ch.id === 'unit1') {
       grid.innerHTML = `
         <div class="exam-choice-card">
           <span class="badge badge-primary" style="align-self:flex-start;">FILE TEST 1A</span>
@@ -1534,6 +1607,19 @@
   function buildExamQuestions(version) {
     if (version === 'CUSTOM') {
       return shuffle(getActiveQuestions()).map(q => ({ ...q, examSection: q.categoryLabel || q.category || 'Unit Test' }));
+    }
+    if (version === 'WORK_ALL' || version === 'WORK_QUICK') {
+      const whQs = (window.WORK_HOTEL_DATA && window.WORK_HOTEL_DATA.questions) ? window.WORK_HOTEL_DATA.questions : [];
+      const secName = (cat) => cat === 'interview' ? 'Job Interviews'
+        : cat === 'kitchen' ? 'Kitchen Porter'
+        : cat === 'housekeeping' ? 'Housekeeping'
+        : 'Cleaner & Work in Ireland';
+      if (version === 'WORK_ALL') {
+        return whQs.map(q => ({ ...q, examSection: secName(q.category) }));
+      }
+      const intQs = shuffle(whQs.filter(q => q.category === 'interview'));
+      const restQs = shuffle(whQs.filter(q => q.category !== 'interview')).slice(0, 15);
+      return [...intQs, ...restQs].map(q => ({ ...q, examSection: secName(q.category) }));
     }
     if (version === '1A' || version === '1B' || version === 'BOOKLET' || version === 'SB_WB') {
       const u1Qs = (window.UNIT1_DATA && window.UNIT1_DATA.questions) ? window.UNIT1_DATA.questions : [];
@@ -1740,6 +1826,7 @@
         <h3>No reading articles in this unit yet</h3>
         <p style="font-size:13px;color:var(--fg-muted);margin:8px 0 16px;">Attach reading articles via a JSON pack in Materials & Uploads, or jump straight to a ready A2 Reading Lab:</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-outline btn-sm" data-rd-jump="work_hotel">Work & Jobs Reading</button>
           <button type="button" class="btn-outline btn-sm" data-rd-jump="unit1">Unit 1 Reading</button>
           <button type="button" class="btn-outline btn-sm" data-rd-jump="unit10">Unit 10 Reading</button>
         </div>
@@ -1899,7 +1986,17 @@
 
   function renderFlashcards() {
     const allCards = getActiveFlashcards();
-    const decks = isUnit1Active()
+    const decks = isWorkHotelActive()
+      ? [
+          { id: 'all', label: `All (${allCards.length})` },
+          { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` },
+          { id: 'interview', label: 'Interview' },
+          { id: 'kitchen', label: 'Kitchen Porter' },
+          { id: 'housekeeping', label: 'Housekeeping' },
+          { id: 'cleaning', label: 'Cleaner & Safety' },
+          { id: 'work_ireland', label: 'Work in Ireland' }
+        ]
+      : isUnit1Active()
       ? [
           { id: 'all', label: `All (${allCards.length})` },
           { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` },
@@ -2072,11 +2169,13 @@
       placeholder: `Write your ${ch.badge} practice text here (100–150 words)...`
     };
 
-    const w = (isUnit1Active() && window.UNIT1_DATA && window.UNIT1_DATA.writing)
-      ? { ...window.UNIT1_DATA.writing, placeholder: 'My name is ... At the moment, I am living in Ireland and...' }
-      : isUnit10Active()
-        ? defaultUnit10Writing
-        : genericA2Writing;
+    const w = (isWorkHotelActive() && window.WORK_HOTEL_DATA && window.WORK_HOTEL_DATA.writing)
+      ? { ...window.WORK_HOTEL_DATA.writing, placeholder: 'Good morning! Thank you for seeing me. My name is ...' }
+      : (isUnit1Active() && window.UNIT1_DATA && window.UNIT1_DATA.writing)
+        ? { ...window.UNIT1_DATA.writing, placeholder: 'My name is ... At the moment, I am living in Ireland and...' }
+        : isUnit10Active()
+          ? defaultUnit10Writing
+          : genericA2Writing;
 
     promptCard.innerHTML = `
       <span class="badge" style="margin-bottom:8px;">${escapeHtml(w.badge)}</span>
