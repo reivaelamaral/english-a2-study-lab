@@ -564,7 +564,7 @@
     document.getElementById('home-continue-title').textContent = ch.title;
     const activeCards = getActiveFlashcards();
     document.getElementById('home-continue-desc').textContent = ch.id === 'work_hotel'
-      ? `7 complete guides (Interview Masterclass, Kitchen Porter, Housekeeping, Cleaner & Ireland Work), ${activeQs.length} practice questions, 3 interview scripts, 2 hotel handbooks, and ${activeCards.length} flashcards.`
+      ? `Vocabulary-first A2 guide (learn each word with audio + short sentences), ${activeQs.length} quick vocab questions, 2 easy A2 readings, and ${activeCards.length} flashcards.`
       : ch.id === 'unit1'
       ? `Complete Unit 1 study guide (1A–1C + Practical English), ${activeQs.length} questions (Student’s Book, Workbook & File Tests 1A/1B), 3 Reading articles, and ${activeCards.length} flashcards.`
       : ch.id === 'unit10'
@@ -1015,6 +1015,28 @@
             }).join('')}
           </div>
         `;
+      } else if (sec.type === 'vocabGrid') {
+        content = `<div class="vocab-cards-grid">${sec.items.map((it, iIdx) => {
+          const uid = `vg-${mod.id}-${sIdx}-${iIdx}`;
+          const speakWord = it.audioWord || it.word;
+          const speakEx = (it.exEn || '').replace(/\*\*/g, '');
+          return `
+            <div class="vocab-word-card">
+              <div class="vocab-word-head">
+                <span class="vocab-word-main">${escapeHtml(it.word)}</span>
+                <button type="button" class="btn-audio-inline" data-speak="${escapeHtml(speakWord)}">Listen</button>
+              </div>
+              <div class="vocab-word-meaning">${escapeHtml(it.en)}</div>
+              ${it.exEn ? `
+                <div class="vocab-word-use">
+                  <span>${formatBold(it.exEn)}</span>
+                  <button type="button" class="btn-ghost btn-sm" style="height:26px;padding:0 8px;font-size:11px;flex-shrink:0;" data-speak="${escapeHtml(speakEx)}">▶</button>
+                </div>
+              ` : ''}
+              ${it.pt ? renderPtToggleBlock(`<strong>${escapeHtml(it.pt)}</strong>${it.exPt ? ` · <em>${escapeHtml(it.exPt)}</em>` : ''}`, uid, true) : ''}
+            </div>
+          `;
+        }).join('')}</div>`;
       } else if (sec.type === 'stressList') {
         content = `<div class="stress-demo-grid">${sec.words.map(w => {
           const full = w.syllables.join('');
