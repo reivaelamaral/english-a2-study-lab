@@ -108,6 +108,10 @@
     return getActiveChapter().id === 'unit1';
   }
 
+  function isUnit2Active() {
+    return getActiveChapter().id === 'unit2';
+  }
+
   function isWorkHotelActive() {
     return getActiveChapter().id === 'work_hotel';
   }
@@ -567,7 +571,9 @@
       ? `Vocabulary-first A2 guide (learn each word with audio + short sentences), ${activeQs.length} quick vocab questions, 2 easy A2 readings, and ${activeCards.length} flashcards.`
       : ch.id === 'unit1'
       ? `Complete Unit 1 study guide (1A–1C + Practical English), ${activeQs.length} questions (Student’s Book, Workbook & File Tests 1A/1B), 3 Reading articles, and ${activeCards.length} flashcards.`
-      : ch.id === 'unit10'
+      : ch.id === 'unit2'
+        ? `Visual Unit 2 guide (-ed sounds /t/ /d/ /ɪd/, in/on/at Pyramid & Connectors), ${activeQs.length} questions (File Test 2A + Focus Trainer + Book), 2 Readings, and ${activeCards.length} flashcards.`
+        : ch.id === 'unit10'
         ? `Complete Unit 10 study guide, ${activeQs.length} exam questions (File Tests 10A & 10B), Reading Lab, and ${activeCards.length} flashcards.`
         : `${activeQs.length} quiz questions, ${activeCards.length} flashcards, and ${(ch.rules || []).length} study rules.`;
 
@@ -715,6 +721,43 @@
             • <em>“Sorry, could you repeat that slowly, please?”</em><br>
             • <em>“I’m reliable, punctual, a fast learner, and available to start immediately.”</em><br>
             • <em>“Could you tell me the usual shift times and if I need black non-slip shoes?”</em>
+          </p>
+        </div>
+      `;
+      bindPtToggles(body);
+      return;
+    }
+    if (isUnit2Active()) {
+      body.innerHTML = `
+        <div class="cs-block">
+          <h2>The 3 Sounds of -ED (/ɪd/, /t/, /d/)</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>/ɪd/ (+1 syllable):</strong> ONLY after <strong>T</strong> or <strong>D</strong> → <em>wan-ted, nee-ded, star-ted, ren-ted, de-ci-ded</em>.<br>
+            • <strong>/t/ (throat STILL — no vibration):</strong> p, k, f, s, sh, ch → <em>worked, asked, booked, stopped, missed, watched</em>.<br>
+            • <strong>/d/ (throat VIBRATES):</strong> all vowels & b, g, l, m, n, r, v, z → <em>called, arrived, lived, played, stayed</em>.
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>IN / ON / AT Zoom Pyramid</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>IN (Big / Inside):</strong> years, months, seasons, morning/afternoon/evening · countries, cities, rooms, car.<br>
+            • <strong>ON (Medium / Surface):</strong> days, dates, Friday night · wall, table, balcony, floor · bus, train, plane, bike.<br>
+            • <strong>AT (Exact Point):</strong> clock times, <em>at night</em>, <em>at the weekend</em>, <em>at Christmas</em> · bus stop, airport, home, work, school.
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Connectors (2C): Cause/Result vs Contrast</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>because</strong> = reason (Why?) · <strong>so</strong> = result (What happened next?).<br>
+            • <strong>but</strong> = contrast (middle) · <strong>although</strong> = contrast (start or middle — NEVER use <em>although</em> + <em>but</em> together!).<br>
+            • Sequencers: <strong>Then / After that</strong> (NEVER just "After," alone!), <strong>Suddenly</strong>, <strong>The next day</strong>, <strong>When</strong>.
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Past Simple vs Past Continuous</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>Long background movie:</strong> <code>was / were + -ing</code> · <strong>Short interruption:</strong> <code>Past Simple</code>.<br>
+            • <strong>No "did" when Who/What is the subject:</strong> <em>What happened?</em> · <em>Who found them?</em>
           </p>
         </div>
       `;
@@ -1015,6 +1058,53 @@
             }).join('')}
           </div>
         `;
+      } else if (sec.type === 'pyramid') {
+        const fmtP = (s) => String(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        content = `
+          <div class="pyramid-stack">
+            ${sec.levels.map((lv, idx) => `
+              <div class="pyramid-tier tier-${idx}">
+                <div class="pyramid-tier-head">
+                  <span class="pyramid-word">${escapeHtml(lv.word)}</span>
+                  <span class="pyramid-scope">${escapeHtml(lv.scope)}</span>
+                </div>
+                <div class="pyramid-cols">
+                  ${lv.cols.map(col => `
+                    <div class="pyramid-col">
+                      <div class="pyramid-col-label">${escapeHtml(col.label)}</div>
+                      <div class="pyramid-col-body">${fmtP(col.text)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          ${sec.notePt ? renderPtToggleBlock(sec.notePt, `pyr-${mod.id}-${sIdx}`, false) : ''}
+        `;
+      } else if (sec.type === 'decisionTree') {
+        const fmtD = (s) => String(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        content = `
+          <div class="decision-grid">
+            ${sec.branches.map((br, idx) => `
+              <div class="decision-card tone-${br.tone || 'neutral'}">
+                <div class="decision-top">
+                  <span class="decision-tag">${escapeHtml(br.tag)}</span>
+                  <span class="decision-result">${escapeHtml(br.result)}</span>
+                </div>
+                <div class="decision-rule">${fmtD(br.ruleEn)}</div>
+                ${br.examples && br.examples.length ? `
+                  <div class="decision-examples">
+                    ${br.examples.map(ex => {
+                      const speak = ex.audio || ex.text.replace(/\*\*/g, '');
+                      return `<button type="button" class="decision-ex-chip" data-speak="${escapeHtml(speak)}">${fmtD(ex.text)} <span style="opacity:0.6;font-size:11px;">▶</span></button>`;
+                    }).join('')}
+                  </div>
+                ` : ''}
+                ${br.pt ? renderPtToggleBlock(br.pt, `dt-${mod.id}-${sIdx}-${idx}`, true) : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
       } else if (sec.type === 'vocabGrid') {
         content = `<div class="vocab-cards-grid">${sec.items.map((it, iIdx) => {
           const uid = `vg-${mod.id}-${sIdx}-${iIdx}`;
@@ -1051,6 +1141,8 @@
       movement: 'movement', phrasal: 'phrasal_order', passive: 'passive', countries: 'countries', pronunciation: 'pron_sound',
       u1_word_order: 'word_order', u1_present_simple: 'present_tenses', u1_present_cont: 'present_tenses',
       u1_people: 'personality', u1_clothes_preps: 'clothes', u1_practical: 'practical_english', u1_pron: 'pron_sound',
+      u2_ed_pron: 'ed_sounds', u2_in_on_at: 'in_on_at', u2_connectors: 'connectors',
+      u2_past_simple: 'past_tenses', u2_past_cont: 'past_tenses', u2_holidays: 'holidays_verbs',
       wh_interview: 'interview', wh_kitchen: 'kitchen', wh_housekeeping: 'housekeeping',
       wh_cleaning: 'cleaning', wh_ireland: 'cleaning', wh_scripts: 'interview', wh_pron: 'all'
     };
@@ -1096,6 +1188,9 @@
       : q.exam === '10B' ? 'File Test 10B'
       : q.exam === '1A' ? 'File Test 1A'
       : q.exam === '1B' ? 'File Test 1B'
+      : q.exam === '2A' ? 'File Test 2A'
+      : q.exam === 'FOCUS' ? 'Focus Trainer'
+      : q.exam === 'SB_BK' ? 'Book & Booklet'
       : q.exam === 'BOOKLET' ? 'Test Booklet'
       : q.exam === 'SB_WB' ? 'Student’s Book & WB'
       : q.exam === 'WORK' ? 'Work & Hotel'
@@ -1573,6 +1668,42 @@
           <button type="button" class="btn-outline" data-start-exam="BOOKLET">Start Booklet Exam</button>
         </div>
       `;
+    } else if (ch.id === 'unit2') {
+      grid.innerHTML = `
+        <div class="exam-choice-card">
+          <span class="badge badge-primary" style="align-self:flex-start;">FILE TEST 2A (OFFICIAL PDF)</span>
+          <h3>Official File Test 2A (50 pts)</h3>
+          <p>All 50 exact questions from your File Test 2A PDF (Grammar, Vocabulary & Pronunciation).</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar: 20 pts (Past Simple/Cont, Lucy & Jean, so/because/but/although)</li>
+            <li>Vocabulary: 20 pts (Verb phrases, Holidays, at/in/on)</li>
+            <li>Pronunciation: 10 pts (Past sounds & Word stress)</li>
+          </ul>
+          <button type="button" class="btn-primary" data-start-exam="2A">Start File Test 2A</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge badge-ok" style="align-self:flex-start;">SPECIAL FOCUS TRAINER</span>
+          <h3>-ed Sounds, in/on/at & Connectors (45 Qs)</h3>
+          <p>Intensive 45-question drill focused 100% on the 3 trickiest Unit 2 topics with instant explanations.</p>
+          <ul class="exam-breakdown-list">
+            <li>-ed Pronunciation (/ɪd/, /t/, /d/ with audio): 15 Qs</li>
+            <li>Prepositions (in / on / at — Time & Place): 15 Qs</li>
+            <li>Connectors & Sequencers (because/so/but/although): 15 Qs</li>
+          </ul>
+          <button type="button" class="btn-outline" data-start-exam="U2_FOCUS">Start Focus Trainer (45 Qs)</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge" style="align-self:flex-start;">STUDENT’S BOOK & BOOKLET</span>
+          <h3>Extended Coursebook Pack (50 Qs)</h3>
+          <p>50 extra exercises from Student’s Book Grammar/Vocab Bank 2A–2C and NEF Test Booklet.</p>
+          <ul class="exam-breakdown-list">
+            <li>Past Simple & Continuous: 20 Qs</li>
+            <li>Holidays, in/on/at & Verbs + Prepositions: 25 Qs</li>
+            <li>Extra Word Stress: 5 Qs</li>
+          </ul>
+          <button type="button" class="btn-outline" data-start-exam="U2_SBBK">Start Book Pack (50 Qs)</button>
+        </div>
+      `;
     } else if (ch.id === 'unit10') {
       grid.innerHTML = `
         <div class="exam-choice-card">
@@ -1642,6 +1773,33 @@
       const intQs = shuffle(whQs.filter(q => q.category === 'interview'));
       const restQs = shuffle(whQs.filter(q => q.category !== 'interview')).slice(0, 15);
       return [...intQs, ...restQs].map(q => ({ ...q, examSection: secName(q.category) }));
+    }
+    if (version === '2A' || version === 'U2_FOCUS' || version === 'U2_SBBK') {
+      const u2Qs = (window.UNIT2_DATA && window.UNIT2_DATA.questions) ? window.UNIT2_DATA.questions : [];
+      const u2Cat = (cat, ex) => u2Qs.filter(q => q.category === cat && q.exam === ex);
+      if (version === '2A') {
+        return [
+          ...u2Cat('past_tenses', '2A').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u2Cat('connectors', '2A').map(q => ({ ...q, examSection: 'Grammar' })),
+          ...u2Cat('holidays_verbs', '2A').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u2Cat('in_on_at', '2A').map(q => ({ ...q, examSection: 'Vocabulary' })),
+          ...u2Cat('ed_sounds', '2A').map(q => ({ ...q, examSection: 'Pronunciation' })),
+          ...u2Cat('pron_stress', '2A').map(q => ({ ...q, examSection: 'Pronunciation' }))
+        ];
+      }
+      if (version === 'U2_FOCUS') {
+        return [
+          ...u2Cat('ed_sounds', 'FOCUS').map(q => ({ ...q, examSection: '-ed Sounds (/ɪd/ /t/ /d/)' })),
+          ...u2Cat('in_on_at', 'FOCUS').map(q => ({ ...q, examSection: 'in / on / at' })),
+          ...u2Cat('connectors', 'FOCUS').map(q => ({ ...q, examSection: 'Connectors & Sequencers' }))
+        ];
+      }
+      return [
+        ...u2Cat('past_tenses', 'SB_BK').map(q => ({ ...q, examSection: 'Past Simple & Continuous' })),
+        ...u2Cat('holidays_verbs', 'SB_BK').map(q => ({ ...q, examSection: 'Holidays & Verbs' })),
+        ...u2Cat('in_on_at', 'SB_BK').map(q => ({ ...q, examSection: 'Prepositions' })),
+        ...u2Cat('pron_stress', 'SB_BK').map(q => ({ ...q, examSection: 'Pronunciation' }))
+      ];
     }
     if (version === '1A' || version === '1B' || version === 'BOOKLET' || version === 'SB_WB') {
       const u1Qs = (window.UNIT1_DATA && window.UNIT1_DATA.questions) ? window.UNIT1_DATA.questions : [];
@@ -1850,6 +2008,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-outline btn-sm" data-rd-jump="work_hotel">Work & Jobs Reading</button>
           <button type="button" class="btn-outline btn-sm" data-rd-jump="unit1">Unit 1 Reading</button>
+          <button type="button" class="btn-outline btn-sm" data-rd-jump="unit2">Unit 2 Reading</button>
           <button type="button" class="btn-outline btn-sm" data-rd-jump="unit10">Unit 10 Reading</button>
         </div>
       `;
@@ -2030,6 +2189,16 @@
           { id: 'practical', label: 'Practical English' },
           { id: 'grammar', label: 'Grammar' }
         ]
+      : isUnit2Active()
+        ? [
+            { id: 'all', label: `All (${allCards.length})` },
+            { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` },
+            { id: 'ed_sounds', label: '-ed Sounds' },
+            { id: 'prepositions', label: 'in / on / at' },
+            { id: 'connectors', label: 'Connectors' },
+            { id: 'holidays', label: 'Holidays' },
+            { id: 'past_verbs', label: 'Past Verbs' }
+          ]
       : isUnit10Active()
         ? [
             { id: 'all', label: `All (${allCards.length})` },
@@ -2195,9 +2364,11 @@
       ? { ...window.WORK_HOTEL_DATA.writing, placeholder: 'Good morning! Thank you for seeing me. My name is ...' }
       : (isUnit1Active() && window.UNIT1_DATA && window.UNIT1_DATA.writing)
         ? { ...window.UNIT1_DATA.writing, placeholder: 'My name is ... At the moment, I am living in Ireland and...' }
-        : isUnit10Active()
-          ? defaultUnit10Writing
-          : genericA2Writing;
+        : (isUnit2Active() && window.UNIT2_DATA && window.UNIT2_DATA.writing)
+          ? { ...window.UNIT2_DATA.writing, placeholder: 'I travelled to ... Last summer, I went on holiday with...' }
+          : isUnit10Active()
+            ? defaultUnit10Writing
+            : genericA2Writing;
 
     promptCard.innerHTML = `
       <span class="badge" style="margin-bottom:8px;">${escapeHtml(w.badge)}</span>

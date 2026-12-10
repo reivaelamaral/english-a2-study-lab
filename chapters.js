@@ -38,8 +38,14 @@ window.CHAPTER_MANAGER = (function () {
       id: 'unit2',
       num: 2,
       badge: 'Unit 2',
-      title: 'Unit 2 — Past Simple, Past Continuous & Connectors',
-      subtitle: 'CEFR A2 · Holidays, Prepositions of Time/Place & Verb Phrases'
+      title: 'Unit 2 — Past Tenses, in/on/at, Connectors & -ed Sounds',
+      subtitle: 'CEFR A2 · File Test 2A, -ed (/t/ /d/ /ɪd/), in/on/at Pyramid & Connectors',
+      hasBuiltinContent: () => Boolean(window.UNIT2_DATA),
+      getGuide: () => (window.UNIT2_DATA ? window.UNIT2_DATA.guide : null),
+      getQuestions: () => (window.UNIT2_DATA ? window.UNIT2_DATA.questions || [] : []),
+      getReadings: () => (window.UNIT2_DATA ? window.UNIT2_DATA.readings || [] : []),
+      getFlashcards: () => (window.UNIT2_DATA ? window.UNIT2_DATA.flashcards || [] : []),
+      getWriting: () => (window.UNIT2_DATA ? window.UNIT2_DATA.writing || null : null)
     },
     {
       id: 'unit3',
@@ -263,6 +269,9 @@ window.CHAPTER_MANAGER = (function () {
     if (!window.UNIT10_DICTIONARY || !window.UNIT10_DICTIONARY.addEntries) return;
     if (window.UNIT1_DATA && window.UNIT1_DATA.dictionary) {
       window.UNIT10_DICTIONARY.addEntries(window.UNIT1_DATA.dictionary);
+    }
+    if (window.UNIT2_DATA && window.UNIT2_DATA.dictionary) {
+      window.UNIT10_DICTIONARY.addEntries(window.UNIT2_DATA.dictionary);
     }
     if (window.WORK_HOTEL_DATA && window.WORK_HOTEL_DATA.dictionary) {
       window.UNIT10_DICTIONARY.addEntries(window.WORK_HOTEL_DATA.dictionary);

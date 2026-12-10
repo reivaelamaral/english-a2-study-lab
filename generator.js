@@ -1012,10 +1012,80 @@ window.UNIT10_GENERATOR = (function () {
   }
 
   // =========================================================================
+  // 8. UNIT 2 PROCEDURAL GENERATORS (-ed Sounds /t/ /d/ /ɪd/, in/on/at, Connectors)
+  // =========================================================================
+  const U2_ED_BANK = [
+    { verb: 'wanted', base: 'want', sound: '/ɪd/ (extra syllable)', whyEn: 'Ends in T → /ɪd/ (+1 syllable: wan-ted).', whyPt: 'Termina em T → ganha sílaba extra /ɪd/!' },
+    { verb: 'needed', base: 'need', sound: '/ɪd/ (extra syllable)', whyEn: 'Ends in D → /ɪd/ (+1 syllable: nee-ded).', whyPt: 'Termina em D → ganha sílaba extra /ɪd/!' },
+    { verb: 'started', base: 'start', sound: '/ɪd/ (extra syllable)', whyEn: 'Ends in T → /ɪd/ (+1 syllable: star-ted).', whyPt: 'Termina em T → ganha sílaba extra /ɪd/!' },
+    { verb: 'rented', base: 'rent', sound: '/ɪd/ (extra syllable)', whyEn: 'Ends in T → /ɪd/ (+1 syllable: ren-ted).', whyPt: 'Termina em T → ganha sílaba extra /ɪd/!' },
+    { verb: 'decided', base: 'decide', sound: '/ɪd/ (extra syllable)', whyEn: 'Ends in D sound → /ɪd/ (+1 syllable: de-ci-ded).', whyPt: 'Termina em som de D → ganha sílaba extra /ɪd/!' },
+    { verb: 'invited', base: 'invite', sound: '/ɪd/ (extra syllable)', whyEn: 'Ends in T sound → /ɪd/ (+1 syllable: in-vi-ted).', whyPt: 'Termina em som de T → ganha sílaba extra /ɪd/!' },
+    { verb: 'worked', base: 'work', sound: '/t/ (no extra syllable)', whyEn: 'Ends in voiceless /k/ (throat still) → /t/!', whyPt: 'Som /k/ não vibra a garganta → /t/ seco!' },
+    { verb: 'asked', base: 'ask', sound: '/t/ (no extra syllable)', whyEn: 'Ends in voiceless /k/ (throat still) → /t/!', whyPt: 'Som /k/ não vibra a garganta → /t/ seco!' },
+    { verb: 'booked', base: 'book', sound: '/t/ (no extra syllable)', whyEn: 'Ends in voiceless /k/ (throat still) → /t/!', whyPt: 'Som /k/ não vibra a garganta → /t/ seco!' },
+    { verb: 'stopped', base: 'stop', sound: '/t/ (no extra syllable)', whyEn: 'Ends in voiceless /p/ (throat still) → /t/!', whyPt: 'Som /p/ não vibra a garganta → /t/ seco!' },
+    { verb: 'watched', base: 'watch', sound: '/t/ (no extra syllable)', whyEn: 'Ends in voiceless /tʃ/ (throat still) → /t/!', whyPt: 'Som "ch" não vibra a garganta → /t/ seco!' },
+    { verb: 'missed', base: 'miss', sound: '/t/ (no extra syllable)', whyEn: 'Ends in voiceless /s/ (throat still) → /t/!', whyPt: 'Som /s/ não vibra a garganta → /t/ seco!' },
+    { verb: 'called', base: 'call', sound: '/d/ (no extra syllable)', whyEn: 'Ends in voiced /l/ (throat vibrates!) → /d/.', whyPt: 'Som /l/ vibra a garganta → /d/ suave!' },
+    { verb: 'arrived', base: 'arrive', sound: '/d/ (no extra syllable)', whyEn: 'Ends in voiced /v/ (throat vibrates!) → /d/.', whyPt: 'Som /v/ vibra a garganta → /d/ suave!' },
+    { verb: 'lived', base: 'live', sound: '/d/ (no extra syllable)', whyEn: 'Ends in voiced /v/ (throat vibrates!) → /d/.', whyPt: 'Som /v/ vibra a garganta → /d/ suave!' },
+    { verb: 'played', base: 'play', sound: '/d/ (no extra syllable)', whyEn: 'Ends in vowel sound (throat vibrates!) → /d/.', whyPt: 'Termina em vogal (vibra!) → /d/ suave!' },
+    { verb: 'phoned', base: 'phone', sound: '/d/ (no extra syllable)', whyEn: 'Ends in voiced /n/ (throat vibrates!) → /d/.', whyPt: 'Som /n/ vibra a garganta → /d/ suave!' },
+    { verb: 'stayed', base: 'stay', sound: '/d/ (no extra syllable)', whyEn: 'Ends in vowel sound (throat vibrates!) → /d/.', whyPt: 'Termina em vogal (vibra!) → /d/ suave!' }
+  ];
+
+  const U2_PREP_SCENES = [
+    { prompt: 'My flight arrives _____ Dublin Airport _____ 7.30 p.m.', answer: 'at ... at', wrong: ['in ... on', 'to ... at', 'on ... at'], explainEn: 'Exact point (<em>at the airport</em>) + exact clock time (<em>at 7.30</em>)!', explainPt: 'Ponto exato (aeroporto = <strong>at</strong>) + hora exata (<strong>at</strong> 7.30)!' },
+    { prompt: 'We went to Galway _____ May, and we stayed _____ a lovely hostel.', answer: 'in ... in', wrong: ['on ... at', 'at ... in', 'in ... on'], explainEn: 'Months take <strong>in</strong> (<em>in May</em>) + inside a building takes <strong>in</strong>.', explainPt: 'Meses = <strong>in</strong>; dentro de um hostel/hotel = <strong>in</strong>.' },
+    { prompt: 'There were no empty seats _____ the bus _____ Monday morning.', answer: 'on ... on', wrong: ['in ... in', 'at ... on', 'on ... in'], explainEn: 'Public transport (<em>on the bus</em>) + day + part of day (<em>on Monday morning</em>)!', explainPt: 'Transporte público = <strong>on</strong>; dia + manhã = <strong>on</strong>!' },
+    { prompt: 'I love drinking coffee _____ the balcony _____ the weekend.', answer: 'on ... at', wrong: ['in ... in', 'at ... on', 'on ... in'], explainEn: 'Open surface (<em>on the balcony</em>) + British/Irish rule (<em>at the weekend</em>)!', explainPt: 'Superfície (sacada = <strong>on</strong>) + <strong>at the weekend</strong>!' },
+    { prompt: 'She was born _____ Brazil _____ 1997.', answer: 'in ... in', wrong: ['at ... on', 'on ... in', 'in ... at'], explainEn: 'Countries and years both take <strong>in</strong>!', explainPt: 'Países e anos usam sempre <strong>in</strong>!' },
+    { prompt: 'It’s very quiet here _____ night, but busy _____ the morning.', answer: 'at ... in', wrong: ['in ... at', 'on ... in', 'at ... on'], explainEn: 'Classic pair: <strong>at night</strong> vs <strong>in the morning</strong>!', explainPt: 'Par clássico: <strong>at night</strong> vs <strong>in the morning</strong>!' }
+  ];
+
+  const U2_CONN_SCENES = [
+    { prompt: '_____ it was raining heavily, we walked around the city.', answer: 'Although', wrong: ['But', 'So', 'Because'], explainEn: 'Contrast at the START of the sentence → ALWAYS <strong>Although</strong>!', explainPt: 'Contraste no começo → <strong>Although</strong>!' },
+    { prompt: 'I missed the last bus, _____ I had to take a taxi home.', answer: 'so', wrong: ['because', 'but', 'although'], explainEn: 'Taking a taxi is the <strong>RESULT</strong> → <strong>so</strong>!', explainPt: 'Pegar táxi é o <strong>RESULTADO</strong> → <strong>so</strong>!' },
+    { prompt: 'We couldn’t swim in the sea _____ the water was freezing!', answer: 'because', wrong: ['so', 'but', 'although'], explainEn: 'Freezing water is the <strong>REASON</strong> → <strong>because</strong>!', explainPt: 'Água gelada é o <strong>MOTIVO</strong> → <strong>because</strong>!' },
+    { prompt: 'The hostel was cheap and clean, _____ it was very noisy at night.', answer: 'but', wrong: ['so', 'because', 'then'], explainEn: 'Contrast in the MIDDLE → <strong>but</strong>!', explainPt: 'Contraste no meio (barato e limpo, MAS barulhento) → <strong>but</strong>!' },
+    { prompt: 'She finished work at 6.00. _____, she met her friends for dinner.', answer: 'After that', wrong: ['After', 'Although', 'Because'], explainEn: 'Use <strong>After that</strong> or <strong>Then</strong> (NEVER just "After," alone!).', explainPt: 'Use sempre <strong>After that,</strong> ou <strong>Then,</strong> (nunca "After," sozinho!).' }
+  ];
+
+  function generateUnit2() {
+    const r = Math.random();
+    if (r < 0.42) {
+      const item = pick(U2_ED_BANK);
+      const allSounds = ['/ɪd/ (extra syllable)', '/t/ (no extra syllable)', '/d/ (no extra syllable)', '/s/ (snake)'];
+      return {
+        key: `u2g_ed_${item.verb}`,
+        ruleTag: 'u2_ed',
+        category: 'ed_sounds',
+        exam: 'GENERATED',
+        type: 'sound',
+        prompt: `How is the <strong>-ed</strong> pronounced in <strong>${item.verb}</strong>?`,
+        referenceWord: item.verb,
+        phoneme: '/ɪd/ · /t/ · /d/?',
+        options: unique4(item.sound, allSounds),
+        answer: item.sound,
+        explainEn: `Base verb <em>${item.base}</em>: ${item.whyEn}`,
+        explainPt: item.whyPt
+      };
+    } else if (r < 0.72) {
+      const s = pick(U2_PREP_SCENES);
+      return { key: `u2g_pr_${s.prompt.slice(0, 20)}`, ruleTag: 'u2_prep', category: 'in_on_at', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    } else {
+      const s = pick(U2_CONN_SCENES);
+      return { key: `u2g_cn_${s.prompt.slice(0, 20)}`, ruleTag: 'u2_conn', category: 'connectors', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    }
+  }
+
+  // =========================================================================
   // PUBLIC API: generateNext(enabledTopics, options)
   // =========================================================================
   const GENERATOR_MAP = {
     unit1: () => generateUnit1(),
+    unit2: () => generateUnit2(),
     movement: () => generateMovement(),
     phrasal: () => generatePhrasal(),
     passive: (mcqOnly) => generatePassive(mcqOnly),
@@ -1055,7 +1125,8 @@ window.UNIT10_GENERATOR = (function () {
   return {
     generateNext,
     TOPICS: [
-      { id: 'unit1', icon: '📘', label: 'Unit 1 (Present, Relatives & Vocab)' },
+      { id: 'unit1', icon: '📘', label: 'Unit 1 (Present & Vocab)' },
+      { id: 'unit2', icon: '🧭', label: 'Unit 2 (-ed, in/on/at & Connectors)' },
       { id: 'movement', icon: '🏃', label: 'Movement (U10)' },
       { id: 'phrasal', icon: '🧩', label: 'Phrasal Verbs (U10)' },
       { id: 'passive', icon: '🔦', label: 'Passive Voice (U10)' },
