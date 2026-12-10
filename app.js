@@ -141,17 +141,147 @@
   }
 
   // ==================== HELPERS ====================
+  // Mobile-safe Speech Engine (fixes iOS Safari / Android Chrome / PWA silent TTS bugs)
+  let cachedVoices = [];
+  let activeUtterance = null;
+  let speechQueue = [];
+  let speechTimer = null;
+  const fallbackAudio = typeof Audio !== 'undefined' ? new Audio() : null;
+
+  function loadSpeechVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    const list = window.speechSynthesis.getVoices();
+    if (list && list.length > 0) cachedVoices = list;
+    return cachedVoices;
+  }
+
+  if ('speechSynthesis' in window) {
+    loadSpeechVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', loadSpeechVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = loadSpeechVoices;
+    }
+  }
+
+  function pickBestEnglishVoice() {
+    const voices = loadSpeechVoices();
+    if (!voices.length) return null;
+    const enVoices = voices.filter(v => /^en([-_]|$)/i.test(v.lang));
+    if (!enVoices.length) return null;
+    // Prefer local/native device voices first (most reliable on iOS & Android)
+    const pickFrom = (arr) =>
+      arr.find(v => /en[-_]IE/i.test(v.lang)) ||
+      arr.find(v => /en[-_]GB/i.test(v.lang)) ||
+      arr.find(v => /en[-_]US/i.test(v.lang)) ||
+      arr[0];
+    const localEn = enVoices.filter(v => v.localService);
+    return pickFrom(localEn.length ? localEn : enVoices);
+  }
+
+  function splitForMobileSpeech(text) {
+    const clean = String(text || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\*\*|\[\[|\]\]/g, '')
+      .replace(/[•·]/g, ', ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!clean) return [];
+    if (clean.length <= 160) return [clean];
+    const parts = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+    const chunks = [];
+    let buf = '';
+    for (const p of parts) {
+      const s = p.trim();
+      if (!s) continue;
+      if ((buf + ' ' + s).trim().length <= 160) {
+        buf = (buf + ' ' + s).trim();
+      } else {
+        if (buf) chunks.push(buf);
+        buf = s.slice(0, 180);
+      }
+    }
+    if (buf) chunks.push(buf);
+    return chunks;
+  }
+
+  function playFallbackTts(text) {
+    if (!fallbackAudio || !navigator.onLine) return;
+    try {
+      const snippet = String(text || '').slice(0, 180).trim();
+      if (!snippet) return;
+      fallbackAudio.pause();
+      fallbackAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(snippet)}`;
+      fallbackAudio.playbackRate = audioSlow ? 0.78 : 1.0;
+      fallbackAudio.play().catch(() => {});
+    } catch {}
+  }
+
+  function speakNextChunk() {
+    if (!speechQueue.length || !('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    const chunk = speechQueue.shift();
+    const utter = new SpeechSynthesisUtterance(chunk);
+    const voice = pickBestEnglishVoice();
+    if (voice) {
+      utter.voice = voice;
+      utter.lang = voice.lang;
+    } else {
+      // Universal fallback installed on 100% of iOS & Android devices
+      utter.lang = 'en-GB';
+    }
+    utter.rate = audioSlow ? 0.74 : 0.96;
+    utter.pitch = 1.0;
+    utter.volume = 1.0;
+
+    // Keep strong reference so Chrome Android / iOS Safari never GC mid-speech
+    activeUtterance = utter;
+
+    let started = false;
+    utter.onstart = () => { started = true; };
+    utter.onend = () => {
+      if (speechQueue.length) speakNextChunk();
+      else activeUtterance = null;
+    };
+    utter.onerror = () => {
+      speechQueue = [];
+      activeUtterance = null;
+      if (!started) playFallbackTts(chunk);
+    };
+
+    try {
+      if (synth.paused) synth.resume();
+      synth.speak(utter);
+    } catch {
+      playFallbackTts(chunk);
+    }
+  }
+
   function speakEnglish(text) {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const clean = String(text).replace(/<[^>]+>/g, '').replace(/\*\*|\[\[|\]\]/g, '');
-    const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = 'en-IE';
-    utter.rate = audioSlow ? 0.72 : 0.96;
-    const voices = window.speechSynthesis.getVoices();
-    const voice = voices.find(v => /en[-_]IE/i.test(v.lang)) || voices.find(v => /en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-    if (voice) { utter.voice = voice; utter.lang = voice.lang; }
-    window.speechSynthesis.speak(utter);
+    const chunks = splitForMobileSpeech(text);
+    if (!chunks.length) return;
+
+    if (!('speechSynthesis' in window)) {
+      playFallbackTts(chunks[0]);
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    clearTimeout(speechTimer);
+    speechQueue = chunks;
+
+    // Crucial mobile fix: ONLY cancel if actually speaking/pending,
+    // and delay speak() slightly after cancel() so iOS Safari / Android Chrome don't drop it!
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+      speechTimer = setTimeout(() => {
+        if (synth.paused) synth.resume();
+        speakNextChunk();
+      }, 60);
+    } else {
+      if (synth.paused) synth.resume();
+      speakNextChunk();
+    }
   }
 
   function normalizeText(str) {
