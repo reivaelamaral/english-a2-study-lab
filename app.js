@@ -141,21 +141,35 @@
   }
 
   // ==================== HELPERS ====================
-  // Mobile-safe Speech Engine (fixes iOS Safari / Android Chrome / PWA silent TTS bugs)
+  // Mobile-first Audio Engine: plays real MP3 via HTML5 <audio> (works on iPhone even on silent switch,
+  // Android Chrome, PWA & in-app browsers) with automatic offline fallback to Web Speech API.
   let cachedVoices = [];
   let activeUtterance = null;
   let speechQueue = [];
+  let audioQueue = [];
   let speechTimer = null;
-  const fallbackAudio = typeof Audio !== 'undefined' ? new Audio() : null;
+  let audioSessionId = 0;
+
+  function getTtsPlayer() {
+    if (typeof document !== 'undefined') {
+      const el = document.getElementById('tts-audio-player');
+      if (el) return el;
+    }
+    if (!getTtsPlayer._fallback && typeof Audio !== 'undefined') {
+      getTtsPlayer._fallback = new Audio();
+      getTtsPlayer._fallback.playsInline = true;
+    }
+    return getTtsPlayer._fallback || null;
+  }
 
   function loadSpeechVoices() {
-    if (!('speechSynthesis' in window)) return [];
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
     const list = window.speechSynthesis.getVoices();
     if (list && list.length > 0) cachedVoices = list;
     return cachedVoices;
   }
 
-  if ('speechSynthesis' in window) {
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     loadSpeechVoices();
     if (typeof window.speechSynthesis.addEventListener === 'function') {
       window.speechSynthesis.addEventListener('voiceschanged', loadSpeechVoices);
@@ -169,7 +183,6 @@
     if (!voices.length) return null;
     const enVoices = voices.filter(v => /^en([-_]|$)/i.test(v.lang));
     if (!enVoices.length) return null;
-    // Prefer local/native device voices first (most reliable on iOS & Android)
     const pickFrom = (arr) =>
       arr.find(v => /en[-_]IE/i.test(v.lang)) ||
       arr.find(v => /en[-_]GB/i.test(v.lang)) ||
@@ -179,46 +192,90 @@
     return pickFrom(localEn.length ? localEn : enVoices);
   }
 
+  function splitLongSegment(segment, maxLen) {
+    if (segment.length <= maxLen) return [segment];
+    const words = segment.split(' ');
+    const out = [];
+    let cur = '';
+    for (const w of words) {
+      if (!w) continue;
+      if (!cur) {
+        cur = w;
+      } else if (cur.length + 1 + w.length <= maxLen) {
+        cur += ' ' + w;
+      } else {
+        out.push(cur);
+        cur = w;
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
   function splitForMobileSpeech(text) {
     const clean = String(text || '')
       .replace(/<[^>]+>/g, ' ')
       .replace(/\*\*|\[\[|\]\]/g, '')
-      .replace(/[•·]/g, ', ')
+      .replace(/_{2,}/g, ' blank ')
+      .replace(/[•·→]/g, ', ')
       .replace(/\s+/g, ' ')
       .trim();
     if (!clean) return [];
-    if (clean.length <= 160) return [clean];
+    const MAX_LEN = 155;
+    if (clean.length <= MAX_LEN) return [clean];
     const parts = clean.match(/[^.!?]+[.!?]*/g) || [clean];
     const chunks = [];
     let buf = '';
     for (const p of parts) {
       const s = p.trim();
       if (!s) continue;
-      if ((buf + ' ' + s).trim().length <= 160) {
-        buf = (buf + ' ' + s).trim();
+      if ((buf ? buf + ' ' + s : s).length <= MAX_LEN) {
+        buf = buf ? buf + ' ' + s : s;
       } else {
-        if (buf) chunks.push(buf);
-        buf = s.slice(0, 180);
+        if (buf) {
+          chunks.push(buf);
+          buf = '';
+        }
+        if (s.length <= MAX_LEN) {
+          buf = s;
+        } else {
+          const splitParts = splitLongSegment(s, MAX_LEN);
+          chunks.push(...splitParts.slice(0, -1));
+          buf = splitParts[splitParts.length - 1];
+        }
       }
     }
     if (buf) chunks.push(buf);
     return chunks;
   }
 
-  function playFallbackTts(text) {
-    if (!fallbackAudio || !navigator.onLine) return;
-    try {
-      const snippet = String(text || '').slice(0, 180).trim();
-      if (!snippet) return;
-      fallbackAudio.pause();
-      fallbackAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(snippet)}`;
-      fallbackAudio.playbackRate = audioSlow ? 0.78 : 1.0;
-      fallbackAudio.play().catch(() => {});
-    } catch {}
+  function buildTtsMp3Url(chunk, lang) {
+    return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${lang}&q=${encodeURIComponent(chunk)}`;
   }
 
-  function speakNextChunk() {
-    if (!speechQueue.length || !('speechSynthesis' in window)) return;
+  function stopAllAudio() {
+    clearTimeout(speechTimer);
+    audioQueue = [];
+    speechQueue = [];
+    activeUtterance = null;
+    const player = getTtsPlayer();
+    if (player) {
+      player.onended = null;
+      player.onerror = null;
+      player.onloadedmetadata = null;
+      try { player.pause(); } catch {}
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) {
+        try { synth.cancel(); } catch {}
+      }
+    }
+  }
+
+  function speakNextNativeChunk(sessionId) {
+    if (sessionId !== audioSessionId || !speechQueue.length) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     const synth = window.speechSynthesis;
     const chunk = speechQueue.shift();
     const utter = new SpeechSynthesisUtterance(chunk);
@@ -227,33 +284,111 @@
       utter.voice = voice;
       utter.lang = voice.lang;
     } else {
-      // Universal fallback installed on 100% of iOS & Android devices
       utter.lang = 'en-GB';
     }
     utter.rate = audioSlow ? 0.74 : 0.96;
     utter.pitch = 1.0;
     utter.volume = 1.0;
 
-    // Keep strong reference so Chrome Android / iOS Safari never GC mid-speech
+    // Keep strong reference so mobile browsers never GC mid-speech
     activeUtterance = utter;
 
-    let started = false;
-    utter.onstart = () => { started = true; };
     utter.onend = () => {
-      if (speechQueue.length) speakNextChunk();
+      if (sessionId !== audioSessionId) return;
+      if (speechQueue.length) speakNextNativeChunk(sessionId);
       else activeUtterance = null;
     };
     utter.onerror = () => {
+      if (sessionId !== audioSessionId) return;
       speechQueue = [];
       activeUtterance = null;
-      if (!started) playFallbackTts(chunk);
     };
 
     try {
       if (synth.paused) synth.resume();
       synth.speak(utter);
+    } catch {}
+  }
+
+  function speakWithNativeTts(chunks, sessionId) {
+    if (sessionId !== audioSessionId || !chunks.length) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    speechQueue = chunks.slice();
+    if (synth.speaking || synth.pending) {
+      try { synth.cancel(); } catch {}
+      speechTimer = setTimeout(() => {
+        if (sessionId !== audioSessionId) return;
+        if (synth.paused) synth.resume();
+        speakNextNativeChunk(sessionId);
+      }, 60);
+    } else {
+      if (synth.paused) synth.resume();
+      speakNextNativeChunk(sessionId);
+    }
+  }
+
+  function playNextMp3Chunk(sessionId, lang = 'en-IE') {
+    if (sessionId !== audioSessionId || !audioQueue.length) return;
+    const player = getTtsPlayer();
+    if (!player) {
+      speakWithNativeTts(audioQueue.slice(), sessionId);
+      audioQueue = [];
+      return;
+    }
+
+    const chunk = audioQueue.shift();
+    const url = buildTtsMp3Url(chunk, lang);
+    const rate = audioSlow ? 0.78 : 1.0;
+    let handledFailure = false;
+
+    const handleFailure = () => {
+      if (handledFailure || sessionId !== audioSessionId) return;
+      handledFailure = true;
+      player.onended = null;
+      player.onerror = null;
+      player.onloadedmetadata = null;
+      if (lang === 'en-IE') {
+        audioQueue.unshift(chunk);
+        playNextMp3Chunk(sessionId, 'en-GB');
+      } else {
+        const remaining = [chunk, ...audioQueue];
+        audioQueue = [];
+        speakWithNativeTts(remaining, sessionId);
+      }
+    };
+
+    player.onended = () => {
+      if (sessionId !== audioSessionId) return;
+      if (audioQueue.length) {
+        playNextMp3Chunk(sessionId, lang);
+      }
+    };
+    player.onerror = handleFailure;
+    player.onloadedmetadata = () => {
+      if (sessionId !== audioSessionId) return;
+      try { player.playbackRate = audioSlow ? 0.78 : 1.0; } catch {}
+    };
+
+    try {
+      player.defaultPlaybackRate = rate;
+      player.playbackRate = rate;
+      if (player.src === url) {
+        player.currentTime = 0;
+      } else {
+        player.src = url;
+      }
+      // Must be called synchronously inside the user's click gesture on mobile!
+      const p = player.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch((err) => {
+          if (sessionId !== audioSessionId) return;
+          if (err && err.name === 'AbortError') return;
+          handleFailure();
+        });
+      }
     } catch {
-      playFallbackTts(chunk);
+      handleFailure();
     }
   }
 
@@ -261,26 +396,18 @@
     const chunks = splitForMobileSpeech(text);
     if (!chunks.length) return;
 
-    if (!('speechSynthesis' in window)) {
-      playFallbackTts(chunks[0]);
-      return;
-    }
+    audioSessionId += 1;
+    const sessionId = audioSessionId;
+    stopAllAudio();
 
-    const synth = window.speechSynthesis;
-    clearTimeout(speechTimer);
-    speechQueue = chunks;
+    const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+    const player = getTtsPlayer();
 
-    // Crucial mobile fix: ONLY cancel if actually speaking/pending,
-    // and delay speak() slightly after cancel() so iOS Safari / Android Chrome don't drop it!
-    if (synth.speaking || synth.pending) {
-      synth.cancel();
-      speechTimer = setTimeout(() => {
-        if (synth.paused) synth.resume();
-        speakNextChunk();
-      }, 60);
+    if (isOnline && player) {
+      audioQueue = chunks.slice();
+      playNextMp3Chunk(sessionId, 'en-IE');
     } else {
-      if (synth.paused) synth.resume();
-      speakNextChunk();
+      speakWithNativeTts(chunks, sessionId);
     }
   }
 
@@ -471,6 +598,14 @@
     document.getElementById('audio-speed-btn').addEventListener('click', () => {
       audioSlow = !audioSlow;
       document.getElementById('audio-speed-label').textContent = audioSlow ? '0.7x' : '1.0x';
+      const player = getTtsPlayer();
+      if (player) {
+        const rate = audioSlow ? 0.78 : 1.0;
+        try {
+          player.defaultPlaybackRate = rate;
+          player.playbackRate = rate;
+        } catch {}
+      }
     });
 
     document.getElementById('global-pt-btn').addEventListener('click', () => {
