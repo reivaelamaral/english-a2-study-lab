@@ -1081,11 +1081,92 @@ window.UNIT10_GENERATOR = (function () {
   }
 
   // =========================================================================
+  // 8. UNIT 3 — FUTURE PLANS, AIRPORTS, VERBS+PREPS, RELATIVES & LETTER G
+  // =========================================================================
+  const U3_AIRPORT_BANK = [
+    { prompt: 'Which _____ do international flights leave from?', answer: 'terminal', wrong: ['trolley', 'customs', 'lift'], explainEn: '<strong>terminal</strong> = main airport building for flights.', explainPt: '<strong>terminal</strong> = prédio principal do aeroporto.' },
+    { prompt: 'Our plane to Lisbon leaves from _____ number 14.', answer: 'gate', wrong: ['guide', 'baggage', 'customs'], explainEn: '<strong>gate</strong> = numbered boarding door.', explainPt: '<strong>gate</strong> = portão de embarque.' },
+    { prompt: 'After landing, go to _____ reclaim to pick up your suitcase.', answer: 'baggage', wrong: ['boarding', 'passport', 'terminal'], explainEn: '<strong>baggage reclaim</strong> = luggage belts after landing.', explainPt: '<strong>baggage reclaim</strong> = esteira de bagagem.' },
+    { prompt: 'I have three heavy suitcases — I need a _____!', answer: 'trolley', wrong: ['terminal', 'lift', 'gate'], explainEn: '<strong>trolley</strong> = luggage cart on wheels.', explainPt: '<strong>trolley</strong> = carrinho de malas.' },
+    { prompt: 'She had nothing to declare, so she walked straight through _____.', answer: 'customs', wrong: ['check-in', 'departures', 'arrivals'], explainEn: '<strong>customs</strong> = border check for declared items.', explainPt: '<strong>customs</strong> = alfândega.' },
+    { prompt: 'You can take the _____ or the stairs to the next floor.', answer: 'lift', wrong: ['lounge', 'line', 'gate'], explainEn: '<strong>lift</strong> = elevator (UK/Ireland).', explainPt: '<strong>lift</strong> = elevador.' },
+    { prompt: 'My cousin waited for me in _____ after my flight landed.', answer: 'arrivals', wrong: ['departures', 'customs', 'check-in'], explainEn: '<strong>arrivals</strong> = meeting area after landing.', explainPt: '<strong>arrivals</strong> = desembarque.' },
+    { prompt: 'We have a six-hour _____ in Paris between our two flights.', answer: 'stopover', wrong: ['bag drop', 'passport control', 'trolley'], explainEn: '<strong>stopover</strong> (US: layover) = wait between flights.', explainPt: '<strong>stopover</strong> = escala longa entre voos.' }
+  ];
+
+  const U3_VP_BANK = [
+    { prompt: 'I’m waiting _____ my friend outside the terminal.', answer: 'for', wrong: ['to', 'at', 'on'], explainEn: 'ALWAYS <strong>wait FOR</strong> someone!', explainPt: 'SEMPRE <strong>wait FOR</strong>!' },
+    { prompt: 'We arrived _____ Dublin on Sunday morning.', answer: 'in', wrong: ['at', 'to', 'on'], explainEn: 'Cities & countries → <strong>arrive IN</strong>!', explainPt: 'Cidades e países → <strong>arrive IN</strong>!' },
+    { prompt: 'We arrived _____ the airport two hours before the flight.', answer: 'at', wrong: ['in', 'to', 'for'], explainEn: 'Buildings & specific places → <strong>arrive AT</strong>!', explainPt: 'Prédios e locais específicos → <strong>arrive AT</strong>!' },
+    { prompt: 'Our weekend picnic depends _____ the weather.', answer: 'on', wrong: ['of', 'in', 'about'], explainEn: 'ALWAYS <strong>depend ON</strong> (never "of"!).', explainPt: 'SEMPRE <strong>depend ON</strong>!' },
+    { prompt: 'I spend too much money _____ coffee and books!', answer: 'on', wrong: ['in', 'for', 'with'], explainEn: 'ALWAYS <strong>spend money ON</strong>!', explainPt: 'SEMPRE <strong>spend money ON</strong>!' },
+    { prompt: 'Who is going to pay _____ dinner tonight?', answer: 'for', wrong: ['on', 'to', 'about'], explainEn: 'ALWAYS <strong>pay FOR</strong> a meal or item!', explainPt: 'SEMPRE <strong>pay FOR</strong>!' },
+    { prompt: 'Don’t worry _____ the test — you practised everything!', answer: 'about', wrong: ['of', 'for', 'with'], explainEn: 'ALWAYS <strong>worry ABOUT</strong>!', explainPt: 'SEMPRE <strong>worry ABOUT</strong>!' },
+    { prompt: 'I’m sorry, I completely disagree _____ you.', answer: 'with', wrong: ['to', 'of', 'from'], explainEn: '<strong>agree / disagree WITH</strong> a person!', explainPt: '<strong>agree / disagree WITH</strong> alguém!' },
+    { prompt: 'I need to write an email _____ my teacher.', answer: 'to', wrong: ['for', 'at', 'with'], explainEn: '<strong>write an email TO</strong> someone!', explainPt: '<strong>write TO</strong> alguém!' },
+    { prompt: 'He fell _____ love with a woman from Galway.', answer: 'in', wrong: ['on', 'at', 'for'], explainEn: 'Fixed phrase: <strong>fall IN love with</strong>!', explainPt: 'Expressão fixa: <strong>fall IN love with</strong>!' }
+  ];
+
+  const U3_REL_BANK = [
+    { prompt: 'A vet is somebody _____ looks after sick animals.', answer: 'who', wrong: ['which', 'where', 'what'], explainEn: 'Person (<em>somebody</em>) → <strong>who</strong>!', explainPt: 'Pessoa → <strong>who</strong>!' },
+    { prompt: 'A passport is something _____ you need when you travel abroad.', answer: 'which', wrong: ['who', 'where', 'what'], explainEn: 'Thing (<em>something</em>) → <strong>which</strong>!', explainPt: 'Coisa → <strong>which</strong>!' },
+    { prompt: 'A market is a place _____ you can buy fresh fruit.', answer: 'where', wrong: ['who', 'which', 'what'], explainEn: 'Place + subject <em>you</em> → <strong>where</strong>!', explainPt: 'Lugar + sujeito <em>you</em> → <strong>where</strong>!' },
+    { prompt: '<em>Tidy</em> is the _____ of <em>untidy</em>.', answer: 'opposite', wrong: ['similar', 'kind', 'example'], explainEn: 'Contrary meanings → <strong>the opposite of</strong>!', explainPt: 'Significados contrários → <strong>opposite</strong>!' },
+    { prompt: 'An onion is a _____ of vegetable.', answer: 'kind', wrong: ['like', 'similar', 'place'], explainEn: 'Category → <strong>a kind of</strong>!', explainPt: 'Categoria → <strong>a kind of</strong>!' },
+    { prompt: '<em>Slim</em> and <em>thin</em> have a _____ meaning.', answer: 'similar', wrong: ['opposite', 'kind', 'like'], explainEn: 'Almost the same → <strong>a similar meaning</strong>!', explainPt: 'Quase o mesmo sentido → <strong>similar</strong>!' },
+    { prompt: 'Hurry up! We _____ the train!', answer: '’re going to miss', wrong: ['miss', 'going to miss', 'aren’t going miss'], explainEn: 'Evidence-based prediction → <strong>we’re going to miss</strong>!', explainPt: 'Previsão com pista agora → <strong>we’re going to miss</strong>!' },
+    { prompt: 'Where _____ you _____ Sofia tonight?', answer: 'are ... meeting', wrong: ['do ... meeting', 'are ... meet', 'is ... meeting'], explainEn: 'Fixed arrangement tonight → Present Continuous: <strong>Where are you meeting</strong>!', explainPt: 'Compromisso marcado hoje à noite → <strong>Where are you meeting</strong>!' }
+  ];
+
+  const U3_G_BANK = [
+    { word: 'sign', sound: 'Silent g → /aɪ/ (sights, flight)', whyEn: 'In <em>-ign</em> and <em>-igh-</em>, the g is silent (/saɪn/).', whyPt: 'Em <em>sign</em> o G é mudo (som de "ai").' },
+    { word: 'flight', sound: 'Silent g → /aɪ/ (sights, flight)', whyEn: 'In <em>-ight</em>, gh is silent (/flaɪt/).', whyPt: 'Em <em>flight</em> o gh é mudo (som de "ai").' },
+    { word: 'general', sound: 'Soft g → /dʒ/ (region, jazz)', whyEn: '<em>g</em> before <em>e</em> → soft /dʒ/!', whyPt: 'G antes de E → som de "DJ" (/dʒ/).' },
+    { word: 'emergency', sound: 'Soft g → /dʒ/ (region, jazz)', whyEn: '<em>g</em> before <em>e</em> → soft /dʒ/!', whyPt: 'G antes de E → som de "DJ" (/dʒ/).' },
+    { word: 'village', sound: 'Soft g → /dʒ/ (region, jazz)', whyEn: '<em>-ge</em> at the end → soft /dʒ/!', whyPt: 'Terminado em <em>-ge</em> → som de "DJ" (/dʒ/).' },
+    { word: 'garden', sound: 'Hard g → /ɡ/ (guide, girl)', whyEn: '<em>g</em> before <em>a</em> → hard /ɡ/!', whyPt: 'G antes de A → G duro /ɡ/ (igual "gato").' },
+    { word: 'organize', sound: 'Hard g → /ɡ/ (guide, girl)', whyEn: '<em>g</em> before <em>a</em> → hard /ɡ/!', whyPt: 'G antes de A → G duro /ɡ/.' },
+    { word: 'gift', sound: 'Hard g → /ɡ/ (guide, girl)', whyEn: 'Common exception before <em>i</em> → hard /ɡ/!', whyPt: 'Exceção famosa antes de I → G duro /ɡ/!' }
+  ];
+
+  function generateUnit3() {
+    const r = Math.random();
+    if (r < 0.28) {
+      const s = pick(U3_AIRPORT_BANK);
+      return { key: `u3g_ap_${s.answer}`, ruleTag: 'u3_ap', category: 'airports', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    } else if (r < 0.56) {
+      const s = pick(U3_VP_BANK);
+      return { key: `u3g_vp_${s.prompt.slice(0, 22)}`, ruleTag: 'u3_vp', category: 'verbs_preps', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    } else if (r < 0.82) {
+      const s = pick(U3_REL_BANK);
+      return { key: `u3g_rel_${s.prompt.slice(0, 22)}`, ruleTag: 'u3_rel', category: 'relative_clauses', exam: 'GENERATED', type: 'mcq', prompt: s.prompt, options: unique4(s.answer, s.wrong), answer: s.answer, explainEn: s.explainEn, explainPt: s.explainPt };
+    } else {
+      const item = pick(U3_G_BANK);
+      const allG = ['Silent g → /aɪ/ (sights, flight)', 'Soft g → /dʒ/ (region, jazz)', 'Hard g → /ɡ/ (guide, girl)', '/k/ (like key)'];
+      return {
+        key: `u3g_g_${item.word}`,
+        ruleTag: 'u3_g',
+        category: 'pron_g_stress',
+        exam: 'GENERATED',
+        type: 'sound',
+        prompt: `How is the letter <strong>g</strong> pronounced in <strong>${item.word}</strong>?`,
+        referenceWord: item.word,
+        phoneme: '/ɡ/ · /dʒ/ · silent?',
+        options: unique4(item.sound, allG),
+        answer: item.sound,
+        explainEn: item.whyEn,
+        explainPt: item.whyPt
+      };
+    }
+  }
+
+  // =========================================================================
   // PUBLIC API: generateNext(enabledTopics, options)
   // =========================================================================
   const GENERATOR_MAP = {
     unit1: () => generateUnit1(),
     unit2: () => generateUnit2(),
+    unit3: () => generateUnit3(),
     movement: () => generateMovement(),
     phrasal: () => generatePhrasal(),
     passive: (mcqOnly) => generatePassive(mcqOnly),
@@ -1127,6 +1208,7 @@ window.UNIT10_GENERATOR = (function () {
     TOPICS: [
       { id: 'unit1', icon: '📘', label: 'Unit 1 (Present & Vocab)' },
       { id: 'unit2', icon: '🧭', label: 'Unit 2 (-ed, in/on/at & Connectors)' },
+      { id: 'unit3', icon: '✈️', label: 'Unit 3 (Future, Airports & Relatives)' },
       { id: 'movement', icon: '🏃', label: 'Movement (U10)' },
       { id: 'phrasal', icon: '🧩', label: 'Phrasal Verbs (U10)' },
       { id: 'passive', icon: '🔦', label: 'Passive Voice (U10)' },

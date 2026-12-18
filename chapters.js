@@ -51,8 +51,14 @@ window.CHAPTER_MANAGER = (function () {
       id: 'unit3',
       num: 3,
       badge: 'Unit 3',
-      title: 'Unit 3 — Future Plans & Defining Relative Clauses',
-      subtitle: 'CEFR A2 · Going to, Present Continuous for Future, Airports & Paraphrasing'
+      title: 'Unit 3 — Future Plans, Airports, Verbs + Prepositions & Relative Clauses',
+      subtitle: 'CEFR A2 · Going to, Present Continuous, Airports, Verbs + Preps, who/which/where & Paraphrasing',
+      hasBuiltinContent: () => Boolean(window.UNIT3_DATA),
+      getGuide: () => (window.UNIT3_DATA ? window.UNIT3_DATA.guide : null),
+      getQuestions: () => (window.UNIT3_DATA ? window.UNIT3_DATA.questions || [] : []),
+      getReadings: () => (window.UNIT3_DATA ? window.UNIT3_DATA.readings || [] : []),
+      getFlashcards: () => (window.UNIT3_DATA ? window.UNIT3_DATA.flashcards || [] : []),
+      getWriting: () => (window.UNIT3_DATA ? window.UNIT3_DATA.writing || null : null)
     },
     {
       id: 'unit4',
@@ -272,6 +278,9 @@ window.CHAPTER_MANAGER = (function () {
     }
     if (window.UNIT2_DATA && window.UNIT2_DATA.dictionary) {
       window.UNIT10_DICTIONARY.addEntries(window.UNIT2_DATA.dictionary);
+    }
+    if (window.UNIT3_DATA && window.UNIT3_DATA.dictionary) {
+      window.UNIT10_DICTIONARY.addEntries(window.UNIT3_DATA.dictionary);
     }
     if (window.WORK_HOTEL_DATA && window.WORK_HOTEL_DATA.dictionary) {
       window.UNIT10_DICTIONARY.addEntries(window.WORK_HOTEL_DATA.dictionary);

@@ -112,6 +112,10 @@
     return getActiveChapter().id === 'unit2';
   }
 
+  function isUnit3Active() {
+    return getActiveChapter().id === 'unit3';
+  }
+
   function isWorkHotelActive() {
     return getActiveChapter().id === 'work_hotel';
   }
@@ -838,7 +842,9 @@
       ? `Complete Unit 1 study guide (1A–1C + Practical English), ${activeQs.length} questions (Student’s Book, Workbook & File Tests 1A/1B), 3 Reading articles, and ${activeCards.length} flashcards.`
       : ch.id === 'unit2'
         ? `Visual Unit 2 guide (-ed sounds /t/ /d/ /ɪd/, in/on/at Pyramid & Connectors), ${activeQs.length} questions (File Test 2A + Focus Trainer + Book), 2 Readings, and ${activeCards.length} flashcards.`
-        : ch.id === 'unit10'
+        : ch.id === 'unit3'
+          ? `Clear Unit 3 guide (Airports, Going to vs Pres. Continuous, Verbs + Preps, who/which/where & Paraphrasing), ${activeQs.length} test-style questions, 2 Readings, Email Writing Lab, and ${activeCards.length} flashcards.`
+          : ch.id === 'unit10'
         ? `Complete Unit 10 study guide, ${activeQs.length} exam questions (File Tests 10A & 10B), Reading Lab, and ${activeCards.length} flashcards.`
         : `${activeQs.length} quiz questions, ${activeCards.length} flashcards, and ${(ch.rules || []).length} study rules.`;
 
@@ -986,6 +992,41 @@
             • <em>“Sorry, could you repeat that slowly, please?”</em><br>
             • <em>“I’m reliable, punctual, a fast learner, and available to start immediately.”</em><br>
             • <em>“Could you tell me the usual shift times and if I need black non-slip shoes?”</em>
+          </p>
+        </div>
+      `;
+      bindPtToggles(body);
+      return;
+    }
+    if (isUnit3Active()) {
+      body.innerHTML = `
+        <div class="cs-block">
+          <h2>Airport Journey & Key Test Words (3A)</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>Leaving:</strong> <strong>terminal</strong> → <strong>trolley</strong> → <strong>check-in / bag drop</strong> → <strong>security check</strong> → <strong>passport control</strong> → <strong>departure lounge</strong> → <strong>gate</strong>.<br>
+            • <strong>Landing:</strong> passport control → <strong>baggage reclaim</strong> → <strong>customs</strong> (nothing to declare) → <strong>arrivals</strong> (take the <strong>lift</strong> with heavy bags!).
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Future: BE GOING TO vs PRESENT CONTINUOUS (3A & 3B)</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>be going to + verb:</strong> general plans/intentions (<em>One day I’m going to travel</em>) & predictions with evidence (<em>Hurry up! We’re going to miss the train!</em>).<br>
+            • <strong>Present Continuous (am/is/are + -ing):</strong> fixed calendar arrangements (<em>Are you seeing Daniel tomorrow? We aren’t going away at Christmas.</em>).
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>Must-Know Verbs + Prepositions (3B)</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>arrive IN</strong> (city/country) ≠ <strong>arrive AT</strong> (work/airport/hotel) · <strong>wait FOR</strong> · <strong>fall IN love WITH</strong><br>
+            • <strong>worry ABOUT</strong> · <strong>write TO</strong> · <strong>spend money ON</strong> · <strong>pay FOR</strong> · <strong>agree / disagree WITH</strong> · <strong>depend ON</strong> · <strong>ask FOR</strong> · <strong>listen TO</strong> · <strong>believe IN</strong> · <strong>belong TO</strong>
+          </p>
+        </div>
+        <div class="cs-block">
+          <h2>who / which / where + Paraphrasing + Letter G (3C)</h2>
+          <p style="font-size:13px;color:var(--fg-secondary);">
+            • <strong>somebody WHO</strong> (person) · <strong>something WHICH</strong> (thing/animal) · <strong>place/somewhere WHERE + subject</strong> (place).<br>
+            • <strong>a kind of</strong> (category) · <strong>opposite of</strong> (contrary) · <strong>similar to</strong> · <strong>for example</strong> · <strong>like</strong>.<br>
+            • <strong>Letter g:</strong> Silent <strong>/aɪ/</strong> (<em>sights, flight, sign</em>) · Soft <strong>/dʒ/</strong> (<em>region, general, emergency</em>) · Hard <strong>/ɡ/</strong> (<em>guide, garden, organize, gift</em>).
           </p>
         </div>
       `;
@@ -1408,6 +1449,8 @@
       u1_people: 'personality', u1_clothes_preps: 'clothes', u1_practical: 'practical_english', u1_pron: 'pron_sound',
       u2_ed_pron: 'ed_sounds', u2_in_on_at: 'in_on_at', u2_connectors: 'connectors',
       u2_past_simple: 'past_tenses', u2_past_cont: 'past_tenses', u2_holidays: 'holidays_verbs',
+      u3_airports: 'airports', u3_future: 'future_plans', u3_verbs_preps: 'verbs_preps',
+      u3_relatives: 'relative_clauses', u3_pron: 'pron_g_stress', u3_restaurant: 'restaurant',
       wh_interview: 'interview', wh_kitchen: 'kitchen', wh_housekeeping: 'housekeeping',
       wh_cleaning: 'cleaning', wh_ireland: 'cleaning', wh_scripts: 'interview', wh_pron: 'all'
     };
@@ -1969,6 +2012,42 @@
           <button type="button" class="btn-outline" data-start-exam="U2_SBBK">Start Book Pack (50 Qs)</button>
         </div>
       `;
+    } else if (ch.id === 'unit3') {
+      grid.innerHTML = `
+        <div class="exam-choice-card">
+          <span class="badge badge-primary" style="align-self:flex-start;">UNIT 3 MOCK EXAM</span>
+          <h3>Complete Unit 3 Exam (54 Qs)</h3>
+          <p>Full test-style exam covering every grammar, vocabulary, and pronunciation section from Unit 3.</p>
+          <ul class="exam-breakdown-list">
+            <li>Grammar: 21 pts (Pres. Continuous, Going to, who/which/where)</li>
+            <li>Vocabulary: 23 pts (Airports, Paraphrasing, Verbs + Preps)</li>
+            <li>Pronunciation: 10 pts (Letter g sounds & Word stress)</li>
+          </ul>
+          <button type="button" class="btn-primary" data-start-exam="3A_MOCK">Start Unit 3 Exam</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge badge-ok" style="align-self:flex-start;">TEST WORDS FOCUS TRAINER</span>
+          <h3>Key Words & Usage Trainer (45 Qs)</h3>
+          <p>Intensive drill focused on how to spell and use every key Unit 3 test word in context.</p>
+          <ul class="exam-breakdown-list">
+            <li>Airport Words (Typing + Context): 15 Qs</li>
+            <li>Verbs + Prepositions (Exact Pairs): 15 Qs</li>
+            <li>Paraphrasing & Relative Clauses: 15 Qs</li>
+          </ul>
+          <button type="button" class="btn-outline" data-start-exam="U3_VOCAB_FOCUS">Start Words Trainer (45 Qs)</button>
+        </div>
+        <div class="exam-choice-card">
+          <span class="badge" style="align-self:flex-start;">COURSEBOOK & PRACTICAL ENGLISH</span>
+          <h3>Book & Restaurant Pack (36 Qs)</h3>
+          <p>Extra practice from Unit 3A–3C & Practical English: NOW vs FUTURE, Silent e, Stress & Restaurant.</p>
+          <ul class="exam-breakdown-list">
+            <li>Future Grammar & Informal Email: 12 Qs</li>
+            <li>Letter g, Silent e & Extra Stress: 14 Qs</li>
+            <li>At the Restaurant & Social English: 10 Qs</li>
+          </ul>
+          <button type="button" class="btn-outline" data-start-exam="U3_BOOK_PACK">Start Book Pack (36 Qs)</button>
+        </div>
+      `;
     } else if (ch.id === 'unit10') {
       grid.innerHTML = `
         <div class="exam-choice-card">
@@ -2038,6 +2117,33 @@
       const intQs = shuffle(whQs.filter(q => q.category === 'interview'));
       const restQs = shuffle(whQs.filter(q => q.category !== 'interview')).slice(0, 15);
       return [...intQs, ...restQs].map(q => ({ ...q, examSection: secName(q.category) }));
+    }
+    if (version === '3A_MOCK' || version === 'U3_VOCAB_FOCUS' || version === 'U3_BOOK_PACK') {
+      const u3Qs = (window.UNIT3_DATA && window.UNIT3_DATA.questions) ? window.UNIT3_DATA.questions : [];
+      const u3Cat = (cat, ex) => u3Qs.filter(q => q.category === cat && q.exam === ex);
+      if (version === '3A_MOCK') {
+        return [
+          ...u3Cat('future_plans', '3A_MOCK').map(q => ({ ...q, examSection: 'Grammar · Future Plans' })),
+          ...u3Cat('relative_clauses', '3A_MOCK').map(q => ({ ...q, examSection: 'Grammar · Relative Clauses' })),
+          ...u3Cat('airports', '3A_MOCK').map(q => ({ ...q, examSection: 'Vocabulary · Airports' })),
+          ...u3Cat('paraphrasing', '3A_MOCK').map(q => ({ ...q, examSection: 'Vocabulary · Paraphrasing' })),
+          ...u3Cat('verbs_preps', '3A_MOCK').map(q => ({ ...q, examSection: 'Vocabulary · Verbs + Preps' })),
+          ...u3Cat('pron_g_stress', '3A_MOCK').map(q => ({ ...q, examSection: 'Pronunciation' }))
+        ];
+      }
+      if (version === 'U3_VOCAB_FOCUS') {
+        return [
+          ...u3Cat('airports', 'U3_VOCAB_FOCUS').map(q => ({ ...q, examSection: 'Airport Words' })),
+          ...u3Cat('verbs_preps', 'U3_VOCAB_FOCUS').map(q => ({ ...q, examSection: 'Verbs + Prepositions' })),
+          ...u3Cat('paraphrasing', 'U3_VOCAB_FOCUS').map(q => ({ ...q, examSection: 'Paraphrasing Words' })),
+          ...u3Cat('relative_clauses', 'U3_VOCAB_FOCUS').map(q => ({ ...q, examSection: 'who / which / where' }))
+        ];
+      }
+      return [
+        ...u3Cat('future_plans', 'U3_BOOK_PACK').map(q => ({ ...q, examSection: 'Future Grammar & Email' })),
+        ...u3Cat('pron_g_stress', 'U3_BOOK_PACK').map(q => ({ ...q, examSection: 'Pronunciation (g, Silent e, Stress)' })),
+        ...u3Cat('restaurant', 'U3_BOOK_PACK').map(q => ({ ...q, examSection: 'Practical English · Restaurant' }))
+      ];
     }
     if (version === '2A' || version === 'U2_FOCUS' || version === 'U2_SBBK') {
       const u2Qs = (window.UNIT2_DATA && window.UNIT2_DATA.questions) ? window.UNIT2_DATA.questions : [];
@@ -2274,6 +2380,7 @@
           <button type="button" class="btn-outline btn-sm" data-rd-jump="work_hotel">Work & Jobs Reading</button>
           <button type="button" class="btn-outline btn-sm" data-rd-jump="unit1">Unit 1 Reading</button>
           <button type="button" class="btn-outline btn-sm" data-rd-jump="unit2">Unit 2 Reading</button>
+          <button type="button" class="btn-outline btn-sm" data-rd-jump="unit3">Unit 3 Reading</button>
           <button type="button" class="btn-outline btn-sm" data-rd-jump="unit10">Unit 10 Reading</button>
         </div>
       `;
@@ -2464,6 +2571,16 @@
             { id: 'holidays', label: 'Holidays' },
             { id: 'past_verbs', label: 'Past Verbs' }
           ]
+      : isUnit3Active()
+        ? [
+            { id: 'all', label: `All (${allCards.length})` },
+            { id: 'review', label: `To review (${allCards.filter(c => !state.knownCards.includes(c.id)).length})` },
+            { id: 'airports', label: 'Airports' },
+            { id: 'verbs_preps', label: 'Verbs + Preps' },
+            { id: 'paraphrasing', label: 'Paraphrasing' },
+            { id: 'future_grammar', label: 'Future Grammar' },
+            { id: 'relatives_pron', label: 'Relatives & Pron.' }
+          ]
       : isUnit10Active()
         ? [
             { id: 'all', label: `All (${allCards.length})` },
@@ -2631,7 +2748,9 @@
         ? { ...window.UNIT1_DATA.writing, placeholder: 'My name is ... At the moment, I am living in Ireland and...' }
         : (isUnit2Active() && window.UNIT2_DATA && window.UNIT2_DATA.writing)
           ? { ...window.UNIT2_DATA.writing, placeholder: 'I travelled to ... Last summer, I went on holiday with...' }
-          : isUnit10Active()
+          : (isUnit3Active() && window.UNIT3_DATA && window.UNIT3_DATA.writing)
+            ? { ...window.UNIT3_DATA.writing, placeholder: 'Hi Emma,\n\nThanks for your email! My family and I are all well. I’m coming to visit you on...' }
+            : isUnit10Active()
             ? defaultUnit10Writing
             : genericA2Writing;
 
