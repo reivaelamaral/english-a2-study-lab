@@ -433,7 +433,17 @@
   }
 
   function formatBold(s) {
-    return escapeHtml(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return escapeHtml(s)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  }
+
+  function formatRich(s) {
+    return String(s || '')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
   }
 
   function annotateVocab(html, excludeList) {
@@ -1303,18 +1313,17 @@
       } else if (sec.type === 'callout') {
         content = `
           <div class="callout ${sec.tone || ''}">
-            <div class="callout-title">${sec.titleEn}</div>
-            <div>${sec.bodyEn}</div>
+            <div class="callout-title">${formatRich(sec.titleEn)}</div>
+            <div>${formatRich(sec.bodyEn)}</div>
             ${renderPtToggleBlock(`<strong>${sec.titlePt}</strong> ${sec.bodyPt}`, `c-${mod.id}-${sIdx}`, false)}
           </div>
         `;
       } else if (sec.type === 'table') {
-        const fmtCell = (c) => String(c).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         content = `
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead><tr>${sec.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-              <tbody>${sec.rows.map(r => `<tr>${r.map((cell, i) => `<td>${i === 0 ? `<strong>${fmtCell(cell)}</strong>` : fmtCell(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+              <tbody>${sec.rows.map(r => `<tr>${r.map((cell, i) => `<td>${i === 0 ? `<strong>${formatRich(cell)}</strong>` : formatRich(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
             </table>
           </div>
           ${sec.notePt ? renderPtToggleBlock(sec.notePt, `t-${mod.id}-${sIdx}`, false) : ''}
@@ -1322,18 +1331,19 @@
       } else if (sec.type === 'bullets') {
         const ptList = sec.items.map(i => `• ${i.pt}`).join('<br>');
         content = `
-          <ul class="guide-bullets">${sec.items.map(i => `<li>${annotateVocab(i.en, [])}</li>`).join('')}</ul>
+          <ul class="guide-bullets">${sec.items.map(i => `<li>${annotateVocab(formatRich(i.en), [])}</li>`).join('')}</ul>
           ${renderPtToggleBlock(ptList, `b-${mod.id}-${sIdx}`, false)}
         `;
       } else if (sec.type === 'steps') {
+        const stepList = Array.isArray(sec.steps) ? sec.steps : (Array.isArray(sec.items) ? sec.items : []);
         content = `
           <div class="guide-steps-list">
-            ${sec.steps.map((st, idx) => `
+            ${stepList.map((st, idx) => `
               <div class="guide-step-card">
-                <div class="guide-step-num">${idx + 1}</div>
+                <div class="guide-step-num">${escapeHtml(st.num || String(idx + 1))}</div>
                 <div class="guide-step-body">
-                  <div class="guide-step-title">${st.titleEn}</div>
-                  <div class="guide-step-desc">${annotateVocab(st.bodyEn, [])}</div>
+                  <div class="guide-step-title">${formatRich(st.titleEn || st.title || '')}</div>
+                  <div class="guide-step-desc">${annotateVocab(formatRich(st.bodyEn || st.en || ''), [])}</div>
                   ${st.exampleEn ? `<div class="rule-example-en" style="margin-top:6px;">${annotateVocab(formatBold(st.exampleEn), [])}</div>` : ''}
                   ${st.pt ? renderPtToggleBlock(st.pt, `st-${mod.id}-${sIdx}-${idx}`, true) : ''}
                 </div>
@@ -1388,7 +1398,6 @@
           ${sec.notePt ? renderPtToggleBlock(sec.notePt, `pyr-${mod.id}-${sIdx}`, false) : ''}
         `;
       } else if (sec.type === 'decisionTree') {
-        const fmtD = (s) => String(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         content = `
           <div class="decision-grid">
             ${sec.branches.map((br, idx) => `
@@ -1397,12 +1406,12 @@
                   <span class="decision-tag">${escapeHtml(br.tag)}</span>
                   <span class="decision-result">${escapeHtml(br.result)}</span>
                 </div>
-                <div class="decision-rule">${fmtD(br.ruleEn)}</div>
+                <div class="decision-rule">${formatRich(br.ruleEn)}</div>
                 ${br.examples && br.examples.length ? `
                   <div class="decision-examples">
                     ${br.examples.map(ex => {
                       const speak = ex.audio || ex.text.replace(/\*\*/g, '');
-                      return `<button type="button" class="decision-ex-chip" data-speak="${escapeHtml(speak)}">${fmtD(ex.text)} <span style="opacity:0.6;font-size:11px;">▶</span></button>`;
+                      return `<button type="button" class="decision-ex-chip" data-speak="${escapeHtml(speak)}">${formatRich(ex.text)} <span style="opacity:0.6;font-size:11px;">▶</span></button>`;
                     }).join('')}
                   </div>
                 ` : ''}
@@ -1422,7 +1431,7 @@
                 <span class="vocab-word-main">${escapeHtml(it.word)}</span>
                 <button type="button" class="btn-audio-inline" data-speak="${escapeHtml(speakWord)}">Listen</button>
               </div>
-              <div class="vocab-word-meaning">${escapeHtml(it.en)}</div>
+              <div class="vocab-word-meaning">${formatBold(it.en)}</div>
               ${it.exEn ? `
                 <div class="vocab-word-use">
                   <span>${formatBold(it.exEn)}</span>
@@ -1458,11 +1467,13 @@
       <div class="guide-header">
         <span class="badge">${mod.badge}</span>
         <h3>${mod.title}</h3>
-        <p style="font-size:13px;color:var(--fg-muted);">${mod.subtitle}</p>
-        <div class="guide-intro">
-          ${mod.introEn}
-          ${renderPtToggleBlock(`<strong>${mod.titlePt}:</strong> ${mod.introPt}`, `intro-${mod.id}`, false)}
-        </div>
+        ${mod.subtitle ? `<p class="guide-subtitle">${formatRich(mod.subtitle)}</p>` : ''}
+        ${mod.introEn ? `
+          <div class="guide-intro">
+            <div>${formatRich(mod.introEn)}</div>
+            ${mod.introPt ? renderPtToggleBlock(`<strong>${mod.titlePt || mod.title}:</strong> ${mod.introPt}`, `intro-${mod.id}`, true) : ''}
+          </div>
+        ` : ''}
       </div>
       ${sectionsHtml}
       <div class="guide-cta-bar">

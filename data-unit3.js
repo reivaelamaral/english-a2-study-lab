@@ -13,370 +13,374 @@ window.UNIT3_DATA = {
   title: 'Unit 3 — Future Plans, Airports, Verbs + Prepositions & Relative Clauses',
   subtitle: 'CEFR A2 · Going to vs Present Continuous, Airport Words, Verbs + Prepositions, who/which/where & Paraphrasing',
 
-  // ==================== COMPLETE STUDY GUIDE (6 Super-Clear Visual Modules) ====================
+  // ==================== COMPLETE STUDY GUIDE (6 Short, Ultra-Clear Visual Modules) ====================
   guide: {
     modules: [
-      // ==================== MODULE 1: AIRPORTS & AIR TRAVEL (TEST WORD FOCUS) ====================
+      // ==================== MODULE 1: AIRPORTS (3A) ====================
       {
         id: 'u3_airports',
-        badge: '3A · Airports',
-        title: 'Airport Vocabulary — Every Key Word & How to Use It',
-        titlePt: 'Vocabulário de Aeroporto — Todas as Palavras da Prova e Como Usar',
-        subtitle: 'Click any word to hear it, learn what it means in simple English, and see where it appears at the airport',
-        subtitlePt: 'Clique em cada palavra para ouvir, entenda o significado e veja exatamente como ela cai na prova',
-        introEn: 'Airport words are one of the biggest vocabulary topics in Unit 3! Think of walking through an airport from the moment you arrive with your suitcase until you land in another country. Learn each word below with its example sentence.',
-        introPt: 'Palavras de aeroporto são um dos principais focos da prova da Unidade 3! Imagine o caminho que você faz no aeroporto desde a chegada até pousar em outro país. Ouça cada palavra e veja como ela aparece na frase.',
+        badge: '3A · Vocab',
+        title: 'Airports',
+        titlePt: 'Palavras de Aeroporto',
+        subtitle: 'The exact airport words from the test — short meaning + example.',
+        introEn: 'Tap **Listen** to hear each word, and **▶** to hear how it appears on the test.',
+        introPt: 'Toque em Listen para ouvir a palavra e em ▶ para ouvir a frase no estilo da prova.',
         sections: [
           {
-            heading: '1. The 14 Must-Know Airport Words for the Test (Click to Listen!)',
-            type: 'vocabGrid',
-            items: [
-              { word: 'terminal', en: 'A big main building at an airport where flights leave or arrive.', exEn: 'Which **terminal** do international flights leave from?', pt: 'terminal (prédio principal do aeroporto)', exPt: 'De qual terminal saem os voos internacionais?' },
-              { word: 'check-in', en: 'The desk where you show your ticket/passport and get your boarding pass.', exEn: 'Go to the **check-in** desk two hours before your flight.', pt: 'balcão de check-in', exPt: 'Vá ao balcão de check-in duas horas antes do voo.' },
-              { word: 'bag drop', en: 'The place where you leave your big suitcase if you already checked in online.', exEn: 'I checked in online, so I only need to use the **bag drop**.', pt: 'despacho rápido de bagagem', exPt: 'Fiz check-in online, então só preciso ir ao despacho de mala.' },
-              { word: 'security check', en: 'The area where staff scan your bags and check you for liquids or metal.', exEn: 'Take your laptop out of your bag at the **security check**.', pt: 'raio-x / controle de segurança', exPt: 'Tire o notebook da mochila no controle de segurança.' },
-              { word: 'passport control', en: 'The desk where an officer checks your passport before you leave or enter a country.', exEn: 'We waited in a queue at **passport control** before boarding.', pt: 'controle de passaporte / imigração', exPt: 'Esperamos na fila do controle de passaporte antes de embarcar.' },
-              { word: 'departures', en: 'The area of the airport where passengers wait to leave on their flights.', exEn: 'Look at the **departures** board to see if our flight is on time.', pt: 'embarque / partidas', exPt: 'Olhe o painel de embarque para ver se nosso voo está no horário.' },
-              { word: 'gate', en: 'The numbered door where you walk onto the plane (e.g. Gate 14).', exEn: 'Our flight to Lisbon leaves from **gate** number 14.', pt: 'portão de embarque', exPt: 'Nosso voo para Lisboa sai do portão número 14.' },
-              { word: 'arrivals', en: 'The area where passengers come out after their plane lands.', exEn: 'My cousin met me in **arrivals** after my flight landed.', pt: 'desembarque / chegadas', exPt: 'Meu primo me encontrou no desembarque depois que o voo pousou.' },
-              { word: 'baggage reclaim', en: 'The hall with moving belts where you collect your suitcases after landing.', exEn: 'After the flight, we went to **baggage reclaim** to get our bags.', pt: 'esteira / restituição de bagagem', exPt: 'Depois do voo, fomos à restituição de bagagem pegar nossas malas.' },
-              { word: 'customs', en: 'The area after baggage reclaim where officers check if you have items to declare.', exEn: 'We had nothing to declare, so we walked straight through **customs**.', pt: 'alfândega', exPt: 'Não tínhamos nada a declarar, então passamos direto pela alfândega.' },
-              { word: 'trolley', en: 'A metal cart on wheels that you push to carry heavy suitcases.', exEn: 'I have three heavy bags — I really need a **trolley**!', pt: 'carrinho de bagagem', exPt: 'Estou com três malas pesadas — preciso muito de um carrinho!' },
-              { word: 'lift', en: 'A machine that moves people up and down between floors (US: elevator).', exEn: 'You can take the **lift** or the stairs to the next floor.', pt: 'elevador (inglês britânico/irlandês)', exPt: 'Você pode pegar o elevador ou as escadas para o próximo andar.' },
-              { word: 'delay', en: 'When a flight leaves or arrives later than the planned time.', exEn: 'Passengers were tired because of a two-hour **delay**.', pt: 'atraso', exPt: 'Os passageiros estavam cansados por causa de um atraso de duas horas.' },
-              { word: 'queue', en: 'A line of people waiting for their turn (US: line).', exEn: 'There was a very long **queue** at security this morning.', pt: 'fila', exPt: 'Havia uma fila muito longa na segurança hoje de manhã.' }
-            ]
-          },
-          {
-            heading: '2. Extra Air Travel Phrases from the Coursebook (3A Reading)',
-            type: 'vocabGrid',
-            items: [
-              { word: 'stopover', en: 'A short wait in an airport city between two flights (US: layover).', exEn: 'We had a six-hour **stopover** in Amsterdam before flying to Brazil.', pt: 'escala / conexão longa', exPt: 'Tivemos uma escala de seis horas em Amsterdã antes de voar para o Brasil.' },
-              { word: 'connecting flight', en: 'The second plane you must catch after your first flight lands.', exEn: 'Hurry up or we will miss our **connecting flight**!', pt: 'voo de conexão', exPt: 'Corre, senão vamos perder nosso voo de conexão!' },
-              { word: 'departure lounge', en: 'The big waiting room with seats, cafés, and shops near the gates.', exEn: 'We drank coffee in the **departure lounge** while waiting to board.', pt: 'sala de embarque', exPt: 'Tomamos café na sala de embarque enquanto esperávamos.' },
-              { word: 'duty-free shop', en: 'An airport shop where you buy perfume, chocolate, etc. without local tax.', exEn: 'She bought chocolates for her family in the **duty-free shop**.', pt: 'loja free shop (sem imposto)', exPt: 'Ela comprou chocolates para a família no free shop.' }
-            ]
-          },
-          {
-            heading: '3. The Airport Journey in Order (Easy Memory Map!)',
+            heading: '1. Airport Map (In Order)',
             type: 'steps',
+            steps: [
+              {
+                num: '1',
+                titleEn: 'Before Flying (Departures)',
+                bodyEn: '**terminal** → **trolley** → **check-in / bag drop** → **security check** → **passport control** → **departure lounge** → **gate**.',
+                pt: '<strong>Antes de voar (Partidas):</strong> Terminal → Carrinho → Check-in / Despacho → Raio-X → Passaporte → Sala de embarque → Portão.'
+              },
+              {
+                num: '2',
+                titleEn: 'After Landing (Arrivals)',
+                bodyEn: '**passport control** → **baggage reclaim** → **customs** → **arrivals** (take the **lift** with heavy bags).',
+                pt: '<strong>Ao pousar (Desembarque):</strong> Passaporte → Esteira de malas → Alfândega → Chegadas (use o elevador com malas pesadas).'
+              }
+            ]
+          },
+          {
+            heading: '2. 10 Core Test Words (Learn First!)',
+            type: 'vocabGrid',
             items: [
-              { num: '1', title: 'Leaving (Departures)', en: 'Arrive at the **terminal** → put heavy bags on a **trolley** → go to **check-in / bag drop** → pass **security check** & **passport control** → relax in the **departure lounge** → walk to your **gate**!', pt: '<strong>Na ida (Partidas):</strong> Terminal → Carrinho (trolley) → Check-in / Bag drop → Raio-X (security) → Passaporte (passport control) → Sala de embarque → Portão (gate)!' },
-              { num: '2', title: 'Landing (Arrivals)', en: 'Get off the plane → pass **passport control** → collect suitcases at **baggage reclaim** → walk through **customs** → meet your family or taxi in **arrivals**! (Use the **lift** if you have heavy luggage.)', pt: '<strong>Na chegada (Desembarque):</strong> Controle de passaporte → Pegar malas na esteira (baggage reclaim) → Alfândega (customs) → Encontrar pessoas no desembarque (arrivals)!' }
+              { word: 'terminal', en: 'Main airport building for flights.', exEn: 'Which **terminal** do international flights leave from?', pt: 'terminal (prédio principal)' },
+              { word: 'gate', en: 'Numbered door to board the plane.', exEn: 'Flight 460 leaves from **gate** 15.', pt: 'portão de embarque' },
+              { word: 'baggage reclaim', en: 'Belts where you collect suitcases.', exEn: 'Go to **baggage reclaim** after landing.', pt: 'esteira de bagagem' },
+              { word: 'passport control', en: 'Desk where officers check passports.', exEn: 'We went through **passport control**.', pt: 'controle de passaporte' },
+              { word: 'trolley', en: 'Cart on wheels for heavy bags.', exEn: 'I can’t carry these bags. I need a **trolley**.', pt: 'carrinho de malas' },
+              { word: 'customs', en: 'Area to declare items at the border.', exEn: 'She walked through **customs** — nothing to declare.', pt: 'alfândega' },
+              { word: 'lift', en: 'Elevator (UK & Ireland word).', exEn: 'Take the **lift** or the stairs.', pt: 'elevador' },
+              { word: 'arrivals', en: 'Area where people come out after landing.', exEn: 'My friend met me in **arrivals**.', pt: 'desembarque / chegadas' },
+              { word: 'departures', en: 'Area where flights leave.', exEn: 'Check the **departures** board.', pt: 'embarque / partidas' },
+              { word: 'check-in / bag drop', en: 'Register for flight / drop suitcase.', exEn: 'Leave your bag at **bag drop**.', pt: 'check-in / despacho de mala' }
+            ]
+          },
+          {
+            heading: '3. Extra Book Words (3A Reading)',
+            type: 'vocabGrid',
+            items: [
+              { word: 'security check', en: 'X-ray scan for bags & liquids.', exEn: 'Take out your laptop at the **security check**.', pt: 'raio-x / segurança' },
+              { word: 'stopover', en: 'Long wait between two flights.', exEn: 'We have a 5-hour **stopover** in Paris.', pt: 'escala longa' },
+              { word: 'connecting flight', en: 'The second flight you must catch.', exEn: 'Hurry or we’ll miss our **connecting flight**!', pt: 'voo de conexão' },
+              { word: 'departure lounge', en: 'Waiting room with seats & shops.', exEn: 'We waited in the **departure lounge**.', pt: 'sala de embarque' },
+              { word: 'duty-free shop', en: 'Tax-free shop inside the airport.', exEn: 'She bought perfume in the **duty-free shop**.', pt: 'loja free shop' },
+              { word: 'delay / queue', en: 'Late flight / line of people.', exEn: 'Long **queues** and flight **delays**.', pt: 'atraso / fila' }
             ]
           }
         ]
       },
 
-      // ==================== MODULE 2: FUTURE PLANS (BE GOING TO vs PRESENT CONTINUOUS) ====================
+      // ==================== MODULE 2: FUTURE PLANS (3A & 3B) ====================
       {
         id: 'u3_future',
-        badge: '3A & 3B · Future',
-        title: 'Be Going To vs Present Continuous (Future Made Simple!)',
-        titlePt: 'Be Going To vs Present Continuous: Como Falar do Futuro Sem Erro!',
-        subtitle: 'Learn the exact formula for both forms, when to use each one, and how to pass every grammar question',
-        subtitlePt: 'Aprenda a fórmula exata de cada um, quando usar e as pegadinhas clássicas da prova',
-        introEn: 'In Unit 3, you use TWO easy ways to talk about the future: (1) **be going to + verb** for intentions, dreams, and obvious predictions, and (2) **Present Continuous (am/is/are + -ing)** for fixed plans already in your calendar!',
-        introPt: 'Na Unidade 3, você usa DUAS formas fáceis para falar do futuro: (1) <strong>be going to + verbo</strong> para intenções, planos gerais e previsões com pista visual, e (2) <strong>Present Continuous (am/is/are + -ing)</strong> para compromissos já marcados no calendário!',
+        badge: '3A–3B · Grammar',
+        title: 'Future Plans',
+        titlePt: 'Futuro: Going to vs -ing',
+        subtitle: 'Two simple ways to talk about the future in Unit 3.',
+        introEn: 'Always keep **am / is / are**! Use **going to** for plans & predictions; use **verb-ing** for calendar dates.',
+        introPt: 'Nunca tire o am / is / are! Use going to para planos e previsões; use verbo-ing para compromissos marcados.',
         sections: [
           {
-            heading: '1. Quick Decision Guide: Which Future Should I Use?',
+            heading: '1. When to Use Each One',
             type: 'decisionTree',
             branches: [
               {
-                tag: 'USE 1 · BE GOING TO (Plans & Intentions)',
-                result: 'am / is / are + going to + base verb',
+                tag: 'BE GOING TO · PLAN',
+                result: 'am / is / are + going to + verb',
                 tone: 'green',
-                ruleEn: 'Use **be going to** when you have already decided to do something in the future (a general plan, dream, or intention — even without an exact hour).',
+                ruleEn: 'For general **plans or dreams** (no exact time needed).',
                 examples: [
-                  { text: 'One day, **I’m going to travel** around Asia.', audio: 'One day, I am going to travel around Asia.' },
-                  { text: 'What **are you going to do** after college?', audio: 'What are you going to do after college?' },
-                  { text: 'We **aren’t going to finish** this work today.', audio: 'We are not going to finish this work today.' },
-                  { text: 'How long **are they going to stay** in Cork?', audio: 'How long are they going to stay in Cork?' }
+                  { text: 'One day **I’m going to travel**.', audio: 'One day I am going to travel.' },
+                  { text: 'What **are you going to do**?', audio: 'What are you going to do?' },
+                  { text: 'We **aren’t going to finish** today.', audio: 'We are not going to finish today.' }
                 ],
-                pt: '<strong>Uso 1 — Planos e intenções:</strong> Use <strong>be going to + verbo normal</strong> quando você já decidiu fazer algo (um plano, sonho ou intenção), mesmo sem hora marcada no calendário.'
+                pt: '<strong>Plano / intenção:</strong> você já decidiu fazer, mesmo sem hora marcada.'
               },
               {
-                tag: 'USE 2 · BE GOING TO (Predictions with Evidence!)',
-                result: 'Look at the clue → It’s going to happen!',
+                tag: 'BE GOING TO · PREDICTION',
+                result: 'You SEE a clue right now!',
                 tone: 'amber',
-                ruleEn: 'Use **be going to** to predict the future when you can **SEE or KNOW** right now what is about to happen (dark clouds, running late, cold sky, hating parties).',
+                ruleEn: 'When you can **see or know** what is about to happen.',
                 examples: [
-                  { text: 'Look at those black clouds! **It’s going to rain**.', audio: 'Look at those black clouds! It is going to rain.' },
-                  { text: 'Hurry up! **We’re going to miss** the bus!', audio: 'Hurry up! We are going to miss the bus!' },
-                  { text: 'You don’t need an umbrella. **It isn’t going to rain**.', audio: 'You do not need an umbrella. It is not going to rain.' },
-                  { text: 'Do you think Lucas **is going to pass** his test?', audio: 'Do you think Lucas is going to pass his test?' }
+                  { text: 'Dark clouds! **It’s going to rain**.', audio: 'Dark clouds! It is going to rain.' },
+                  { text: 'Hurry up! **We’re going to miss** the train!', audio: 'Hurry up! We are going to miss the train!' },
+                  { text: 'You don’t need an umbrella. **It isn’t going to rain**.', audio: 'You do not need an umbrella. It is not going to rain.' }
                 ],
-                pt: '<strong>Uso 2 — Previsão com pista agora:</strong> Quando você olha e já percebe o que vai acontecer (nuvem preta, atrasado pro trem, tempo frio, etc.), use <strong>be going to</strong>!'
+                pt: '<strong>Previsão com pista:</strong> nuvem preta, atraso pro trem, céu azul...'
               },
               {
-                tag: 'USE 3 · PRESENT CONTINUOUS (Fixed Calendar Arrangements!)',
-                result: 'am / is / are + verb-ing (+ future time)',
+                tag: 'PRESENT CONTINUOUS · FIXED DATE',
+                result: 'am / is / are + verb-ing',
                 tone: 'blue',
-                ruleEn: 'Use **Present Continuous** for **fixed arrangements** (booked tickets, meetings, dinners with friends, travel plans) with time words like *tonight, tomorrow, on Saturday, at Christmas, next week*. NEVER use Present Simple (*I see him tomorrow* ❌)!',
+                ruleEn: 'For **booked meetings or trips** (*tonight, tomorrow, on Saturday*).',
                 examples: [
-                  { text: '**I’m spending** New Year’s Eve in Galway.', audio: 'I am spending New Year’s Eve in Galway.' },
-                  { text: '**We aren’t going** away at Christmas.', audio: 'We are not going away at Christmas.' },
-                  { text: '**Are you seeing** your tutor tomorrow?', audio: 'Are you seeing your tutor tomorrow?' },
-                  { text: 'Where **are you meeting** Leo tonight?', audio: 'Where are you meeting Leo tonight?' }
+                  { text: '**Are you seeing** Daniel tomorrow?', audio: 'Are you seeing Daniel tomorrow?' },
+                  { text: '**I’m spending** New Year in Galway.', audio: 'I am spending New Year in Galway.' },
+                  { text: '**We aren’t going** away at Christmas.', audio: 'We are not going away at Christmas.' }
                 ],
-                pt: '<strong>Uso 3 — Compromisso fixo na agenda:</strong> Para encontro marcado, viagem comprada ou jantar combinado com horário/dia (<em>tomorrow, tonight, on Saturday</em>), use <strong>am/is/are + verbo-ing</strong>! Nunca use presente simples (<em>I meet him tonight</em> ❌).'
+                pt: '<strong>Agenda marcada:</strong> encontro, jantar ou viagem com dia/hora fixos. Nunca use presente simples (<em>I see him tomorrow</em> ❌)!'
               }
             ]
           },
           {
-            heading: '2. Step-by-Step Formula (So You Never Drop AM / IS / ARE!)',
+            heading: '2. Quick Formula (+ / – / ?)',
             type: 'steps',
-            items: [
-              { num: '+', title: 'Positive Sentences', en: '**Going to:** `I’m / He’s / We’re + going to + verb` → *She’s going to study law.*<br>**Pres. Cont.:** `I’m / He’s / We’re + verb-ing` → *They’re flying to Porto on Friday.*', pt: '<strong>Afirmativa:</strong> NUNCA esqueça o verbo <em>be</em> (am/is/are)! Em <em>going to</em>, o verbo depois de <em>to</em> fica normal (sem -ing, sem -s).' },
-              { num: '–', title: 'Negative Sentences', en: '**Going to:** `am not / isn’t / aren’t + going to + verb` → *I’m not going to enjoy it.*<br>**Pres. Cont.:** `am not / isn’t / aren’t + verb-ing` → *I’m not having dinner with Ben tonight.*', pt: '<strong>Negativa:</strong> Só colocar <em>not</em> no <em>be</em>: <em>I’m not</em>, <em>he/she/it isn’t</em>, <em>we/you/they aren’t</em>.' },
-              { num: '?', title: 'Questions (Flip BE before the Subject!)', en: '**Going to:** `(Wh-) + am/is/are + subject + going to + verb?` → *What **are** you **going to** do?*<br>**Pres. Cont.:** `(Wh-) + am/is/are + subject + verb-ing?` → *When **is** Sam **getting** a new car?*', pt: '<strong>Pergunta:</strong> Passe <strong>am / is / are</strong> para ANTES da pessoa! Ex: <em>Where <strong>are</strong> you meeting Ana?</em> (Nunca "Where you are meeting" ❌).' }
+            steps: [
+              {
+                num: '+',
+                titleEn: 'Positive',
+                bodyEn: '`I’m / He’s / We’re` + **going to + verb** (or **verb-ing**).',
+                exampleEn: 'They’re **travelling** to Cork on Saturday.',
+                pt: '<strong>Afirmativa:</strong> nunca esqueça o <em>am / is / are</em>!'
+              },
+              {
+                num: '–',
+                titleEn: 'Negative',
+                bodyEn: '`I’m not / isn’t / aren’t` + **going to + verb** (or **verb-ing**).',
+                exampleEn: 'I’m **not having** dinner with Ben tonight.',
+                pt: '<strong>Negativa:</strong> nunca use <em>don’t</em> com <em>going to</em> ou <em>-ing</em>!'
+              },
+              {
+                num: '?',
+                titleEn: 'Question (Flip BE first!)',
+                bodyEn: '`(Wh-) + am / is / are` + **subject** + **going to / verb-ing?**',
+                exampleEn: 'Where **are you meeting** Leo tonight?',
+                pt: '<strong>Pergunta:</strong> passe <strong>am / is / are</strong> para ANTES da pessoa!'
+              }
             ]
           },
           {
-            heading: '3. Exam Trap: Present Continuous = NOW or FUTURE?',
+            heading: '3. Exam Check: NOW or FUTURE?',
             type: 'table',
-            headers: ['Sentence', 'NOW or FUTURE?', 'Clue Word!'],
+            headers: ['Sentence', 'Meaning', 'Clue'],
             rows: [
-              ['I’m packing my suitcase right now.', '**NOW** (happening at this moment)', '*right now / at the moment*'],
-              ['I’m flying to Berlin at 8 o’clock tonight.', '**FUTURE** (fixed flight arrangement)', '*at 8 o’clock tonight*'],
-              ['She’s living in Dublin this year.', '**NOW** (temporary present situation)', '*living* (current life)'],
-              ['She’s moving to Canada next month.', '**FUTURE** (arranged move)', '*next month*'],
-              ['We’re meeting Maya for lunch on Sunday.', '**FUTURE** (planned appointment)', '*on Sunday*'],
-              ['You aren’t listening to what I’m saying!', '**NOW** (happening right now)', 'present speech']
+              ['I’m packing my bag **now**.', '**NOW**', 'happening now'],
+              ['I’m flying to Rome **tonight**.', '**FUTURE**', '*tonight*'],
+              ['She’s living in Dublin.', '**NOW**', 'current life'],
+              ['She’s moving **next month**.', '**FUTURE**', '*next month*']
             ],
-            notePt: 'Dica de ouro: olhe a palavra de tempo no final da frase! Se tem <strong>tonight, tomorrow, on Sunday, next month</strong> → é <strong>FUTURO</strong>!'
+            notePt: 'Dica rápida: viu <strong>tonight, tomorrow, on Saturday, next month</strong> no final → é <strong>FUTURO</strong>!'
           }
         ]
       },
 
-      // ==================== MODULE 3: VERBS + PREPOSITIONS (TEST WORD FOCUS) ====================
+      // ==================== MODULE 3: VERBS + PREPOSITIONS (3B) ====================
       {
         id: 'u3_verbs_preps',
-        badge: '3B · Verbs + Preps',
-        title: 'Verbs + Prepositions — Learn Every Exact Pair!',
-        titlePt: 'Verbos + Preposições — Decore Cada Parzinho que Cai na Prova!',
-        subtitle: 'In English, many verbs ALWAYS walk hand-in-hand with ONE specific preposition — never translate word-for-word from Portuguese!',
-        subtitlePt: 'Em inglês, vários verbos sempre andam de mãos dadas com UMA preposição fixa — não traduza ao pé da letra do português!',
-        introEn: 'This is a guaranteed exam section in Unit 3! Portuguese and English use DIFFERENT prepositions (for example, in Portuguese we say "depender DE", "pagar O jantar", "casar COM", "chegar EM" — in English they are **depend ON**, **pay FOR**, **arrive IN/AT**!). Click every card below to hear the natural chunk.',
-        introPt: 'Isso cai com certeza na prova da Unidade 3! O segredo é decorar o verbo JUNTO com a preposição como se fosse uma palavra só (ex: <em>wait-for</em>, <em>pay-for</em>, <em>depend-on</em>, <em>spend-on</em>).',
+        badge: '3B · Vocab',
+        title: 'Verbs + Preps',
+        titlePt: 'Verbos + Preposições',
+        subtitle: 'Memorize each verb together with its exact preposition.',
+        introEn: 'In English, each verb takes **one fixed preposition**. Study the **3 traps** first, then tap each card to listen.',
+        introPt: 'Decore o verbo colado na preposição como uma palavra só. Veja as 3 pegadinhas primeiro!',
         sections: [
           {
-            heading: '1. The 16 Must-Know Verb + Preposition Pairs (Click to Listen!)',
-            type: 'vocabGrid',
-            items: [
-              { word: 'arrive in', en: 'Arrive in a CITY or COUNTRY (big place!). NEVER "arrive to"!', exEn: 'We **arrived in** Dublin on Friday night.', pt: 'chegar em (cidade ou país)', exPt: 'Chegamos em Dublin na sexta à noite.' },
-              { word: 'arrive at', en: 'Arrive at a BUILDING, AIRPORT, HOTEL, WORK, or STATION.', exEn: 'She **arrived at** the airport two hours early.', pt: 'chegar no/na (prédio, trabalho, aeroporto, hotel)', exPt: 'Ela chegou no aeroporto duas horas mais cedo.' },
-              { word: 'wait for', en: 'Stay somewhere until someone or something comes.', exEn: 'I’m **waiting for** a friend outside the café.', pt: 'esperar por alguém / algo', exPt: 'Estou esperando um amigo fora do café.' },
-              { word: 'fall in love with', en: 'Start to love someone romantically.', exEn: 'He **fell in love with** a girl from Cork.', pt: 'apaixonar-se por', exPt: 'Ele se apaixonou por uma garota de Cork.' },
-              { word: 'worry about', en: 'Feel nervous or anxious about a problem or future event.', exEn: 'Don’t **worry about** the exam — you studied hard!', pt: 'preocupar-se com', exPt: 'Não se preocupe com a prova — você estudou muito!' },
-              { word: 'write to', en: 'Send an email, text, or letter to a person.', exEn: 'I need to **write an email to** my teacher today.', pt: 'escrever (um e-mail/carta) para alguém', exPt: 'Preciso escrever um e-mail para o meu professor hoje.' },
-              { word: 'spend money on', en: 'Use money to buy something (ALWAYS "on", never "in"!).', exEn: 'I **spend** a lot of **money on** books and coffee.', pt: 'gastar dinheiro com / em', exPt: 'Eu gasto muito dinheiro com livros e café.' },
-              { word: 'pay for', en: 'Give money to buy a meal, ticket, or item (ALWAYS "for"!).', exEn: 'Let me **pay for** lunch today — it’s your birthday!', pt: 'pagar por (uma refeição / ingresso / coisa)', exPt: 'Deixa eu pagar o almoço hoje — é seu aniversário!' },
-              { word: 'agree with', en: 'Have the same opinion as someone.', exEn: 'I completely **agree with** your idea.', pt: 'concordar com', exPt: 'Eu concordo completamente com a sua ideia.' },
-              { word: 'disagree with', en: 'Have a different opinion from someone.', exEn: 'I’m sorry, but I **disagree with** you on that point.', pt: 'discordar de', exPt: 'Desculpe, mas eu discordo de você nesse ponto.' },
-              { word: 'depend on', en: 'Be decided or changed by something else (NEVER "of"!).', exEn: 'Our picnic **depends on** the weather tomorrow.', pt: 'depender de (SEMPRE "on"!)', exPt: 'Nosso piquenique depende do tempo amanhã.' },
-              { word: 'ask for', en: 'Politely request something (food, help, directions, a bill).', exEn: 'I **asked for** a green salad, not chips!', pt: 'pedir (algo)', exPt: 'Eu pedi uma salada verde, não batata frita!' },
-              { word: 'listen to', en: 'Pay attention to sounds, music, or a person speaking.', exEn: 'Please **listen to** what I’m saying!', pt: 'ouvir / escutar (SEMPRE "to"!)', exPt: 'Por favor, escute o que eu estou dizendo!' },
-              { word: 'talk to ... about ...', en: 'Speak TO a person ABOUT a topic (also: speak to ... about).', exEn: 'I need to **talk to** my manager **about** my shift.', pt: 'falar COM alguém SOBRE algo', exPt: 'Preciso falar com meu gerente sobre meu turno.' },
-              { word: 'believe in', en: 'Think that something exists or is true (ghosts, magic, love).', exEn: 'Do you **believe in** love at first sight?', pt: 'acreditar em', exPt: 'Você acredita em amor à primeira vista?' },
-              { word: 'belong to', en: 'Be owned by someone; be a member of a club.', exEn: 'Excuse me, who does this black bag **belong to**?', pt: 'pertencer a', exPt: 'Com licença, a quem pertence esta bolsa preta?' }
-            ]
-          },
-          {
-            heading: '2. The 3 Biggest Preposition Traps (Never Fall for These!)',
+            heading: '1. The 3 Exam Traps (Watch Out!)',
             type: 'decisionTree',
             branches: [
               {
-                tag: 'TRAP 1 · ARRIVE IN vs ARRIVE AT',
-                result: 'NEVER say "arrive to" ❌',
+                tag: 'TRAP 1 · ARRIVE',
+                result: 'arrive IN (city) · arrive AT (place)',
                 tone: 'green',
-                ruleEn: '**arrive IN** = big map places (cities, countries: *in Ireland, in Rome*). **arrive AT** = specific buildings/points (*at work, at school, at the hotel, at the airport*).',
+                ruleEn: 'City or country → **arrive IN**. Building, work, airport → **arrive AT**. NEVER *arrive to*!',
                 examples: [
-                  { text: 'We arrived **in** Madrid at midnight.', audio: 'We arrived in Madrid at midnight.' },
-                  { text: 'I arrived **at** work ten minutes early.', audio: 'I arrived at work ten minutes early.' }
+                  { text: 'arrive **in** Dublin', audio: 'arrive in Dublin' },
+                  { text: 'arrive **at** work', audio: 'arrive at work' }
                 ],
-                pt: '<strong>Regra de ouro:</strong> nunca diga <em>arrive to</em>! Cidade/país = <strong>arrive IN</strong>. Prédio/trabalho/aeroporto/hotel = <strong>arrive AT</strong>.'
+                pt: 'Cidade/país = <strong>in</strong> · Prédio/trabalho/aeroporto = <strong>at</strong> · Nunca <em>to</em>!'
               },
               {
-                tag: 'TRAP 2 · THINK ABOUT vs THINK OF',
-                result: 'Topic = ABOUT · Opinion = OF',
+                tag: 'TRAP 2 · MONEY',
+                result: 'pay FOR · spend money ON',
                 tone: 'amber',
-                ruleEn: 'Use **think ABOUT** when something is inside your mind (*What are you thinking about?*). Use **think OF** to ask for someone’s opinion (*What do you think of this jacket?*).',
+                ruleEn: '**pay FOR** a meal or ticket. **spend money ON** books or clothes.',
                 examples: [
-                  { text: 'You’re quiet — what are you **thinking about**?', audio: 'You are quiet — what are you thinking about?' },
-                  { text: 'What do you **think of** my new shoes?', audio: 'What do you think of my new shoes?' }
+                  { text: '**pay for** a meal', audio: 'pay for a meal' },
+                  { text: '**spend money on** books', audio: 'spend money on books' }
                 ],
-                pt: '<strong>Diferença simples:</strong> pensando em algo na cabeça = <strong>think ABOUT</strong>. Pedindo opinião ("o que você acha de...?") = <strong>think OF</strong>!'
+                pt: 'Pagar refeição = <strong>pay FOR</strong> · Gastar dinheiro com = <strong>spend ON</strong>!'
               },
               {
-                tag: 'TRAP 3 · PAY FOR vs SPEND ON',
-                result: 'pay FOR a thing · spend money ON a thing',
+                tag: 'TRAP 3 · THINK & DEPEND',
+                result: 'depend ON · think ABOUT / OF',
                 tone: 'blue',
-                ruleEn: 'After **pay**, use **FOR** before the item (*pay for the meal, pay for a ticket*). After **spend money/time**, use **ON** (*spend money on clothes, spend money on books*).',
+                ruleEn: 'Always **depend ON**! **think ABOUT** = topic in your head · **think OF** = opinion.',
                 examples: [
-                  { text: 'Who is going to **pay for** the meal?', audio: 'Who is going to pay for the meal?' },
-                  { text: 'I don’t **spend** much money **on** clothes.', audio: 'I do not spend much money on clothes.' }
+                  { text: 'It **depends on** the weather.', audio: 'It depends on the weather.' },
+                  { text: 'What do you **think of** this?', audio: 'What do you think of this?' }
                 ],
-                pt: '<strong>Não confunda:</strong> <em>pay <strong>FOR</strong></em> (pagar a conta/refeição) vs <em>spend money <strong>ON</strong></em> (gastar dinheiro com livros/roupas)!'
+                pt: 'Depender de = <strong>depend ON</strong> (nunca "of"!) · Pedir opinião = <strong>think OF</strong>.'
               }
+            ]
+          },
+          {
+            heading: '2. All 14 Test Pairs (Tap to Listen)',
+            type: 'vocabGrid',
+            items: [
+              { word: 'wait for', en: 'Stay until someone comes.', exEn: 'I’m **waiting for** a friend.', pt: 'esperar por' },
+              { word: 'fall in love with', en: 'Start loving someone.', exEn: 'He **fell in love with** Anna.', pt: 'apaixonar-se por' },
+              { word: 'worry about', en: 'Feel nervous about a problem.', exEn: 'Don’t **worry about** the test.', pt: 'preocupar-se com' },
+              { word: 'write to', en: 'Send an email or letter.', exEn: '**Write an email to** your teacher.', pt: 'escrever para' },
+              { word: 'spend money on', en: 'Use money to buy things.', exEn: 'I **spend money on** books.', pt: 'gastar dinheiro com' },
+              { word: 'pay for', en: 'Give money for food/tickets.', exEn: 'I’ll **pay for** the meal.', pt: 'pagar por' },
+              { word: 'agree / disagree with', en: 'Have the same / different opinion.', exEn: 'I **disagree with** you.', pt: 'concordar / discordar de' },
+              { word: 'arrive in / at', en: 'IN city/country · AT building/work.', exEn: 'We **arrived at** work early.', pt: 'chegar em / no' },
+              { word: 'depend on', en: 'Be decided by something.', exEn: 'It **depends on** the weather.', pt: 'depender de' },
+              { word: 'ask for', en: 'Politely request something.', exEn: 'I **asked for** a salad.', pt: 'pedir (algo)' },
+              { word: 'listen to', en: 'Pay attention to sound/voice.', exEn: 'Please **listen to** me.', pt: 'ouvir / escutar' },
+              { word: 'talk to ... about ...', en: 'Speak TO a person ABOUT a topic.', exEn: '**Talk to** Sam **about** work.', pt: 'falar com ... sobre ...' },
+              { word: 'believe in', en: 'Think something exists.', exEn: 'Do you **believe in** ghosts?', pt: 'acreditar em' },
+              { word: 'belong to', en: 'Be owned by someone.', exEn: 'Who does this bag **belong to**?', pt: 'pertencer a' }
             ]
           }
         ]
       },
 
-      // ==================== MODULE 4: RELATIVE CLAUSES & PARAPHRASING WORDS ====================
+      // ==================== MODULE 4: WHO / WHICH / WHERE + PARAPHRASING (3C) ====================
       {
         id: 'u3_relatives',
-        badge: '3C · Relatives & Paraphrasing',
-        title: 'WHO / WHICH / WHERE + Paraphrasing Words (Explaining Any Word!)',
-        titlePt: 'WHO, WHICH, WHERE + Palavras de Explicação (Como Explicar Qualquer Palavra!)',
-        subtitle: 'Master defining relative clauses AND the 8 exact paraphrasing words from the Unit 3 test',
-        subtitlePt: 'Domine who / which / where e as 8 palavras de explicação que caem direto na prova!',
-        introEn: 'What do you do in Ireland when you forget an English word? You explain it with simpler words! Unit 3 teaches the exact recipe: **[Paraphrasing word] + [who / which / where] + [explanation]**.',
-        introPt: 'Esqueceu uma palavra em inglês na conversa ou na prova? Você explica usando a receita mágica da Unidade 3: <strong>[Palavra de explicação] + [who / which / where] + [descrição]</strong>!',
+        badge: '3C · Grammar & Words',
+        title: 'who / which / where',
+        titlePt: 'who, which, where + Explicar Palavras',
+        subtitle: 'Define any person, thing, or place — plus the 8 test words.',
+        introEn: 'Use **who / which / where** to explain what a word means. Learn the **3 rules** and the **8 key test words** below.',
+        introPt: 'Use who / which / where para explicar o que uma palavra significa. Veja as 3 regras e as 8 palavras exatas da prova.',
         sections: [
           {
-            heading: '1. WHO, WHICH, or WHERE? (3-Second Rule!)',
+            heading: '1. The 3-Second Rule (WHO / WHICH / WHERE)',
             type: 'decisionTree',
             branches: [
               {
-                tag: 'PERSON → WHO (or THAT)',
-                result: 'person / somebody / doctor / chef + WHO',
+                tag: 'PERSON → WHO',
+                result: 'person / somebody + WHO',
                 tone: 'green',
-                ruleEn: 'Use **who** (or *that*) to define or describe a **person**.',
+                ruleEn: 'Use **who** (or *that*) for a **person**.',
                 examples: [
-                  { text: 'A vet is somebody **who** looks after sick animals.', audio: 'A vet is somebody who looks after sick animals.' },
-                  { text: 'A flight attendant is a person **who** helps passengers on a plane.', audio: 'A flight attendant is a person who helps passengers on a plane.' },
-                  { text: 'That’s the woman **who** works at the pharmacy.', audio: 'That is the woman who works at the pharmacy.' }
+                  { text: 'A vet is somebody **who** helps animals.', audio: 'A vet is somebody who helps animals.' },
+                  { text: 'A chef is a person **who** cooks.', audio: 'A chef is a person who cooks.' }
                 ],
-                pt: '<strong>PESSOA = WHO</strong> (quem / que). Sempre que vier depois de <em>person, somebody, woman, man, doctor, teacher</em> → use <strong>who</strong>!'
+                pt: '<strong>Pessoa = WHO</strong> (quem / que).'
               },
               {
-                tag: 'THING OR ANIMAL → WHICH (or THAT)',
-                result: 'thing / something / word / animal / machine + WHICH',
+                tag: 'THING / ANIMAL → WHICH',
+                result: 'thing / something / animal / word + WHICH',
                 tone: 'amber',
-                ruleEn: 'Use **which** (or *that*) to define a **thing, object, word, food, or animal**.',
+                ruleEn: 'Use **which** (or *that*) for a **thing, word, or animal**.',
                 examples: [
-                  { text: 'A passport is something **which** you need when you travel abroad.', audio: 'A passport is something which you need when you travel abroad.' },
-                  { text: 'Kangaroos are animals **which** live in Australia.', audio: 'Kangaroos are animals which live in Australia.' },
-                  { text: '“Bistro” is a word **which** comes from French.', audio: 'Bistro is a word which comes from French.' }
+                  { text: 'A passport is something **which** you need.', audio: 'A passport is something which you need.' },
+                  { text: 'Koalas are animals **which** live in Australia.', audio: 'Koalas are animals which live in Australia.' }
                 ],
-                pt: '<strong>COISA ou ANIMAL = WHICH</strong> (que / o qual). Use depois de <em>thing, something, word, animal, machine, food</em>!'
+                pt: '<strong>Coisa, palavra ou animal = WHICH</strong>.'
               },
               {
                 tag: 'PLACE → WHERE (+ Subject!)',
-                result: 'place / somewhere / restaurant / shop + WHERE + you/people',
+                result: 'place / somewhere + WHERE + you/people',
                 tone: 'blue',
-                ruleEn: 'Use **where** for a **place** when something happens INSIDE/AT it. **IMPORTANT TRAP:** after **where**, you ALWAYS need a **subject** (*you, we, people, they*)! If a **verb** comes immediately with NO subject, use **which**!',
+                ruleEn: 'Use **where** for a **place + subject** (*you, we, people*). If a **verb** comes directly, use **which**!',
                 examples: [
-                  { text: 'A market is a place **where you** can buy fresh fruit.', audio: 'A market is a place where you can buy fresh fruit.' },
-                  { text: 'This is the café **where we** had breakfast.', audio: 'This is the café where we had breakfast.' },
-                  { text: 'Compare: A bakery is a shop **which sells** bread. (verb directly!)', audio: 'A bakery is a shop which sells bread.' }
+                  { text: 'A market is a place **where you** buy fruit.', audio: 'A market is a place where you buy fruit.' },
+                  { text: 'TRAP: A shop **which sells** bread. (verb!)', audio: 'A shop which sells bread.' }
                 ],
-                pt: '<strong>LUGAR = WHERE</strong> (onde). <strong>PEGADINHA DA PROVA:</strong> depois de <strong>where</strong> sempre tem uma pessoa/sujeito (<em>where YOU can buy...</em>, <em>where WE had dinner</em>). Se vier direto um verbo sem pessoa (<em>___ sells bread</em>), use <strong>which</strong>!'
+                pt: '<strong>Lugar + pessoa = WHERE</strong>. Se vier verbo direto sem pessoa (<em>___ sells bread</em>), use <strong>which</strong>!'
               }
             ]
           },
           {
-            heading: '2. The 8 Paraphrasing Words Tested in Unit 3 (Learn How to Use Each One!)',
+            heading: '2. The 8 Paraphrasing Words on the Test',
             type: 'vocabGrid',
             items: [
-              { word: 'somebody', en: 'Means "a person" — ALWAYS goes with WHO.', exEn: 'A nurse is **somebody** who looks after patients.', pt: 'alguém (uma pessoa)', exPt: 'Enfermeiro(a) é alguém que cuida de pacientes.' },
-              { word: 'something', en: 'Means "a thing/object" — ALWAYS goes with WHICH.', exEn: 'A passport is **something** which you need to travel abroad.', pt: 'algo / uma coisa', exPt: 'Passaporte é algo de que você precisa para viajar ao exterior.' },
-              { word: 'place / somewhere', en: 'Means "a location" — ALWAYS goes with WHERE.', exEn: 'A market is a **place** where you can buy fresh vegetables.', pt: 'um lugar / algum lugar', exPt: 'Uma feira é um lugar onde você pode comprar verduras frescas.' },
-              { word: 'kind of', en: 'Means "type of" — used to name the category (a kind of fruit/food/sport).', exEn: 'A carrot is a **kind** of vegetable.', pt: 'tipo de (categoria)', exPt: 'Cenoura é um tipo de legume.' },
-              { word: 'opposite', en: 'Means the complete contrary meaning (the opposite of...).', exEn: 'Tidy is the **opposite** of untidy.', pt: 'oposto / contrário', exPt: 'Arrumado é o oposto de bagunçado.' },
-              { word: 'similar', en: 'Means "almost the same" (similar meaning / similar to...).', exEn: 'Slim and thin have a **similar** meaning, but slim is more polite.', pt: 'parecido / semelhante', exPt: 'Slim e thin têm significado parecido, mas slim é mais educado.' },
-              { word: 'for example', en: 'Used to give a concrete example to explain how something works.', exEn: 'A dictionary has many uses; **for example**, you can check spelling.', pt: 'por exemplo', exPt: 'Um dicionário tem vários usos; por exemplo, conferir a ortografia.' },
-              { word: 'like', en: 'Used to compare with something people already know ("looks/works like").', exEn: 'A cardigan is **like** a jumper, but it has buttons at the front.', pt: 'como / parecido com', exPt: 'Um cardigã é como um suéter, mas tem botões na frente.' }
+              { word: 'somebody', en: 'A person (always + **who**).', exEn: 'A vet is **somebody** who helps sick animals.', pt: 'alguém (pessoa)' },
+              { word: 'something', en: 'A thing (always + **which**).', exEn: 'A passport is **something** which you need abroad.', pt: 'algo (coisa)' },
+              { word: 'place / somewhere', en: 'A location (always + **where**).', exEn: 'A market is a **place** where you buy fruit.', pt: 'um lugar / algum lugar' },
+              { word: 'kind of', en: 'A type or category.', exEn: 'An onion is a **kind** of vegetable.', pt: 'tipo de' },
+              { word: 'opposite', en: 'The contrary meaning.', exEn: 'Tidy is the **opposite** of untidy.', pt: 'oposto / contrário' },
+              { word: 'similar', en: 'Almost the same (**similar to**).', exEn: 'Fat and overweight have a **similar** meaning.', pt: 'parecido / semelhante' },
+              { word: 'for example', en: 'Gives one concrete example.', exEn: 'A dictionary has uses; **for example**, checking spelling.', pt: 'por exemplo' },
+              { word: 'like', en: 'Looks/works like (no "to").', exEn: 'A cardigan is **like** a sweater with buttons.', pt: 'como / parecido com' }
             ]
           }
         ]
       },
 
-      // ==================== MODULE 5: PRONUNCIATION (LETTER G, SILENT E & WORD STRESS) ====================
+      // ==================== MODULE 5: PRONUNCIATION (3A & 3C) ====================
       {
         id: 'u3_pron',
-        badge: '3A & 3C · Pronunciation',
-        title: 'Pronunciation: Letter G (/ɡ/, /dʒ/, Silent), Silent E & Stress',
-        titlePt: 'Pronúncia da Unidade 3: Letra G, E Mudo e Sílaba Tônica',
-        subtitle: 'All 3 sound groups and exact word stress patterns tested in Unit 3 — click every word to hear it!',
-        subtitlePt: 'Os 3 grupos de sons da letra G + o "E mudo" + as sílabas fortes da prova — clique para ouvir!',
-        introEn: 'In Unit 3 pronunciation tests, you match words with the **3 sounds of the letter G** (hard /ɡ/, soft /dʒ/, and silent g/gh = /aɪ/) and underline the **stressed syllable** in airport and definition words!',
-        introPt: 'Na parte de pronúncia da prova da Unidade 3, você precisa separar palavras pelos <strong>3 sons do G</strong> (G duro, G com som de DJ e G mudo) e acertar a <strong>sílaba mais forte</strong> das palavras!',
+        badge: '3A & 3C · Sounds',
+        title: 'Pronunciation',
+        titlePt: 'Pronúncia da Unidade 3',
+        subtitle: 'Letter G sounds, silent E, and exam word stress.',
+        introEn: 'Tap any word below to hear the exact sound. Focus on the **3 groups of G** and the **bold syllables**.',
+        introPt: 'Toque em qualquer palavra para ouvir. Foque nos 3 grupos do G e nas sílabas fortes destacadas.',
         sections: [
           {
-            heading: '1. The 3 Sounds of the Letter G (Exam Ex. 7 Pattern!)',
+            heading: '1. The 3 Sounds of the Letter G (Exam Pattern!)',
             type: 'decisionTree',
             branches: [
               {
-                tag: 'SOUND 1 · SILENT G / GH → /aɪ/ (bike)',
+                tag: 'SILENT G → /aɪ/ ("ai")',
                 result: 'sights · flight · sign',
                 tone: 'green',
-                ruleEn: 'In **-igh-** and **-ign**, the **g** is 100% **SILENT**, and the letter **i** sounds like the alphabet letter **/aɪ/** ("ai")!',
+                ruleEn: 'In **-igh-** and **-ign**, the **g** is silent!',
                 examples: [
-                  { text: '**sights** (/saɪts/)', audio: 'sights' },
-                  { text: '**flight** (/flaɪt/)', audio: 'flight' },
-                  { text: '**sign** (/saɪn/)', audio: 'sign' },
-                  { text: '**night** (/naɪt/)', audio: 'night' },
-                  { text: '**right** (/raɪt/)', audio: 'right' }
+                  { text: '**sights**', audio: 'sights' },
+                  { text: '**flight**', audio: 'flight' },
+                  { text: '**sign**', audio: 'sign' },
+                  { text: '**night**', audio: 'night' }
                 ],
-                pt: '<strong>Grupo 1 — G MUDO (som de "AI" /aɪ/):</strong> em <em>sights, flight, sign</em>, a letra <strong>g NÃO tem som</strong>! Só sai o som de "ai"!'
+                pt: '<strong>G mudo:</strong> você não fala o G — só sai som de "ai"!'
               },
               {
-                tag: 'SOUND 2 · SOFT G → /dʒ/ (jazz)',
+                tag: 'SOFT G → /dʒ/ ("DJ")',
                 result: 'region · general · emergency',
                 tone: 'amber',
-                ruleEn: 'Before **e, i, y**, the letter **g** usually sounds soft like **J /dʒ/** (like "jazz" or "jungle"). Look at *baggage*: **gg** = /ɡ/, **ge** = /dʒ/!',
+                ruleEn: 'Usually before **e, i, y** → soft **/dʒ/**.',
                 examples: [
-                  { text: '**region** (/ˈriːdʒən/)', audio: 'region' },
-                  { text: '**general** (/ˈdʒenərəl/)', audio: 'general' },
-                  { text: '**emergency** (/ɪˈmɜːdʒənsi/)', audio: 'emergency' },
-                  { text: '**large** (/lɑːdʒ/)', audio: 'large' },
-                  { text: '**village** (/ˈvɪlɪdʒ/)', audio: 'village' },
-                  { text: '**engineer** (/ˌendʒɪˈnɪə/)', audio: 'engineer' },
-                  { text: '**agent** (/ˈeɪdʒənt/)', audio: 'agent' }
+                  { text: '**region**', audio: 'region' },
+                  { text: '**general**', audio: 'general' },
+                  { text: '**emergency**', audio: 'emergency' },
+                  { text: '**large**', audio: 'large' },
+                  { text: '**village**', audio: 'village' },
+                  { text: '**agent**', audio: 'agent' }
                 ],
-                pt: '<strong>Grupo 2 — G SUAVE (/dʒ/ igual "DJ"):</strong> antes de <strong>e, i, y</strong>, o G normalmente tem som de "DJ": <em>region, general, emergency, large, village, engineer, agent</em>!'
+                pt: '<strong>G suave ("DJ"):</strong> geralmente antes de <strong>e, i, y</strong>.'
               },
               {
-                tag: 'SOUND 3 · HARD G → /ɡ/ (girl)',
+                tag: 'HARD G → /ɡ/ ("gato")',
                 result: 'guide · garden · organize',
                 tone: 'blue',
-                ruleEn: 'Before **a, o, u** (and in a few common exceptions before e/i like *get, give, gift, begin, forget, girl, guest*), **g** is hard **/ɡ/** (like "gato" in Portuguese)!',
+                ruleEn: 'Before **a, o, u** + exceptions (*gift, guest, forget, begin*).',
                 examples: [
-                  { text: '**guide** (/ɡaɪd/)', audio: 'guide' },
-                  { text: '**garden** (/ˈɡɑːdən/)', audio: 'garden' },
-                  { text: '**organize** (/ˈɔːɡənaɪz/)', audio: 'organize' },
-                  { text: '**gate** (/ɡeɪt/)', audio: 'gate' },
-                  { text: '**guest** (/ɡest/)', audio: 'guest' },
-                  { text: '**gift** (/ɡɪft/)', audio: 'gift' },
-                  { text: '**foggy** (/ˈfɒɡi/)', audio: 'foggy' },
-                  { text: '**forget** (/fəˈɡet/)', audio: 'forget' },
-                  { text: '**begin** (/bɪˈɡɪn/)', audio: 'begin' }
+                  { text: '**guide**', audio: 'guide' },
+                  { text: '**garden**', audio: 'garden' },
+                  { text: '**organize**', audio: 'organize' },
+                  { text: '**gate**', audio: 'gate' },
+                  { text: '**gift**', audio: 'gift' },
+                  { text: '**guest**', audio: 'guest' }
                 ],
-                pt: '<strong>Grupo 3 — G DURO (/ɡ/ igual "gato"):</strong> antes de <strong>a, o, u</strong> (<em>garden, gate, organize, foggy, guide</em>) e em exceções famosas (<em>gift, guest, forget, begin, get</em>)!'
+                pt: '<strong>G duro ("gato"):</strong> antes de <strong>a, o, u</strong> + exceções famosas (<em>gift, guest, forget</em>).'
               }
             ]
           },
           {
-            heading: '2. Magic Silent E (3C Pronunciation — Changes the Vowel!)',
+            heading: '2. Magic Silent E (Changes the Vowel!)',
             type: 'table',
-            headers: ['Short Vowel (No -e)', 'Magic Silent -e (Alphabet Vowel!)', 'Meaning Pair'],
+            headers: ['No -e (Short)', 'With -e (Alphabet Sound)', 'PT'],
             rows: [
-              ['**hat** /hæt/', '**hate** /heɪt/ (A = "ei")', 'chapéu ≠ odiar'],
-              ['**plan** /plæn/', '**plane** /pleɪn/ (A = "ei")', 'plano ≠ avião'],
-              ['**fat** /fæt/', '**fate** /feɪt/ (A = "ei")', 'gordo ≠ destino'],
-              ['**bit** /bɪt/', '**bite** /baɪt/ (I = "ai")', 'pedacinho ≠ morder'],
-              ['**sit** /sɪt/', '**site** /saɪt/ (I = "ai")', 'sentar ≠ local/site'],
-              ['**not** /nɒt/', '**note** /nəʊt/ (O = "ou")', 'não ≠ bilhete/nota'],
-              ['**cut** /kʌt/', '**cute** /kjuːt/ (U = "iu")', 'cortar ≠ fofo(a)']
+              ['**hat** /hæt/', '**hate** /heɪt/', 'chapéu ≠ odiar'],
+              ['**plan** /plæn/', '**plane** /pleɪn/', 'plano ≠ avião'],
+              ['**bit** /bɪt/', '**bite** /baɪt/', 'pouco ≠ morder'],
+              ['**not** /nɒt/', '**note** /nəʊt/', 'não ≠ nota'],
+              ['**cut** /kʌt/', '**cute** /kjuːt/', 'cortar ≠ fofo']
             ],
-            notePt: 'Regra mágica do <strong>E mudo</strong> no final: você NÃO fala o "e", mas ele faz a vogal de antes ficar com o som do alfabeto em inglês (A="ei", I="ai", O="ou", U="iu")!'
+            notePt: 'Você não fala o "e" no final, mas ele muda a vogal anterior pro som do alfabeto (A="ei", I="ai", O="ou", U="iu")!'
           },
           {
-            heading: '3. Unit 3 Word Stress — Click Every Word to Hear the Strong Syllable!',
+            heading: '3. Exam Word Stress (Tap to Listen!)',
             type: 'stressList',
             words: [
               { syllables: ['im', 'mi', 'gra', 'tion'], stress: 2 },
@@ -388,54 +392,48 @@ window.UNIT3_DATA = {
               { syllables: ['ter', 'mi', 'nal'], stress: 0 },
               { syllables: ['ar', 'ri', 'vals'], stress: 1 },
               { syllables: ['op', 'po', 'site'], stress: 0 },
-              { syllables: ['sim', 'i', 'lar'], stress: 0 },
-              { syllables: ['cus', 'toms'], stress: 0 },
-              { syllables: ['se', 'cu', 'ri', 'ty'], stress: 1 }
+              { syllables: ['sim', 'i', 'lar'], stress: 0 }
             ]
           }
         ]
       },
 
-      // ==================== MODULE 6: PRACTICAL ENGLISH — AT THE RESTAURANT ====================
+      // ==================== MODULE 6: PRACTICAL ENGLISH — RESTAURANT ====================
       {
         id: 'u3_restaurant',
-        badge: 'Practical English · Restaurant',
-        title: 'At the Restaurant — Ordering Food & Solving Problems Politely',
-        titlePt: 'No Restaurante — Como Fazer Pedidos e Resolver Problemas com Educação',
-        subtitle: 'Useful everyday English for eating out (and working in hospitality!) in Ireland',
-        subtitlePt: 'Inglês super útil do dia a dia da Unidade 3 para pedir comida e lidar com problemas na conta ou no prato',
-        introEn: 'Unit 3 finishes with Practical English Episode 2: **Restaurant problems**. Knowing these words and polite phrases helps both when you eat out and when you work in hotels or restaurants in Ireland!',
-        introPt: 'O final da Unidade 3 traz o episódio de Inglês Prático sobre restaurantes — ótimo tanto para a prova quanto para o seu dia a dia e trabalho na Irlanda!',
+        badge: 'Practical English',
+        title: 'Restaurant',
+        titlePt: 'No Restaurante',
+        subtitle: 'Key restaurant words & polite phrases from Unit 3.',
+        introEn: 'Short phrases to order food and fix mistakes politely.',
+        introPt: 'Palavras e frases curtinhas para pedir comida e resolver problemas com educação.',
         sections: [
           {
-            heading: '1. Essential Restaurant Words (Click to Listen!)',
+            heading: '1. 8 Essential Words',
             type: 'vocabGrid',
             items: [
-              { word: 'menu', en: 'The list of food and drinks you can order.', exEn: 'Could we see the **menu**, please?', pt: 'cardápio', exPt: 'Podemos ver o cardápio, por favor?' },
-              { word: 'starter', en: 'The first small dish before the main meal (e.g. soup or salad).', exEn: 'I’d like tomato soup for my **starter**.', pt: 'entrada (primeiro prato)', exPt: 'Eu gostaria de sopa de tomate de entrada.' },
-              { word: 'main course', en: 'The biggest, main part of the meal.', exEn: 'For my **main course**, I’ll have the grilled salmon.', pt: 'prato principal', exPt: 'De prato principal, vou querer o salmão grelhado.' },
-              { word: 'dessert', en: 'Sweet food eaten at the end of a meal (e.g. cake or ice cream).', exEn: 'Would you like coffee or a **dessert**?', pt: 'sobremesa', exPt: 'Gostaria de café ou sobremesa?' },
-              { word: 'bill / check', en: 'The piece of paper showing the total price (UK/IE: bill · US: check).', exEn: 'Could we have the **bill**, please?', pt: 'conta (bill na Irlanda/UK · check nos EUA)', exPt: 'Podemos pedir a conta, por favor?' },
-              { word: 'tip', en: 'Extra money you leave for the waiter when the service is good.', exEn: 'The service was lovely, so we left a 10% **tip**.', pt: 'gorjeta', exPt: 'O atendimento foi ótimo, então deixamos 10% de gorjeta.' },
-              { word: 'still or sparkling', en: 'Plain water without bubbles (still) or fizzy water with bubbles (sparkling).', exEn: 'Would you like **still or sparkling** water?', pt: 'água sem gás ou com gás', exPt: 'Você gostaria de água sem gás ou com gás?' },
-              { word: 'rare / medium / well done', en: 'How cooked you want your steak (pink inside, middle, or fully cooked).', exEn: 'How would you like your steak? — **Well done**, please.', pt: 'malpassado / ao ponto / bem passado', exPt: 'Como gostaria do seu bife? — Bem passado, por favor.' }
+              { word: 'menu', en: 'List of food and drinks.', exEn: 'Could we see the **menu**, please?', pt: 'cardápio' },
+              { word: 'starter', en: 'First small dish (soup, salad).', exEn: 'Soup for my **starter**, please.', pt: 'entrada' },
+              { word: 'main course', en: 'Main dish of the meal.', exEn: 'Salmon for my **main course**.', pt: 'prato principal' },
+              { word: 'dessert', en: 'Sweet food at the end.', exEn: 'Would you like a **dessert**?', pt: 'sobremesa' },
+              { word: 'bill / check', en: 'Paper with total price (IE: bill · US: check).', exEn: 'Could we have the **bill**, please?', pt: 'conta' },
+              { word: 'tip', en: 'Extra money for good service.', exEn: 'We left a 10% **tip**.', pt: 'gorjeta' },
+              { word: 'still / sparkling', en: 'Water without / with gas.', exEn: '**Sparkling** water, please.', pt: 'sem gás / com gás' },
+              { word: 'rare / medium / well done', en: 'How cooked your steak is.', exEn: 'My steak **well done**, please.', pt: 'malpassado / ao ponto / bem passado' }
             ]
           },
           {
-            heading: '2. Polite Phrases for Ordering & Fixing Mistakes',
+            heading: '2. 5 Polite Phrases to Remember',
             type: 'table',
-            headers: ['Situation', 'Natural Polite English Phrase'],
+            headers: ['Situation', 'Say This'],
             rows: [
-              ['Asking for a table', '**A table for four, please.** / Do you have a table for two?'],
-              ['Ordering food', '**I’d like** the tuna salad, please. / **I’ll have** the steak, please.'],
-              ['Wrong side dish', '**I’m sorry, but I asked for** a green salad, not fries.'],
-              ['Wrong steak cooking', '**Excuse me. Sorry, I asked for** my steak well done and this is rare.'],
-              ['Waiter apologizing', '**I’m really sorry. I’ll take it back** to the kitchen / **I’ll change it**.'],
-              ['Mistake on the bill', '**Excuse me, I think there’s a mistake** on the bill.'],
-              ['Asking for the bill', '**Could we have the bill, please?** (US: check)'],
-              ['Social English (agreeing)', '**That would be great!** / **Do you have any suggestions?** / **OK, time to go.**']
+              ['Order food', '**I’d like** the tuna / **I’ll have** the steak, please.'],
+              ['Wrong dish', '**I’m sorry, but I asked for** salad, not fries.'],
+              ['Mistake on bill', '**Excuse me, I think there’s a mistake.**'],
+              ['Accept a plan', '**That would be great!**'],
+              ['Ask for ideas', '**Do you have any suggestions?**']
             ],
-            notePt: 'Dica cultural na Irlanda: sempre comece reclamações com <strong>Excuse me</strong> ou <strong>I’m sorry, but I asked for...</strong> — ser educado resolve qualquer problema na hora!'
+            notePt: 'Sempre comece com <strong>Excuse me</strong> ou <strong>I’m sorry, but...</strong> para soar educado!'
           }
         ]
       }
