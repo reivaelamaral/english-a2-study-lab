@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<meta name="description" content="Treino interativo de inglês da Unidade 3, no formato do teste, com feedback e writing.">
+<title>English Unit 3 Practice</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f4fb;--card:#ffffff;--text:#1d1830;--muted:#625b78;--border:#ddd5f2;--accent:#6d28d9;--accent2:#ede9fe;--good:#15803d;--goodbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--shadow:0 8px 28px rgba(60,30,120,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#14111f;--card:#211b33;--text:#f4f1ff;--muted:#c4bce0;--border:#3d335c;--accent:#a78bfa;--accent2:#32265a;--good:#4ade80;--goodbg:#12351f;--bad:#f87171;--badbg:#451a1a;--shadow:0 8px 28px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 42px}.kicker{color:var(--accent);font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:13px}
+h1{font-size:32px;line-height:1.12;margin:5px 0 8px}h2{font-size:22px;margin:0 0 7px}h3{font-size:18px;margin:0 0 6px}p{line-height:1.55}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.grid{display:grid;gap:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:28px}}
+button{font:inherit;font-weight:750;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:14px;min-height:54px;padding:12px 16px;cursor:pointer;width:100%}
+button:active{transform:scale(.99)}button:disabled{cursor:default;opacity:1}.primary{background:var(--accent);border-color:var(--accent);color:#fff}@media(prefers-color-scheme:dark){.primary{color:#1d1238}}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--accent2);padding:6px;border-radius:16px;margin:14px 0}.segment button{border:0;background:transparent;min-height:48px}.segment button.active{background:var(--card);box-shadow:var(--shadow)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin:10px 0}.progress{height:11px;background:var(--accent2);border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--accent);transition:width .25s}
+.passage{background:var(--accent2);border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;line-height:1.6}.passage h3{margin-bottom:10px}.passage p{margin:10px 0}
+.example{border:1px dashed var(--accent);border-radius:14px;padding:13px 15px;margin:12px 0;line-height:1.5}.box{border:2px solid var(--border);border-radius:14px;padding:13px;text-align:center;font-weight:750;line-height:1.8;margin:12px 0}
+.question{font-size:22px;font-weight:850;line-height:1.38;margin:18px 0}.options{display:grid;gap:10px}.opt{text-align:left;font-size:17px;line-height:1.4}.opt.selected{border-color:var(--accent);background:var(--accent2)}.opt.correct{background:var(--goodbg);border-color:var(--good)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{border-radius:15px;padding:15px;margin:14px 0;line-height:1.55;border:1px solid var(--border);background:var(--accent2)}.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}.feedback strong{display:block;font-size:17px;margin-bottom:3px}
+textarea{width:100%;min-height:240px;resize:vertical;border:1px solid var(--border);border-radius:15px;background:var(--card);color:var(--text);font:inherit;font-size:17px;line-height:1.55;padding:15px}
+.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);line-height:1.45}.mark{font-weight:900;min-width:22px;text-align:center}.ok{color:var(--good)}.no{color:var(--bad)}
+.score{font-size:52px;font-weight:950;line-height:1;margin:10px 0}.review{border-top:1px solid var(--border);padding:13px 0;line-height:1.5}.pill{display:inline-block;background:var(--accent2);border-radius:99px;padding:5px 10px;font-size:13px;font-weight:800;margin:3px 3px 3px 0}
+details{margin:10px 0}summary{cursor:pointer;font-weight:800;padding:8px 0}ul{line-height:1.6;padding-left:22px}.small{font-size:14px;color:var(--muted);line-height:1.5}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.topbar button{width:auto;min-height:44px;padding:8px 14px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const q=(t,o,e)=>({t,o,a:0,e});
+const TESTS=[
+{
+ name:"Simulado 1",place:"Cork Airport",
+ passageTitle:"Working at the airport",
+ passage:[
+  "Ana Costa, 28, security officer. Ana worked in a hotel before she came to the airport. Now she checks bags and helps passengers at security. She likes the work because every day is different. The difficult part is when people are late and worried about their flights.",
+  "Miguel Santos, 34, service manager. Miguel helps passengers from check-in to the gate. He answers questions, changes travel plans and talks to people all day. He thinks the job is exciting, but he does not like getting up at 4 in the morning.",
+  "Priya Nair, 41, operations controller. Priya watches flight times on a computer and talks to teams around the airport. When there is a delay, she helps them make a new plan. She says communication is the most important part of her job."
+ ],
+ example:{t:"Example: Ana works at ___.",o:["an airport","a school","a hotel"],a:0},
+ reading:[
+  q("Before the airport, Ana worked in ___.",["a hotel","a hospital","a bank"],"Ana worked in a hotel before she came to the airport."),
+  q("Ana thinks the difficult part is when passengers are ___.",["late and worried","friendly","early"],"The difficult part is when people are late and worried."),
+  q("Miguel helps passengers from check-in to ___.",["the gate","their homes","the hotel"],"Miguel helps passengers from check-in to the gate."),
+  q("Miguel does not like ___.",["getting up very early","talking to people","changing travel plans"],"He does not like getting up at 4 in the morning."),
+  q("For Priya, the most important part of the job is ___.",["communication","driving","cooking"],"Priya says communication is the most important part.")
+ ],
+ box:["study","not rain","miss","visit","not work","travel","pass","snow"],
+ going:[
+  q("One day we ___ our family in Brazil.",["are going to visit","is going to visit","are go to visit"],"Com we, usamos are going to + verbo."),
+  q("Look at the sun. It ___ today.",["is not going to rain","are not going to rain","does not going to rain"],"Com it, o negativo é is not going to rain."),
+  q("Hurry up! We ___ the bus.",["are going to miss","is going to miss","be going to miss"],"É uma previsão com sinal claro: vocês estão atrasados."),
+  q("She ___ hard for the test tonight.",["is going to study","are going to study","is go to study"],"Com she, usamos is going to study."),
+  q("They ___ tomorrow because it is a holiday.",["are not going to work","is not going to work","do not going to work"],"Com they, o negativo é are not going to work.")
+ ],
+ relative:[
+  q("That is the woman ___ works at the information desk.",["who","which","where"],"Pessoa usa who."),
+  q("This is the café ___ we had coffee.",["where","who","which"],"Café é um lugar, então usamos where."),
+  q("A passport is a document ___ you need for travel.",["which","who","where"],"Documento é uma coisa, então usamos which."),
+  q("Dogs are animals ___ can help people.",["which","who","where"],"Animal usa which neste tipo de frase."),
+  q("A pilot is a person ___ flies a plane.",["who","which","where"],"Pilot é uma pessoa, então usamos who.")
+ ],
+ airport:[
+  q("Which t______ do international flights leave from?",["terminal","trolley","ticket"],"Terminal é a parte do aeroporto de onde os voos saem."),
+  q("Flight 214 to Lisbon leaves from g______ number 9.",["gate","garden","guide"],"Gate é o portão de embarque."),
+  q("After the flight, they went to b______ reclaim to get their suitcases.",["baggage","border","breakfast"],"A expressão é baggage reclaim."),
+  q("We went through passport c______ before we got on the plane.",["control","customs","check-in"],"A expressão é passport control."),
+  q("I cannot carry all these bags. I need a t______.",["trolley","terminal","ticket"],"Trolley é o carrinho para malas.")
+ ],
+ writing:{prompt:"A friend in Galway emails you and asks about your plans to visit him or her. Write an email to answer him or her.",guide:["How are you and your family?","What date are you coming to visit me?","Are you flying or coming by train?","What time are you arriving?","What do you want to do when you are here?"]}
+},
+{
+ name:"Simulado 2",place:"Dublin Airport",
+ passageTitle:"Three airport jobs",
+ passage:[
+  "Laura Byrne, 25, check-in agent. Laura gives passengers their boarding passes and checks their bags. She enjoys speaking English with people from many countries. Sometimes passengers arrive late, and she has to work very quickly.",
+  "Omar Haddad, 31, baggage handler. Omar moves suitcases between the terminal and the planes. The work is physical, and he walks a lot every day. He likes his team, but winter mornings can be very cold.",
+  "Emma Doyle, 38, cleaning supervisor. Emma organizes a team that cleans the departure areas. She checks the work and helps when there is a problem. She says a clean airport makes passengers feel calm."
+ ],
+ example:{t:"Example: Laura gives passengers ___.",o:["boarding passes","passports","tickets for trains"],a:0},
+ reading:[
+  q("Laura enjoys ___.",["speaking with people from many countries","working alone","getting up late"],"Laura enjoys speaking English with people from many countries."),
+  q("Laura has to work quickly when passengers ___.",["arrive late","are early","have no bags"],"She has to work quickly when passengers arrive late."),
+  q("Omar moves suitcases between the terminal and ___.",["the planes","the hotels","the city"],"Omar moves suitcases between the terminal and the planes."),
+  q("Omar does not like ___.",["cold winter mornings","his team","walking"],"Winter mornings can be very cold."),
+  q("Emma says a clean airport makes passengers feel ___.",["calm","hungry","angry"],"A clean airport makes passengers feel calm.")
+ ],
+ box:["buy","not snow","win","leave","not enjoy","do","be late","rain"],
+ going:[
+  q("I ___ a new phone next month. I saved the money.",["am going to buy","is going to buy","am buy"],"Com I, usamos am going to buy."),
+  q("It is warm today. It ___ tonight.",["is not going to snow","are not going to snow","does not going to snow"],"Com it, o negativo é is not going to snow."),
+  q("Our team is playing very well. We ___ the game.",["are going to win","is going to win","be going to win"],"Com we, usamos are going to win."),
+  q("What time ___ you ___ home tomorrow?",["are / going to leave","is / going to leave","do / going to leave"],"A pergunta é What time are you going to leave...?"),
+  q("I do not want to go to the party. I know I ___ it.",["am not going to enjoy","is not going to enjoy","do not going to enjoy"],"Com I, o negativo é am not going to enjoy.")
+ ],
+ relative:[
+  q("A nurse is a person ___ helps sick people.",["who","which","where"],"Pessoa usa who."),
+  q("This is the shop ___ I bought my bag.",["where","who","which"],"Shop é um lugar, então usamos where."),
+  q("A charger is a thing ___ you use for your phone.",["which","who","where"],"Charger é uma coisa, então usamos which."),
+  q("That is the man ___ drives the airport bus.",["who","which","where"],"Man é uma pessoa, então usamos who."),
+  q("A library is a place ___ you can read and study.",["where","who","which"],"Library é um lugar, então usamos where.")
+ ],
+ airport:[
+  q("She did not stop at c______ because she had nothing to declare.",["customs","check-in","control"],"Customs é a alfândega."),
+  q("You can take the l______ or the stairs to the next floor.",["lift","line","luggage"],"Lift é elevador."),
+  q("I waited for my sister in a______ after her flight landed.",["arrivals","departures","airlines"],"Arrivals é a área de chegada."),
+  q("Check the screen in d______ to find your flight.",["departures","arrivals","customs"],"Departures é a área de partidas."),
+  q("Please show your passport at c______.",["check-in","customs","control"],"Check-in é onde você registra a passagem e a bagagem.")
+ ],
+ writing:{prompt:"Your cousin in London emails you and asks about your plans to visit him or her. Write an email to answer him or her.",guide:["How are you and your family?","What date are you coming to visit me?","Are you flying or coming by train?","What time are you arriving?","What do you want to do when you are here?"]}
+}
+,
+{
+ name:"Simulado 3",place:"Shannon Airport",
+ passageTitle:"People at the airport",
+ passage:[
+  "David Murphy, 29, information officer. David answers questions about flights, buses and hotels. He speaks slowly and clearly because many passengers are tired or nervous. He likes helping families find the right gate.",
+  "Sarah Kelly, 36, customs officer. Sarah checks bags and asks passengers questions about what they are bringing into the country. The job needs attention and patience. She says most people are honest and polite.",
+  "Tom Walsh, 27, flight attendant. Tom works on flights to Spain and Portugal. He serves drinks, checks seat belts and helps passengers feel safe. He loves travelling, but he misses his family when he sleeps in another city."
+ ],
+ example:{t:"Example: David answers questions about ___.",o:["flights, buses and hotels","food and clothes","schools and jobs"],a:0},
+ reading:[
+  q("David speaks slowly and clearly because passengers can be ___.",["tired or nervous","hungry","late for school"],"Many passengers are tired or nervous."),
+  q("David likes helping families find ___.",["the right gate","a restaurant","their cars"],"He likes helping families find the right gate."),
+  q("Sarah asks passengers about ___.",["what they are bringing into the country","their jobs","their families"],"Sarah asks what passengers are bringing into the country."),
+  q("Sarah says most people are ___.",["honest and polite","angry","in a hurry"],"Most people are honest and polite."),
+  q("Tom misses his family when he ___.",["sleeps in another city","serves drinks","checks seat belts"],"He misses his family when he sleeps in another city.")
+ ],
+ box:["move","pass","travel","not rain","meet","cook","miss","snow"],
+ going:[
+  q("Next year, we ___ to a bigger house.",["are going to move","is going to move","are move"],"Com we, usamos are going to move."),
+  q("You studied a lot. I think you ___ the exam.",["are going to pass","is going to pass","be going to pass"],"Com you, usamos are going to pass."),
+  q("One day she ___ around Europe by train.",["is going to travel","are going to travel","is travel"],"Com she, usamos is going to travel."),
+  q("The sky is clear. It ___ this afternoon.",["is not going to rain","are not going to rain","does not going to rain"],"Com it, o negativo é is not going to rain."),
+  q("I ___ my friend at the station at 6.",["am going to meet","is going to meet","am meet"],"Com I, usamos am going to meet.")
+ ],
+ relative:[
+  q("A cook is a person ___ makes food in a restaurant.",["who","which","where"],"Pessoa usa who."),
+  q("This is the hotel ___ we stayed last year.",["where","who","which"],"Hotel é um lugar, então usamos where."),
+  q("A suitcase is a thing ___ you use for clothes when you travel.",["which","who","where"],"Suitcase é uma coisa, então usamos which."),
+  q("That is the teacher ___ helps me with English.",["who","which","where"],"Teacher é uma pessoa, então usamos who."),
+  q("A market is a place ___ you can buy fresh food.",["where","who","which"],"Market é um lugar, então usamos where.")
+ ],
+ airport:[
+  q("You can buy perfume in the d______ shop.",["duty-free","departure","direct"],"Duty-free shop é a loja sem imposto no aeroporto."),
+  q("Passengers wait in the departure l______ before the flight.",["lounge","lift","line"],"Departure lounge é a sala de espera das partidas."),
+  q("Each p______ needs a boarding pass.",["passenger","pilot","porter"],"Passenger é o passageiro."),
+  q("The f______ attendant showed us the safety instructions.",["flight","front","first"],"Flight attendant é o comissário ou a comissária de bordo."),
+  q("Show your passport at passport c______.",["control","customs","check-in"],"A expressão é passport control.")
+ ],
+ writing:{prompt:"Your sister in Dublin emails you and asks about your plans to visit her. Write an email to answer her.",guide:["How are you and your family?","What date are you coming to visit me?","Are you flying or coming by train?","What time are you arriving?","What do you want to do when you are here?"]}
+}
+];
+const TRAINING=[
+{title:"1. Present continuous: future arrangements",instruction:"Choose the correct sentence about a future arrangement.",items:[
+ q("I / spend / Sunday with my family",["I am spending Sunday with my family.","I spending Sunday with my family.","I am spend Sunday with my family."],"Estrutura: I am + verbo com ing."),
+ q("We / not go / away this weekend",["We are not going away this weekend.","We is not going away this weekend.","We not going away this weekend."],"Com we, o negativo é are not going."),
+ q("They / travel / to Galway on Saturday",["They are travelling to Galway on Saturday.","They is travelling to Galway on Saturday.","They travelling to Galway on Saturday."],"Com they, usamos are travelling."),
+ q("When / Simon / start / his new job?",["When is Simon starting his new job?","When Simon is starting his new job?","When does Simon starting his new job?"],"Pergunta: When is Simon starting...?"),
+ q("I / not have / dinner at home tonight",["I am not having dinner at home tonight.","I is not having dinner at home tonight.","I not having dinner at home tonight."],"Com I, o negativo é am not having."),
+ q("Where / you / meet / your friend?",["Where are you meeting your friend?","Where you are meeting your friend?","Where do you meeting your friend?"],"Pergunta: Where are you meeting...?")
+]},
+{title:"2. Be going to: plans and predictions",instruction:"Complete the sentences with the correct form of going to.",items:[
+ q("One day I ___ around Ireland by bike.",["am going to travel","is going to travel","am travel"],"Com I, usamos am going to travel."),
+ q("What ___ you ___ when you finish the course?",["are / going to do","is / going to do","do / going to do"],"Pergunta: What are you going to do...?"),
+ q("It is very late. We ___ this work today.",["are not going to finish","is not going to finish","do not going to finish"],"Com we, o negativo é are not going to finish."),
+ q("Do you think Ana ___ her driving test?",["is going to pass","are going to pass","be going to pass"],"Com Ana, usamos is going to pass."),
+ q("Hurry up! We ___ the train.",["are going to miss","is going to miss","be going to miss"],"Previsão com sinal claro: vocês estão atrasados."),
+ q("You do not need a coat. It ___ cold today.",["is not going to be","are not going to be","does not going to be"],"Com it, o negativo é is not going to be."),
+ q("How long ___ they ___ in Cork?",["are / going to stay","is / going to stay","do / going to stay"],"Pergunta: How long are they going to stay...?"),
+ q("Look at the sky. It ___ snow tonight.",["is going to","are going to","be going to"],"Com it, usamos is going to snow.")
+]},
+{title:"3. Defining relative clauses",instruction:"Complete the sentences with who, which or where.",items:[
+ q("A doctor is a person ___ helps sick people.",["who","which","where"],"Pessoa usa who."),
+ q("A phone is a thing ___ you use to call people.",["which","who","where"],"Coisa usa which."),
+ q("A school is a place ___ students learn.",["where","who","which"],"Lugar usa where."),
+ q("That is the driver ___ took us to the airport.",["who","which","where"],"Driver é uma pessoa."),
+ q("This is the book ___ I bought yesterday.",["which","who","where"],"Book é uma coisa."),
+ q("A café is a place ___ you can drink coffee.",["where","who","which"],"Café é um lugar.")
+]},
+{title:"4. Vocabulary: airports",instruction:"Complete the airport words in the sentences.",items:[
+ q("Which t______ do international flights leave from?",["terminal","trolley","ticket"],"Terminal é a parte do aeroporto de onde os voos saem."),
+ q("Our flight leaves from g______ number 12.",["gate","guide","garden"],"Gate é o portão de embarque."),
+ q("Go to b______ reclaim to get your suitcase.",["baggage","border","breakfast"],"A expressão é baggage reclaim."),
+ q("Show your passport at passport c______.",["control","customs","check-in"],"A expressão é passport control."),
+ q("These bags are heavy. I need a t______.",["trolley","terminal","ticket"],"Trolley é o carrinho para malas."),
+ q("She had nothing to declare at c______.",["customs","check-in","control"],"Customs é a alfândega."),
+ q("Take the l______ to the second floor.",["lift","line","luggage"],"Lift é elevador.")
+]},
+{title:"5. Vocabulary: paraphrasing",instruction:"Complete the sentences with the correct word or phrase.",items:[
+ q("Hot is the ___ of cold.",["opposite","similar","example"],"A expressão é the opposite of."),
+ q("You can relax. For ___, you can read a book.",["example","opposite","kind"],"A expressão é for example."),
+ q("An apple is a ___ of fruit.",["kind","place","somebody"],"A expressão é a kind of."),
+ q("A market is a ___ where you can buy fresh food.",["place","somebody","something"],"Market é um lugar: a place where..."),
+ q("A passport is ___ which you need when you travel.",["something","somebody","somewhere"],"Passport é uma coisa: something which..."),
+ q("Big and large have a ___ meaning.",["similar","opposite","kind"],"Big e large têm significado parecido: similar.")
+]},
+{title:"6. Vocabulary: verbs and prepositions",instruction:"Complete the phrases with the correct preposition.",items:[
+ q("Wait ___ a friend.",["for","to","with"],"A combinação é wait for."),
+ q("Fall in love ___ someone.",["with","to","for"],"A expressão é fall in love with."),
+ q("Worry ___ a problem.",["about","for","with"],"A combinação é worry about."),
+ q("Write an email ___ somebody.",["to","for","about"],"A combinação é write to somebody."),
+ q("Spend money ___ books.",["on","for","in"],"A combinação é spend money on."),
+ q("Pay ___ a meal.",["for","on","about"],"A combinação é pay for."),
+ q("Disagree ___ somebody.",["with","to","for"],"A combinação é disagree with.")
+]},
+{title:"7. Pronunciation: the letter g",instruction:"Choose the word with the same sound.",items:[
+ q("Guide has the same g sound as ___.",["garden","general","region"],"Guide e garden têm g forte."),
+ q("Region has the same g sound as ___.",["general","garden","guide"],"Region e general têm som parecido com dj."),
+ q("Flight has the same vowel sound as ___.",["sign","region","garden"],"Flight e sign têm o som ai."),
+ q("Organize has the same g sound as ___.",["garden","general","emergency"],"Organize e garden têm g forte."),
+ q("Emergency has the same g sound as ___.",["general","garden","guide"],"Emergency e general têm som parecido com dj.")
+]},
+{title:"8. Pronunciation: word stress",instruction:"Choose the stressed syllable.",items:[
+ q("Passenger",["PA-ssenger","pa-SSEN-ger","passen-GER"],"A força fica na primeira sílaba."),
+ q("Definition",["de-fi-NI-tion","DE-fi-ni-tion","de-FI-ni-tion"],"A força fica em NI."),
+ q("Baggage",["BAG-gage","bag-GAGE","ba-GGA-ge"],"A força fica na primeira sílaba."),
+ q("Departures",["de-PAR-tures","DE-partures","depar-TURES"],"A força fica em PAR."),
+ q("Example",["ex-AM-ple","EX-ample","exam-PLE"],"A força fica em AM.")
+]}
+];
+const REVIEW=[
+["Be going to","am/is/are + going to + verbo. Use para planos decididos e previsões com sinais claros. Exemplo: It is going to rain."],
+["Present continuous para o futuro","am/is/are + verbo com ing. Use para compromisso já organizado. Exemplo: I am meeting Ana tomorrow at 6."],
+["Who, which, where","Who para pessoa, which para coisa ou animal e where para lugar."],
+["Aeroporto","arrivals, departures, terminal, gate, baggage reclaim, passport control, check-in, customs, trolley e lift."],
+["Preposições","wait for, fall in love with, worry about, write to, spend money on, pay for, disagree with, arrive in Cork e arrive at the airport."],
+["Paraphrasing","somebody who, something which, somewhere where, a kind of, the opposite of, similar to e for example."],
+["Writing","Responda todas as perguntas do enunciado, use 100 a 150 palavras e feche o e-mail com See you soon ou Best wishes."]
+];
+let feedbackMode=localStorage.getItem("unit3-feedback")||"now";
+let run=null;
+const app=document.getElementById("app");
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function prepare(item,section,instruction,extra={}){
+ const order=shuffled(item.o.map((text,i)=>({text,correct:i===item.a})));
+ return {...item,...extra,section,instruction,options:order,selected:null};
+}
+function best(key){const v=localStorage.getItem("unit3-best-"+key);return v===null?"Ainda não feito":"Melhor resultado: "+v+"%"}
+function setMode(m){feedbackMode=m;localStorage.setItem("unit3-feedback",m);home()}
+function home(){
+ run=null;
+ app.innerHTML=`
+ <div class="kicker">English File Pre-Intermediate</div>
+ <h1>Unit 3 Practice</h1>
+ <p class="muted">Perguntas novas, na ordem do teste. Você pode treinar com feedback imediato ou fazer como simulado, com o resultado só no final.</p>
+ <div class="segment" role="group" aria-label="Modo de feedback">
+  <button class="${feedbackMode==="now"?"active":""}" onclick="setMode('now')">Feedback na hora</button>
+  <button class="${feedbackMode==="end"?"active":""}" onclick="setMode('end')">Só no final</button>
+ </div>
+ <div class="grid">
+  ${TESTS.map((t,i)=>`<section class="card"><h2>${t.name}: formato da escola</h2><p class="muted">1. Reading sobre ${t.place}. 2. Grammar and Vocabulary: going to, who/which/where e airport words. 3. Writing de 100 a 150 palavras.</p><div class="meta"><span>20 perguntas + writing</span><span>${best("school"+i)}</span></div><button class="primary" onclick="startSchool(${i})">Começar ${t.name.toLowerCase()}</button></section>`).join("")}
+  <section class="card"><h2>Treino completo</h2><p class="muted">Na ordem do File Test: present continuous, going to, relative clauses, aeroporto, paraphrasing, preposições e pronúncia.</p><div class="meta"><span>50 perguntas</span><span>${best("training")}</span></div><button class="primary" onclick="startTraining()">Começar treino completo</button></section>
+  <section class="card"><h2>Revisão rápida</h2>${REVIEW.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join("")}</section>
+  <p class="small">Dica para o celular: abra o menu do navegador e toque em Adicionar à tela inicial para usar como um app.</p>
+ </div>`;
+ window.scrollTo(0,0);
+}
+function startSchool(i){
+ const t=TESTS[i];const queue=[];
+ queue.push({type:"intro",section:"1. Reading",instruction:"Read the article about people who work at "+t.place+" and choose the correct answer A, B or C.",passageTitle:t.passageTitle,passage:t.passage,example:t.example});
+ t.reading.forEach((item,n)=>queue.push(prepare(item,"1. Reading","Read the article and choose the correct answer A, B or C.",n===0?{passageTitle:t.passageTitle,passage:t.passage,example:t.example}:{passageTitle:t.passageTitle,passage:t.passage})));
+ queue.push({type:"intro",section:"2. Grammar and Vocabulary",instruction:"Complete the sentences. Use the correct form of going to and a verb from the box. There are three verbs you do not need.",box:t.box});
+ t.going.forEach(item=>queue.push(prepare(item,"2. Grammar and Vocabulary","Use the correct form of going to and a verb from the box.",{box:t.box})));
+ queue.push({type:"intro",section:"2. Grammar and Vocabulary",instruction:"Complete the sentences with who, which or where."});
+ t.relative.forEach(item=>queue.push(prepare(item,"2. Grammar and Vocabulary","Complete with who, which or where.")));
+ queue.push({type:"intro",section:"2. Grammar and Vocabulary",instruction:"Complete the airport words in the sentences."});
+ t.airport.forEach(item=>queue.push(prepare(item,"2. Grammar and Vocabulary","Complete the airport word.")));
+ run={kind:"school",key:"school"+i,title:t.name+" · formato da escola",queue,pos:0,score:0,answers:[],writingPrompt:t.writing,writing:"",writingChecked:false};
+ renderRun();
+}
+function startTraining(){
+ const queue=[];
+ TRAINING.forEach(sec=>{
+  queue.push({type:"intro",section:sec.title,instruction:sec.instruction});
+  sec.items.forEach(item=>queue.push(prepare(item,sec.title,sec.instruction)));
+ });
+ run={kind:"training",key:"training",title:"Treino completo · ordem do File Test",queue,pos:0,score:0,answers:[],writingPrompt:null,writing:"",writingChecked:false};
+ renderRun();
+}
+function objectiveTotal(){return run.queue.filter(x=>x.type!=="intro").length}
+function objectiveDone(){return run.queue.slice(0,run.pos).filter(x=>x.type!=="intro").length}
+function renderRun(){
+ const item=run.queue[run.pos];
+ if(!item){run.kind==="school"?renderWriting():renderResult();return}
+ const total=objectiveTotal(),done=objectiveDone(),pct=Math.round(done/total*100);
+ let extra="";
+ if(item.passage)extra+=`<details ${run.pos<=1?"open":""}><summary>Texto: ${esc(item.passageTitle)}</summary><div class="passage"><h3>${esc(item.passageTitle)}</h3>${item.passage.map(p=>`<p>${esc(p)}</p>`).join("")}</div></details>`;
+ if(item.example)extra+=`<div class="example"><strong>${esc(item.example.t)}</strong><br>${item.example.o.map((o,i)=>`${"ABC"[i]}. ${esc(o)}${i===item.example.a?" ✓":""}`).join("<br>")}</div>`;
+ if(item.box)extra+=`<div class="box">${item.box.join(" &nbsp;·&nbsp; ")}</div>`;
+ if(item.type==="intro"){
+  app.innerHTML=`<div class="topbar"><span class="kicker">${esc(run.title)}</span><button onclick="home()">Sair</button></div>
+  <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+  <section class="card"><span class="pill">${esc(item.section)}</span><h1 style="font-size:27px">${esc(item.section)}</h1><p>${esc(item.instruction)}</p>${extra}<button class="primary" onclick="nextItem()">Começar esta parte</button></section>`;
+  window.scrollTo(0,0);return;
+ }
+ const answered=item.selected!==null;
+ const selectedOpt=answered?item.options[item.selected]:null;
+ const correct=answered&&selectedOpt.correct;
+ const showFeedback=answered&&feedbackMode==="now";
+ app.innerHTML=`
+ <div class="topbar"><span class="kicker">${esc(run.title)}</span><button onclick="home()">Sair</button></div>
+ <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+ <div class="meta"><span>${esc(item.section)}</span><span>Pergunta ${done+1} de ${total}</span></div>
+ <p class="muted">${esc(item.instruction)}</p>${extra}
+ <div class="question">${esc(item.t)}</div>
+ <div class="options">${item.options.map((o,i)=>{
+   let cls="opt";
+   if(answered&&i===item.selected)cls+=" selected";
+   if(showFeedback&&o.correct)cls+=" correct";
+   if(showFeedback&&i===item.selected&&!o.correct)cls+=" wrong";
+   return `<button class="${cls}" ${showFeedback?"disabled":""} onclick="choose(${i})">${"ABC"[i]}. ${esc(o.text)}</button>`;
+ }).join("")}</div>
+ ${showFeedback?`<div class="feedback ${correct?"good":"bad"}"><strong>${correct?"Certo. Muito bem.":"Não foi dessa vez."}</strong>${esc(item.e)}</div>`:""}
+ ${answered?`<div style="margin-top:14px"><button class="primary" onclick="nextItem()">${done+1===total?(run.kind==="school"?"Ir para o writing":"Ver resultado"):"Próxima pergunta"}</button></div>`:""}`;
+ window.scrollTo(0,0);
+}
+function choose(i){
+ const item=run.queue[run.pos];
+ if(feedbackMode==="now"&&item.selected!==null)return;
+ item.selected=i;
+ renderRun();
+}
+function nextItem(){
+ const item=run.queue[run.pos];
+ if(item&&item.type!=="intro"){
+  const chosen=item.options[item.selected];
+  if(chosen.correct)run.score++;
+  run.answers.push({section:item.section,t:item.t,chosen:chosen.text,correctText:item.options.find(o=>o.correct).text,correct:chosen.correct,e:item.e});
+ }
+ run.pos++;
+ renderRun();
+}
+function writingChecks(text){
+ const low=text.toLowerCase();const words=text.trim()?text.trim().split(/\s+/).length:0;
+ return {words,items:[
+  ["Começou com saudação, como Hi ou Hello",/\b(hi|hello|dear)\b/.test(low)],
+  ["Falou de você ou da família",/(family|mother|father|sister|brother|i am fine|i'm fine|we are fine)/.test(low)],
+  ["Disse a data da visita",/(january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|tomorrow)/.test(low)],
+  ["Disse se vai de avião ou trem",/(flight|flying|plane|train)/.test(low)],
+  ["Disse o horário de chegada",/(\d{1,2}:\d{2}|\d{1,2}\s*(am|pm)|o'clock|arriving at|arrive at)/.test(low)],
+  ["Usou plano ou compromisso futuro",/(going to|am arriving|are arriving|am coming|are coming|am flying|are flying|want to)/.test(low)],
+  ["Disse o que quer fazer na visita",/(want to|would like to|visit|see|go to|walk|eat|meet)/.test(low)],
+  ["Fechou o e-mail",/(see you|best wishes|best|thanks|thank you)/.test(low)],
+  ["Ficou entre 100 e 150 palavras",words>=100&&words<=150]
+ ]};
+}
+function renderWriting(){
+ const w=run.writingPrompt;const checks=run.writingChecked?writingChecks(run.writing):null;
+ const words=run.writing.trim()?run.writing.trim().split(/\s+/).length:0;
+ app.innerHTML=`
+ <div class="topbar"><span class="kicker">${esc(run.title)}</span><button onclick="home()">Sair</button></div>
+ <div class="progress"><div class="bar" style="width:100%"></div></div>
+ <section class="card"><span class="pill">3. Writing</span><h1 style="font-size:27px">Writing</h1>
+ <p>${esc(w.prompt)} <strong>(100 a 150 palavras)</strong></p>
+ <p class="muted">Use estas perguntas para ajudar:</p>
+ <ul>${w.guide.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>
+ <div class="meta"><span>Seu texto</span><span id="wc">${words} palavras</span></div>
+ <textarea id="writingText" placeholder="Hi ...">${esc(run.writing)}</textarea>
+ <div style="margin-top:12px"><button class="primary" onclick="checkWriting()">Conferir estrutura</button></div>
+ ${checks?`<h2 style="margin-top:22px">Feedback da estrutura</h2>${checks.items.map(x=>`<div class="check"><span class="mark ${x[1]?"ok":"no"}">${x[1]?"✓":"×"}</span><span>${x[0]}</span></div>`).join("")}
+ <p class="small">Este checklist confere as informações e a estrutura. Ele não corrige cada frase, então leia o texto de novo com calma.</p>
+ <details><summary>Frases para ajudar</summary><div class="passage"><p>Hi ..., How are you? I am fine, and my family is fine too.</p><p>I am coming to visit you on ...</p><p>I am flying. / I am coming by train.</p><p>I am arriving at ...</p><p>When I am there, I want to ...</p><p>See you soon.</p></div></details>
+ <button class="primary" onclick="finishWriting()">Ver resultado final</button>`:""}
+ </section>`;
+ const el=document.getElementById("writingText");
+ el.addEventListener("input",()=>{const n=el.value.trim()?el.value.trim().split(/\s+/).length:0;document.getElementById("wc").textContent=n+" palavras"});
+ window.scrollTo(0,0);
+}
+function checkWriting(){
+ run.writing=document.getElementById("writingText").value;
+ run.writingChecked=true;
+ renderWriting();
+}
+function finishWriting(){
+ const el=document.getElementById("writingText");
+ if(el)run.writing=el.value;
+ renderResult();
+}
+function renderResult(){
+ const total=run.answers.length;const pct=total?Math.round(run.score/total*100):0;
+ const old=Number(localStorage.getItem("unit3-best-"+run.key)||0);
+ if(pct>old)localStorage.setItem("unit3-best-"+run.key,String(pct));
+ const sections={};
+ run.answers.forEach(a=>{sections[a.section]=sections[a.section]||{ok:0,total:0};sections[a.section].total++;if(a.correct)sections[a.section].ok++});
+ const wrong=run.answers.filter(a=>!a.correct);
+ const wc=run.kind==="school"?writingChecks(run.writing):null;
+ const writingOk=wc?wc.items.filter(x=>x[1]).length:0;
+ app.innerHTML=`
+ <div class="kicker">Resultado</div><h1>${esc(run.title)}</h1>
+ <section class="card"><div class="score">${pct}%</div><p>${run.score} acertos em ${total} perguntas objetivas.</p>
+ ${Object.entries(sections).map(([s,v])=>`<div class="meta"><span>${esc(s)}</span><strong>${v.ok}/${v.total}</strong></div>`).join("")}
+ ${wc?`<div class="meta"><span>Writing: estrutura</span><strong>${writingOk}/${wc.items.length}</strong></div><p class="muted">Seu writing ficou com ${wc.words} palavras.</p>`:""}
+ <div class="row" style="margin-top:16px"><button class="primary" onclick="home()">Fazer outro teste</button><button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">Ver revisão</button></div></section>
+ <section class="card"><h2>Revisão</h2>
+ ${wrong.length?wrong.map(a=>`<div class="review"><span class="pill">${esc(a.section)}</span><p><strong>${esc(a.t)}</strong></p><p>Sua resposta: ${esc(a.chosen)}<br>Resposta certa: <strong>${esc(a.correctText)}</strong></p><p class="muted">${esc(a.e)}</p></div>`).join(""):"<p>Você acertou todas as perguntas objetivas. Muito bem.</p>"}
+ </section>`;
+ window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
