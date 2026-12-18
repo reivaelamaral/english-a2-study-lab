@@ -1,19 +1,19 @@
-const CACHE_NAME = 'english-a2-study-lab-v18';
+const CACHE_NAME = 'english-a2-study-lab-v19';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=18',
-  './data-guide.js?v=18',
-  './data-questions.js?v=18',
-  './data-unit1.js?v=18',
-  './data-unit2.js?v=18',
-  './data-unit3.js?v=18',
-  './data-work-hotel.js?v=18',
-  './dictionary.js?v=18',
-  './chapters.js?v=18',
-  './vault.js?v=18',
-  './generator.js?v=18',
-  './app.js?v=18',
+  './styles.css?v=19',
+  './data-guide.js?v=19',
+  './data-questions.js?v=19',
+  './data-unit1.js?v=19',
+  './data-unit2.js?v=19',
+  './data-unit3.js?v=19',
+  './data-work-hotel.js?v=19',
+  './dictionary.js?v=19',
+  './chapters.js?v=19',
+  './vault.js?v=19',
+  './generator.js?v=19',
+  './app.js?v=19',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
@@ -30,11 +30,10 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -42,15 +41,32 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never pass a second init arg to fetch(event.request) on navigate requests —
+  // iOS Safari & Chromium throw TypeError on Request(navigateRequest, init)!
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(event.request, { cache: 'no-store' })
+    fetch(event.request)
       .then((response) => {
         if (response && response.status === 200) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => caches.match(event.request))
   );
 });
