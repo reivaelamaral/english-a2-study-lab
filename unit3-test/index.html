@@ -22,7 +22,7 @@ button:active{transform:scale(.99)}button:disabled{cursor:default;opacity:1}.pri
 .passage{background:var(--accent2);border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;line-height:1.6}.passage h3{margin-bottom:10px}.passage p{margin:10px 0}
 .example{border:1px dashed var(--accent);border-radius:14px;padding:13px 15px;margin:12px 0;line-height:1.5}.box{border:2px solid var(--border);border-radius:14px;padding:13px;text-align:center;font-weight:750;line-height:1.8;margin:12px 0}
 .question{font-size:22px;font-weight:850;line-height:1.38;margin:18px 0}.options{display:grid;gap:10px}.opt{text-align:left;font-size:17px;line-height:1.4}.opt.selected{border-color:var(--accent);background:var(--accent2)}.opt.correct{background:var(--goodbg);border-color:var(--good)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
-.feedback{border-radius:15px;padding:15px;margin:14px 0;line-height:1.55;border:1px solid var(--border);background:var(--accent2)}.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}.feedback strong{display:block;font-size:17px;margin-bottom:3px}
+.feedback{white-space:pre-line;border-radius:15px;padding:15px;margin:14px 0;line-height:1.55;border:1px solid var(--border);background:var(--accent2)}.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}.feedback strong{display:block;font-size:17px;margin-bottom:3px}
 textarea{width:100%;min-height:240px;resize:vertical;border:1px solid var(--border);border-radius:15px;background:var(--card);color:var(--text);font:inherit;font-size:17px;line-height:1.55;padding:15px}
 .check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);line-height:1.45}.mark{font-weight:900;min-width:22px;text-align:center}.ok{color:var(--good)}.no{color:var(--bad)}
 .score{font-size:52px;font-weight:950;line-height:1;margin:10px 0}.review{border-top:1px solid var(--border);padding:13px 0;line-height:1.5}.pill{display:inline-block;background:var(--accent2);border-radius:99px;padding:5px 10px;font-size:13px;font-weight:800;margin:3px 3px 3px 0}
@@ -224,6 +224,106 @@ const TRAINING=[
  q("Example",["ex-AM-ple","EX-ample","exam-PLE"],"A força fica em AM.")
 ]}
 ];
+const FOCUS=[
+{key:"airport",title:"Foco 1. Palavras de aeroporto",instruction:"Complete com a palavra certa do aeroporto. Depois de responder, leia o significado, o motivo e a confusão mais comum.",summary:[
+ "Arrivals é chegada. Departures é partida. São opostos.",
+ "Terminal é a parte grande do aeroporto. Gate é o portão específico do seu voo.",
+ "Check-in e bag drop acontecem antes do voo. Baggage reclaim acontece depois do voo, para pegar a mala.",
+ "Passport control confere o passaporte. Customs confere o que você traz na mala. Security check confere você e sua bagagem de mão.",
+ "Trolley é o carrinho de malas. Lift é elevador."
+],items:[
+ q("I waited for my sister in ___ after her flight landed.",["arrivals","departures","customs"],"Significado: arrivals é a área de chegada.\nPor que cabe aqui: o voo dela já pousou, então você espera na chegada.\nNão confunda: departures é a área de partida, para quem vai viajar.\nExemplo: I met Ana in arrivals."),
+ q("Check the screen in ___ to find the time of your flight.",["departures","arrivals","baggage reclaim"],"Significado: departures é a área de partidas.\nPor que cabe aqui: você ainda vai viajar e precisa ver o horário do voo.\nNão confunda: arrivals é para voos que estão chegando.\nExemplo: Our flight is in departures."),
+ q("International flights leave from Terminal 2. The word terminal means ___.",["a large part of the airport building","the exact door for one flight","a cart for suitcases"],"Significado: terminal é uma parte grande do prédio do aeroporto.\nPor que cabe aqui: dentro de um terminal existem vários gates.\nNão confunda: gate é o portão exato do seu voo.\nExemplo: We are in Terminal 1, Gate 12."),
+ q("Our flight to Lisbon leaves from ___ 12.",["gate","terminal","customs"],"Significado: gate é o portão de embarque.\nPor que cabe aqui: depois de gate vem um número, como Gate 12.\nNão confunda: terminal também pode ter número, mas é a parte grande do aeroporto.\nExemplo: Go to Gate 12 now."),
+ q("After the flight, go to ___ to get your suitcase.",["baggage reclaim","bag drop","check-in"],"Significado: baggage reclaim é o lugar para pegar a mala depois do voo.\nPor que cabe aqui: a frase começa com after the flight.\nNão confunda: bag drop é antes do voo, para entregar a mala.\nExemplo: My suitcase is at baggage reclaim."),
+ q("Before the flight, leave your big suitcase at ___.",["bag drop","baggage reclaim","arrivals"],"Significado: bag drop é o balcão para entregar a mala antes do voo.\nPor que cabe aqui: a frase diz before the flight.\nNão confunda: baggage reclaim é depois do voo, para recuperar a mala.\nExemplo: Bag drop closes 45 minutes before the flight."),
+ q("Show your passport and boarding pass at ___.",["check-in","customs","baggage reclaim"],"Significado: check-in é o registro para o voo.\nPor que cabe aqui: no check-in você mostra documentos, entrega mala e recebe ou confirma o boarding pass.\nNão confunda: customs vem depois, para declarar produtos.\nExemplo: Check-in opens two hours before the flight."),
+ q("The officer looked at my passport photo at passport ___.",["control","customs","check"],"Significado: passport control é o controle de passaporte.\nPor que cabe aqui: o oficial confere sua identidade e seu passaporte.\nNão confunda: customs confere produtos e malas, não só o passaporte.\nExemplo: There was a long queue at passport control."),
+ q("Take your laptop out of your bag at the ___ check.",["security","passport","customs"],"Significado: security check é a revista de segurança.\nPor que cabe aqui: laptop, líquidos e objetos de metal são conferidos ali.\nNão confunda: passport control confere o documento. Security check confere você e sua bagagem de mão.\nExemplo: Put your phone in the tray at the security check."),
+ q("I had nothing to declare, so I walked through ___.",["customs","check-in","departures"],"Significado: customs é a alfândega.\nPor que cabe aqui: declare significa declarar produtos. Isso acontece na alfândega.\nNão confunda: passport control é sobre identidade. Customs é sobre o que você traz.\nExemplo: She stopped at customs with two bottles of perfume."),
+ q("These bags are heavy. I need a ___.",["trolley","terminal","lift"],"Significado: trolley é o carrinho para carregar malas.\nPor que cabe aqui: as malas estão pesadas e você precisa empurrar em um carrinho.\nNão confunda: lift é elevador, para subir ou descer de andar.\nExemplo: Put the suitcases on the trolley."),
+ q("Take the ___ to the second floor. Do not use the stairs.",["lift","gate","trolley"],"Significado: lift é elevador no inglês da Irlanda e do Reino Unido.\nPor que cabe aqui: você quer ir para outro andar sem usar as escadas.\nNão confunda: trolley é carrinho de malas.\nExemplo: The lift is next to the stairs."),
+ q("Passengers wait for their flight in the departure ___.",["lounge","reclaim","control"],"Significado: departure lounge é a sala de espera antes do embarque.\nPor que cabe aqui: depois de passar pela segurança, você espera o voo ali.\nNão confunda: baggage reclaim é só depois do voo.\nExemplo: We had coffee in the departure lounge."),
+ q("You can buy perfume without tax in the ___ shop.",["duty-free","departure","security"],"Significado: duty-free shop é a loja sem imposto do aeroporto.\nPor que cabe aqui: without tax significa sem imposto.\nNão confunda: departure lounge é sala de espera, não loja.\nExemplo: I bought perfume in the duty-free shop."),
+ q("Each ___ needs a boarding pass to get on the plane.",["passenger","pilot","guide"],"Significado: passenger é passageiro.\nPor que cabe aqui: quem viaja no avião como cliente é passenger.\nNão confunda: pilot é quem pilota o avião.\nExemplo: Passengers in rows 1 to 10 can board now."),
+ q("The ___ attendant showed us the safety instructions.",["flight","front","first"],"Significado: flight attendant é comissário ou comissária de bordo.\nPor que cabe aqui: essa pessoa trabalha dentro do avião e explica segurança.\nNão confunda: guide é guia de turismo, fora do avião.\nExemplo: The flight attendant gave me some water."),
+ q("Please have your passport and ___ pass ready.",["boarding","baggage","departure"],"Significado: boarding pass é o cartão de embarque.\nPor que cabe aqui: você mostra esse cartão para entrar no avião.\nNão confunda: baggage é bagagem. Boarding vem de board, entrar no avião.\nExemplo: My boarding pass is on my phone."),
+ q("We changed planes in London. London was our ___.",["stopover","terminal","customs"],"Significado: stopover é uma parada entre duas partes da viagem.\nPor que cabe aqui: vocês trocaram de avião em Londres antes do destino final.\nNão confunda: terminal é o prédio. Stopover é a parada na cidade.\nExemplo: We had a two-hour stopover in London.")
+]},
+{key:"sounds",title:"Foco 2. Sons parecidos",instruction:"Escolha a palavra com o mesmo som. Fale as palavras em voz alta antes de clicar.",summary:[
+ "G forte, som /ɡ/: guide, garden, gate, organize, gift e guest.",
+ "G com som /dʒ/, parecido com dj: region, general, emergency, agent e village.",
+ "Em sign e foreign, o g é silencioso. Sign tem o mesmo som de vogal de flight.",
+ "O e silencioso no final muda a vogal: hat vira hate, bit vira bite e plan vira plane."
+],items:[
+ q("Guide has the same g sound as ___.",["garden","general","region"],"Som certo: guide e garden têm g forte, som /ɡ/.\nPor que: em guide, o gu funciona como g forte.\nNão confunda: general e region têm som /dʒ/, parecido com dj.\nFale assim: GUIDE, GARden."),
+ q("Region has the same g sound as ___.",["general","garden","guide"],"Som certo: region e general têm som /dʒ/, parecido com dj.\nPor que: o g vem antes de i em region e antes de e em general.\nNão confunda: garden e guide têm g forte.\nFale assim: REgion, GENeral."),
+ q("Emergency has the same g sound as ___.",["agent","garden","organize"],"Som certo: emergency e agent têm som /dʒ/.\nPor que: nos dois casos, o g vem antes de e.\nNão confunda: garden e organize têm g forte.\nFale assim: eMERgency, Agent."),
+ q("Organize has the same g sound as ___.",["guarantee","general","village"],"Som certo: organize e guarantee têm g forte, som /ɡ/.\nNão confunda: general e village têm som /dʒ/.\nDica: organize não segue a ideia simples de g antes de i, então memorize esta palavra.\nFale assim: ORganize, guaranTEE."),
+ q("Village has the same g sound as ___.",["large","garden","gift"],"Som certo: village e large terminam com som /dʒ/.\nPor que: o ge no final dessas palavras tem som parecido com dj.\nNão confunda: garden e gift têm g forte.\nFale assim: VILlage, LARGE."),
+ q("Foggy has the same gg sound as ___.",["bigger","village","region"],"Som certo: foggy e bigger têm gg com som forte /ɡ/.\nPor que: gg normalmente tem som forte.\nNão confunda: village e region têm som /dʒ/, mas não têm gg.\nFale assim: FOGgy, BIGger."),
+ q("Guest has the same g sound as ___.",["gift","general","emergency"],"Som certo: guest e gift têm g forte.\nPor que: guest começa com gu e gift começa com gi, mas os dois têm som /ɡ/.\nNão confunda: general e emergency têm som /dʒ/.\nMemorize: get, give, gift e guest têm g forte."),
+ q("Passenger has the same g sound as ___.",["region","garden","guide"],"Som certo: passenger e region têm som /dʒ/.\nPor que: o g de passenger vem antes de e.\nNão confunda: garden e guide têm g forte.\nFale assim: PASsenger, REgion."),
+ q("In sign, the letter g is ___.",["silent","strong","like general"],"Som certo: em sign, o g é silencioso.\nPor que: você fala sain, sem som de g no final.\nNão confunda: em signal, o g aparece no som.\nFale assim: SIGN, sem g."),
+ q("Flight has the same vowel sound as ___.",["sign","region","garden"],"Som certo: flight e sign têm o som ai.\nPor que: as duas palavras têm o mesmo som de vogal, mesmo com escrita diferente.\nNão confunda: region e garden não têm esse som ai.\nFale assim: FLIGHT, SIGN."),
+ q("Sights has the same vowel sound as ___.",["flight","baggage","customs"],"Som certo: sights e flight têm o som ai.\nPor que: o gh é silencioso nas duas palavras.\nNão confunda: baggage e customs têm outros sons de vogal.\nFale assim: SIGHTS, FLIGHT."),
+ q("Hat and hate: what changes the sound?",["The silent e at the end","The letter h","The letter t"],"Som certo: hat tem som curto. Hate tem som ei.\nPor que: o e silencioso no final muda a vogal a.\nNão confunda: o e final não é falado, mas muda o som anterior.\nFale assim: HAT, HATE."),
+ q("Bit and bite: bite has the same vowel sound as ___.",["flight","baggage","customs"],"Som certo: bite e flight têm o som ai.\nPor que: o e silencioso muda bit para bite.\nNão confunda: bit tem som curto, parecido com i curto.\nFale assim: BIT, BITE."),
+ q("Plan and plane: plane has the same vowel sound as ___.",["gate","bag","customs"],"Som certo: plane e gate têm o som ei.\nPor que: o e silencioso muda plan para plane.\nNão confunda: plan tem som curto de a.\nFale assim: PLAN, PLANE."),
+ q("Not and note: note has the same vowel sound as ___.",["go","dog","customs"],"Som certo: note e go têm o som ou.\nPor que: o e silencioso muda not para note.\nNão confunda: not tem som curto de o.\nFale assim: NOT, NOTE."),
+ q("Cut and cute: cute begins with the same sound as ___.",["you","customs","cup"],"Som certo: cute começa com som iu, como you.\nPor que: o e silencioso muda cut para cute.\nNão confunda: cut e cup começam com som curto de a.\nFale assim: CUT, CUTE.")
+]},
+{key:"stress",title:"Foco 3. Word stress",instruction:"Escolha a sílaba forte. Fale a palavra em voz alta e bata palma na parte forte.",summary:[
+ "Stress é a sílaba mais forte da palavra. Ela fica mais alta, mais longa e mais clara.",
+ "Passenger, baggage, terminal, customs e passport têm força no começo.",
+ "Departures, example e arrivals têm força na segunda sílaba.",
+ "Definition e information têm força perto do final: defiNItion e inforMAtion."
+],items:[
+ q("Passenger",["PA-ssenger","pa-SSEN-ger","passen-GER"],"Resposta: PA-ssenger.\nPor que: a força fica na primeira sílaba.\nComo falar: PA é forte. O resto fica fraco e rápido.\nFrase: Each PA-ssenger needs a boarding pass."),
+ q("Definition",["de-fi-NI-tion","DE-fi-ni-tion","de-FI-ni-tion"],"Resposta: de-fi-NI-tion.\nPor que: a força fica em NI, perto do final.\nComo falar: de e fi ficam fracos. NI fica forte.\nFrase: Read the defiNItion again."),
+ q("Baggage",["BAG-gage","bag-GAGE","ba-GGA-ge"],"Resposta: BAG-gage.\nPor que: a força fica na primeira sílaba.\nComo falar: BAG é forte. Gage fica fraco.\nFrase: My BAGgage is heavy."),
+ q("Departures",["de-PAR-tures","DE-partures","depar-TURES"],"Resposta: de-PAR-tures.\nPor que: a força fica na segunda sílaba, PAR.\nComo falar: de fica fraco. PAR fica forte.\nFrase: Check the dePARtures screen."),
+ q("Example",["ex-AM-ple","EX-ample","exam-PLE"],"Resposta: ex-AM-ple.\nPor que: a força fica na segunda sílaba, AM.\nComo falar: ex fica fraco. AM fica forte.\nFrase: For exAMple, read a book."),
+ q("Terminal",["TER-mi-nal","ter-MI-nal","termi-NAL"],"Resposta: TER-mi-nal.\nPor que: a força fica na primeira sílaba.\nComo falar: TER é forte. Mi e nal ficam fracos.\nFrase: Go to TERminal 2."),
+ q("Customs",["CUS-toms","cus-TOMS","cu-STOMS"],"Resposta: CUS-toms.\nPor que: a força fica na primeira sílaba.\nComo falar: CUS é forte. Toms fica fraco.\nFrase: Stop at CUStoms."),
+ q("Arrivals",["ar-RI-vals","AR-ri-vals","arri-VALS"],"Resposta: ar-RI-vals.\nPor que: a força fica na segunda sílaba, RI.\nComo falar: ar fica fraco. RI fica forte.\nFrase: Wait in arRIvals."),
+ q("Security",["se-CU-ri-ty","SE-cu-ri-ty","secu-RI-ty"],"Resposta: se-CU-ri-ty.\nPor que: a força fica na segunda sílaba, CU.\nComo falar: se fica fraco. CU fica forte.\nFrase: Go through seCUrity."),
+ q("Passport",["PASS-port","pass-PORT","pa-SPORT"],"Resposta: PASS-port.\nPor que: a força fica na primeira parte.\nComo falar: PASS é forte. Port fica mais fraco.\nFrase: Show your PASSport."),
+ q("Trolley",["TROL-ley","trol-LEY","tro-LLEY"],"Resposta: TROL-ley.\nPor que: a força fica na primeira sílaba.\nComo falar: TROL é forte. Ley fica fraco.\nFrase: Put the bags on the TROLley."),
+ q("Dictionary",["DIC-tion-a-ry","dic-TION-a-ry","diction-A-ry"],"Resposta: DIC-tion-a-ry.\nPor que: a força fica na primeira sílaba.\nComo falar: DIC é forte. O resto fica fraco e rápido.\nFrase: Use a DICtionary."),
+ q("Information",["in-for-MA-tion","IN-for-ma-tion","in-FOR-ma-tion"],"Resposta: in-for-MA-tion.\nPor que: a força fica em MA, perto do final.\nComo falar: in e for ficam fracos. MA fica forte.\nFrase: Ask at the inforMAtion desk."),
+ q("Pronunciation",["pro-nun-ci-A-tion","PRO-nun-ci-a-tion","pro-NUN-ci-a-tion"],"Resposta: pro-nun-ci-A-tion.\nPor que: a força fica em A, perto do final.\nComo falar: as primeiras partes ficam fracas. A fica forte.\nFrase: Practise your pronunciAtion.")
+]},
+{key:"prepositions",title:"Foco 4. Verbos com preposição",instruction:"Complete com a preposição certa. Pense na combinação inteira, não traduza palavra por palavra.",summary:[
+ "Arrive in cidade ou país. Arrive at aeroporto, hotel, trabalho ou lugar específico.",
+ "Wait for, ask for e pay for usam for.",
+ "Depend on, spend money on e believe in são combinações fixas.",
+ "Think about é pensar sobre um assunto. Think of é opinião: What do you think of Cork?",
+ "Agree with, disagree with e fall in love with usam with."
+],items:[
+ q("We arrived ___ Cork at 10.",["in","at","on"],"Resposta: arrive in Cork.\nPor que: cidade e país usam arrive in.\nNão confunda: aeroporto e hotel usam arrive at.\nFrase completa: We arrived in Cork at 10."),
+ q("We arrived ___ the airport at 6.",["at","in","on"],"Resposta: arrive at the airport.\nPor que: aeroporto é um lugar específico, então usa at.\nNão confunda: cidade usa arrive in, como arrive in Dublin.\nFrase completa: We arrived at the airport at 6."),
+ q("Please wait ___ me at the station.",["for","to","with"],"Resposta: wait for me.\nPor que: wait for significa esperar por alguém.\nNão confunda: não diga wait me.\nFrase completa: Please wait for me."),
+ q("It depends ___ the weather.",["on","of","with"],"Resposta: depend on.\nPor que: depend on é combinação fixa e significa depender de.\nNão confunda: em português é depender de, mas em inglês é on.\nFrase completa: It depends on the weather."),
+ q("I agree ___ you.",["with","to","for"],"Resposta: agree with you.\nPor que: agree with significa concordar com alguém.\nNão confunda: disagree with também usa with.\nFrase completa: I agree with you."),
+ q("I disagree ___ my brother about football.",["with","to","about"],"Resposta: disagree with my brother.\nPor que: a pessoa vem depois de with. O assunto vem depois de about.\nEstrutura: disagree with a person about a topic.\nFrase completa: I disagree with my brother about football."),
+ q("She asked ___ a coffee, but she got tea.",["for","to","with"],"Resposta: ask for a coffee.\nPor que: ask for significa pedir alguma coisa.\nNão confunda: ask a person é perguntar para uma pessoa.\nFrase completa: She asked for a coffee."),
+ q("Please listen ___ me.",["to","for","with"],"Resposta: listen to me.\nPor que: listen precisa de to antes da pessoa ou do som.\nNão confunda: hear é ouvir sem esforço. Listen to é escutar com atenção.\nFrase completa: Please listen to me."),
+ q("Who is going to pay ___ the meal?",["for","on","about"],"Resposta: pay for the meal.\nPor que: pay for significa pagar por alguma coisa.\nNão confunda: spend money on também fala de dinheiro, mas a combinação muda.\nFrase completa: Who is going to pay for the meal?"),
+ q("I need to speak ___ Martin about the meeting.",["to","about","with"],"Resposta: speak to Martin.\nPor que: a pessoa vem depois de to.\nEstrutura: speak to a person about a topic.\nFrase completa: I need to speak to Martin about the meeting."),
+ q("We spoke ___ the test after class.",["about","to","for"],"Resposta: speak about the test.\nPor que: o assunto vem depois de about.\nNão confunda: speak to é para a pessoa.\nFrase completa: We spoke about the test."),
+ q("Do not spend too much money ___ clothes.",["on","for","in"],"Resposta: spend money on clothes.\nPor que: spend money on é combinação fixa.\nNão confunda: pay for é pagar por. Spend on é gastar em.\nFrase completa: Do not spend too much money on clothes."),
+ q("Do not worry ___ the exam.",["about","for","with"],"Resposta: worry about the exam.\nPor que: worry about significa preocupar-se com.\nNão confunda: em português parece com, mas em inglês é about.\nFrase completa: Do not worry about the exam."),
+ q("Do you believe ___ ghosts?",["in","on","about"],"Resposta: believe in ghosts.\nPor que: believe in significa acreditar na existência de algo.\nNão confunda: believe a person é acreditar no que a pessoa diz.\nFrase completa: Do you believe in ghosts?"),
+ q("What are you thinking ___? You look worried.",["about","of","with"],"Resposta: thinking about.\nPor que: think about é pensar sobre um assunto ou problema.\nNão confunda: think of é mais usado para opinião.\nFrase completa: What are you thinking about?"),
+ q("What do you think ___ this painting?",["of","about","with"],"Resposta: think of this painting.\nPor que: What do you think of...? pede opinião.\nNão confunda: think about é pensar sobre algo por um tempo.\nFrase completa: What do you think of this painting?"),
+ q("Who does this bag belong ___?",["to","for","with"],"Resposta: belong to.\nPor que: belong to significa pertencer a.\nNão confunda: não diga belong of.\nFrase completa: Who does this bag belong to?"),
+ q("They fell in love ___ each other.",["with","to","for"],"Resposta: fall in love with.\nPor que: a expressão completa é fall in love with someone.\nNão confunda: in love with é a parte fixa.\nFrase completa: They fell in love with each other."),
+ q("Write an email ___ your teacher.",["to","for","about"],"Resposta: write to your teacher.\nPor que: a pessoa que recebe a mensagem vem depois de to.\nNão confunda: write about é escrever sobre um assunto.\nFrase completa: Write an email to your teacher."),
+ q("Let us talk ___ your plans for tomorrow.",["about","to","for"],"Resposta: talk about your plans.\nPor que: o assunto vem depois de about.\nNão confunda: talk to é falar com uma pessoa.\nFrase completa: Let us talk about your plans.")
+]}
+];
 const REVIEW=[
 ["Be going to","am/is/are + going to + verbo. Use para planos decididos e previsões com sinais claros. Exemplo: It is going to rain."],
 ["Present continuous para o futuro","am/is/are + verbo com ing. Use para compromisso já organizado. Exemplo: I am meeting Ana tomorrow at 6."],
@@ -255,6 +355,7 @@ function home(){
   <button class="${feedbackMode==="end"?"active":""}" onclick="setMode('end')">Só no final</button>
  </div>
  <div class="grid">
+  <section class="card" style="border:2px solid var(--accent)"><span class="pill">Foco de hoje</span><h2>Aeroporto, sons, stress e preposições</h2><p class="muted">Explicação detalhada em todas as respostas, mesmo quando você acertar. Escolha uma parte ou faça tudo.</p><div class="meta"><span>68 perguntas focadas</span><span>${best("focus-all")}</span></div><div class="row"><button onclick="startFocus('airport')">Palavras de aeroporto</button><button onclick="startFocus('sounds')">Sons parecidos</button><button onclick="startFocus('stress')">Word stress</button><button onclick="startFocus('prepositions')">Preposições</button></div><div style="margin-top:10px"><button class="primary" onclick="startFocus('all')">Fazer todo o foco</button></div></section>
   ${TESTS.map((t,i)=>`<section class="card"><h2>${t.name}: formato da escola</h2><p class="muted">1. Reading sobre ${t.place}. 2. Grammar and Vocabulary: going to, who/which/where e airport words. 3. Writing de 100 a 150 palavras.</p><div class="meta"><span>20 perguntas + writing</span><span>${best("school"+i)}</span></div><button class="primary" onclick="startSchool(${i})">Começar ${t.name.toLowerCase()}</button></section>`).join("")}
   <section class="card"><h2>Treino completo</h2><p class="muted">Na ordem do File Test: present continuous, going to, relative clauses, aeroporto, paraphrasing, preposições e pronúncia.</p><div class="meta"><span>50 perguntas</span><span>${best("training")}</span></div><button class="primary" onclick="startTraining()">Começar treino completo</button></section>
   <section class="card"><h2>Revisão rápida</h2>${REVIEW.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join("")}</section>
@@ -273,6 +374,17 @@ function startSchool(i){
  queue.push({type:"intro",section:"2. Grammar and Vocabulary",instruction:"Complete the airport words in the sentences."});
  t.airport.forEach(item=>queue.push(prepare(item,"2. Grammar and Vocabulary","Complete the airport word.")));
  run={kind:"school",key:"school"+i,title:t.name+" · formato da escola",queue,pos:0,score:0,answers:[],writingPrompt:t.writing,writing:"",writingChecked:false};
+ renderRun();
+}
+function startFocus(key){
+ const sections=key==="all"?FOCUS:FOCUS.filter(x=>x.key===key);
+ const queue=[];
+ sections.forEach(sec=>{
+  queue.push({type:"intro",section:sec.title,instruction:sec.instruction,summary:sec.summary});
+  sec.items.forEach(item=>queue.push(prepare(item,sec.title,sec.instruction)));
+ });
+ const label=key==="all"?"Foco completo":sections[0].title;
+ run={kind:"focus",key:"focus-"+key,title:label,queue,pos:0,score:0,answers:[],writingPrompt:null,writing:"",writingChecked:false,forceFeedback:true};
  renderRun();
 }
 function startTraining(){
@@ -297,13 +409,13 @@ function renderRun(){
  if(item.type==="intro"){
   app.innerHTML=`<div class="topbar"><span class="kicker">${esc(run.title)}</span><button onclick="home()">Sair</button></div>
   <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
-  <section class="card"><span class="pill">${esc(item.section)}</span><h1 style="font-size:27px">${esc(item.section)}</h1><p>${esc(item.instruction)}</p>${extra}<button class="primary" onclick="nextItem()">Começar esta parte</button></section>`;
+  <section class="card"><span class="pill">${esc(item.section)}</span><h1 style="font-size:27px">${esc(item.section)}</h1><p>${esc(item.instruction)}</p>${item.summary?`<ul>${item.summary.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${extra}<button class="primary" onclick="nextItem()">Começar esta parte</button></section>`;
   window.scrollTo(0,0);return;
  }
  const answered=item.selected!==null;
  const selectedOpt=answered?item.options[item.selected]:null;
  const correct=answered&&selectedOpt.correct;
- const showFeedback=answered&&feedbackMode==="now";
+ const showFeedback=answered&&(feedbackMode==="now"||run.forceFeedback);
  app.innerHTML=`
  <div class="topbar"><span class="kicker">${esc(run.title)}</span><button onclick="home()">Sair</button></div>
  <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
@@ -323,7 +435,7 @@ function renderRun(){
 }
 function choose(i){
  const item=run.queue[run.pos];
- if(feedbackMode==="now"&&item.selected!==null)return;
+ if((feedbackMode==="now"||run.forceFeedback)&&item.selected!==null)return;
  item.selected=i;
  renderRun();
 }
